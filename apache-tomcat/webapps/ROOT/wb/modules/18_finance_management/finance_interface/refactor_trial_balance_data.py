@@ -64,7 +64,7 @@ def main():
             children.setdefault(r['parent_code'], []).append(r)
 
     import os
-    base = "D:/Code/WebBuilder/webbuilder-win64/apache-tomcat/webapps/ROOT/wb/modules/18_finance_management/finance_interface"
+    base = "D:/Code/WebBuilder/webbuilder1/apache-tomcat/webapps/ROOT/wb/modules/18_finance_management/finance_interface"
     src = os.path.join(base, "account_subject_backup_before_refactor.json")
     if os.path.exists(src):
         orig = {r['subject_code']: r for r in json.load(open(src, encoding='utf-8'))}

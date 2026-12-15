@@ -110,48 +110,24 @@
   }
 
   // 横向绑定表加载前注入参数：当前配码行 sid（上下联动）
+  // 参照码联动已取消：不再注入 preview_ref / ref_codes，下表只按当前行真实绑定加载
   function beforeLoadBind(params) {
     if (!params) return true;
     params.main_sid = curMainSid || '';
-    // 参照码只做预览：把暂存鞋码传给服务端，服务端按下表勾选返回，不改数据库
-    if (curMainRow && curMainRow.data && curMainRow.data._refBindSet) {
-      params.preview_ref = 1;
-      params.ref_codes = String(curMainRow.data._refBindCodes || '');
-    } else {
-      delete params.preview_ref;
-      delete params.ref_codes;
-    }
     return true;
   }
 
-  // 主表编辑统一入口：勾选行仍走上下联动；参照码只取鞋码做预览，不写库
+  // 主表编辑统一入口：勾选行仍走上下联动；参照码已取消联动但可选值写库
   function onMainEdit(value, row, column) {
     if (!column) return;
-    // 勾选行（仅联动查看鞋码）与参照码（仅预览、不入库）不算数据变更，不点亮未保存标记
+    // 勾选行仅联动查看鞋码，不算数据变更；参照码选中值需写库，按普通字段处理
     if (column.fieldName === 'checked') { onMainCheck(); return; }
-    if (column.fieldName === 'ref_code') { applyRefCode(value, row); return; }
     setDirty(true);
   }
 
-  // 参照码选中后：读该标题对应行的鞋码绑定，暂存到当前行仅供下方表格预览
-  function applyRefCode(title, row) {
-    if (!row || !row.data) return;
-    var name = title == null ? '' : String(title);
-    Wb.ajax({
-      url: xpath + '/actions&xaction=selectBindCodesByTitle',
-      params: { title: name },
-      json: true,
-      success: function (resp) {
-        var codes = resp && resp.codes != null ? String(resp.codes) : '';
-        var patch = { _refBindSet: 1, _refBindCodes: codes, bind_info: codes };
-        if (row.set) row.set(patch);
-        else Wb.apply(row.data, patch);
-        setDirty(true);
-        if (curMainRow === row && g2()) g2().reload();
-      },
-      failure: function (resp) { Wb.error('参照码联动失败：' + resp); }
-    });
-  }
+  // 参照码联动已取消：选参照码不再带出被参照行的鞋码勾选，下方表格只显示当前行自己的绑定。
+  // 保留空函数仅为兼容可能的旧引用，不再发起请求、不再暂存预览态。
+  function applyRefCode(title, row) { return; }
 
   // 网格 4 行 × 13 列 → 鞋码值：行号*13 + (列号-1) = 索引，28 + 索引*0.5。
   // 纯算术定位，无数组、无循环。后端每行返 row_no，列 fieldName=c1..c13。
@@ -192,13 +168,8 @@
   }
 
   // 保存当前配码行的鞋码绑定：收集网格勾中格 → 逗号串交后端全量重建（先删后建）
-  // 参照码预览态不落库，避免把预览值写入。
   function saveCurrentBind(after) {
     if (!curMainSid || !g2()) { if (after) after(); return; }
-    if (curMainRow && curMainRow.data && curMainRow.data._refBindSet) {
-      if (after) after();
-      return;
-    }
     var codes = [];
     g2().cascade(function (it) {
       if (!it || !it.data) return;

@@ -9,11 +9,13 @@ properties:
   serverScript: |-
     // 公共搜索条件构造（多框 AND，框内多字段 OR，字段名白名单防注入）
     let archiveUtil = Wb.load('../archive_server_common.mjs');
+    // 公共：鞋码标题下拉 / 按标题取已勾鞋码串（与码制管理共用同一实现）
+    let sizeUtil = Wb.load('wb/modules/04_base_data/base_archive/size_common.mjs');
     let actions = {
       /** Query material archive with optional search. */
       select() {
         let sql = `select sid, material_code, material_name, specification, category, unit,
-                          supplier, price, status, remark, create_time, update_time
+                          supplier, price, status, remark, size_title, size_checked, create_time, update_time
                    from wb_material_archive`;
         // 前端配置化搜索：__searchFields = { 参数名: [字段, ...] }
         // 白名单：字段名必须存在于本表，防止注入；未配置时回退到默认全字段搜索
@@ -42,6 +44,14 @@ properties:
                    where status = '启用' order by category_code`;
         Wb.sendRows(sql);
       },
+      /** 鞋码下拉数据源：码制管理的标题（wb_size_system.title），支持关键字搜索（公共实现）。 */
+      selectSizeTitles() {
+        sizeUtil.selectTitles();
+      },
+      /** 按鞋码标题取该配码行已勾选的鞋码串（逗号分隔，按数值升序），供弹窗下方表格横向展示。只读取，不写库（公共实现）。 */
+      selectSizeCodesByTitle() {
+        sizeUtil.selectCodesByTitle();
+      },
       /** Data source for the left category tree: all nodes with parent relation + material count. */
       selectCategoryTree() {
         let sql = `select category_code, category_name, parent_code, parent_name
@@ -62,7 +72,7 @@ properties:
           rec = { sid: item.sid || Wb.getId() };
           // 逐字段拷贝，避免 Wb.apply 方向歧义
           ['material_code','material_name','specification','category','unit','supplier',
-           'price','status','remark'].forEach(f => {
+           'price','status','remark','size_title','size_checked'].forEach(f => {
             if (item[f] !== undefined && item[f] !== null) rec[f] = item[f];
           });
           new_insert.push(rec);
@@ -82,7 +92,7 @@ properties:
     // 通用增改删（add/edit/del 复用公共处理器；save 含本页字段逻辑保留自定义）
     Object.assign(actions, archiveUtil.crud('wb_material_archive', {
       fields: ['material_code','material_name','specification','category','unit',
-               'supplier','price','status','remark']
+               'supplier','price','status','remark','size_title','size_checked']
     }));
     actions[Params.xaction]();
 tags: ''

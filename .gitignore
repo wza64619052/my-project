@@ -16,3 +16,7 @@
 *.log
 *.zip
 _cleanup_backup_*.zip
+
+# Python 编译缓存
+__pycache__/
+*.pyc

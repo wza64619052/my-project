@@ -7,7 +7,9 @@ properties:
   cid: module
   remark: 'Server-side CRUD for 码制管理（配码维护 + 鞋码绑定）。'
   serverScript: |-
-    let MAIN_FIELDS = ['code','layer','sort_order','is_standard','title','ref_code',
+    // 公共：鞋码标题下拉 / 按标题取已勾鞋码串（与材料档案共用同一实现）
+    let sizeUtil = Wb.load('wb/modules/04_base_data/base_archive/size_common.mjs');
+    let MAIN_FIELDS = ['code','sort_order','standard','title','ref_code',
                        'mat_code','is_special','mat_ref','mat_fill','notice_qty','enabled','remark'];
 
     let actions = {
@@ -46,29 +48,13 @@ properties:
         while (used[n]) n++;
         Wb.send({ code: prefix + ('00' + n).slice(-3) });
       },
-      /** 参照码下拉数据源：本表标题名称；支持输入关键字搜索 */
+      /** 参照码下拉数据源：本表标题名称；支持输入关键字搜索（公共实现） */
       selectTitles() {
-        let sql = `select title from wb_size_system where title is not null and title <> ''`;
-        if (Params.query) {
-          Wb.setLike('query');
-          sql += ` and title like {?query?}`;
-        }
-        sql += ` group by title order by title`;
-        Wb.sendRowx(sql);
+        sizeUtil.selectTitles();
       },
-      /** 参照码联动预览：返回该标题对应行的鞋码绑定，仅用于前端显示，不写库 */
+      /** 参照码联动预览：返回该标题对应行的鞋码绑定，仅用于前端显示，不写库（公共实现） */
       selectBindCodesByTitle() {
-        let title = String(Params.title == null ? '' : Params.title);
-        let codes = '';
-        Wb.sql({
-          sql: `select group_concat(b.size_code order by b.sort_order separator ',') as codes
-                from wb_size_system m
-                join wb_size_bind b on b.main_sid = m.sid
-                where m.title = {?title?}`,
-          params: { title: title },
-          fn(row) { codes = row.codes == null ? '' : String(row.codes); }
-        });
-        Wb.send({ codes: codes });
+        sizeUtil.selectCodesByTitle();
       },
       /** 横向绑定表：返回一行、51 个鞋码列（0/1），列头即鞋码值 */
       selectSizesPivot() {
@@ -95,7 +81,9 @@ properties:
             let code = idx < codes.length ? codes[idx] : '';
             if (code) {
               if (previewRef)
-                cols.push((refSet[code] ? '1' : '0') + ' as c' + (c + 1));
+                // 必须用 max 聚合把 wb_size_code 的 51 行压成 1 行；否则常量列会把每个 union 分支撑成 51 行，
+                // 前端出现 204 行重复数据导致勾选错位、与被参照行实际鞋码对不上。
+                cols.push(`max(${refSet[code] ? '1' : '0'}) as c${c + 1}`);
               else
                 cols.push(`max(case when b.size_code='${code}' and b.sid is not null then 1 else 0 end) as c${c + 1}`);
             } else {
@@ -201,14 +189,18 @@ properties:
       save() {
         let insert = [], update = [];
         const isEmpty = v => v == null || String(v).trim() === '';
-        // 参照码下拉只做预览，不写库；预览用的临时字段也不写库。
-        const SAVE_FIELDS = MAIN_FIELDS.filter(f => f !== 'ref_code');
+        // 参照码现在需要写库；只剔除预览用的临时字段（本就不在 MAIN_FIELDS 内）。
+        const SAVE_FIELDS = MAIN_FIELDS;
         (Params.insert || []).forEach(item => {
           if (!item) return;
           if (isEmpty(item.code)) Wb.raise('SIZE_CODE_REQUIRED');
           if (isEmpty(item.title)) Wb.raise('SIZE_TITLE_REQUIRED');
           let rec = { sid: item.sid || Wb.getId() };
           SAVE_FIELDS.forEach(f => { if (item[f] !== undefined && item[f] !== null) rec[f] = item[f]; });
+          // NOT NULL 勾选列（DB 无默认值兜底）：未勾选/未传时显式归零，避免 "Column xxx cannot be null"
+          ['is_special'].forEach(f => {
+            if (rec[f] == null || String(rec[f]).trim() === '') rec[f] = 0;
+          });
           insert.push(rec);
         });
         (Params.update || []).forEach(u => {
@@ -216,9 +208,16 @@ properties:
           let rec = Object.assign({}, u);
           delete rec.checked;
           delete rec.bind_info;
-          delete rec.ref_code;
           delete rec._refBindSet;
           delete rec._refBindCodes;
+          // 兼容旧缓存前端：layer/is_standard 已从 DB 删除或改名，剔除避免 unknown column
+          delete rec.layer;
+          delete rec.is_standard;
+          // 勾选列未勾选时框架可能传 null/not-defined，DB 字段 NOT NULL，统一归零避免 "Column xxx cannot be null"
+          // standard 现为文本字段（可空），不在此归零列表内
+          ['is_special', 'mat_fill'].forEach(f => {
+            if (rec[f] == null || String(rec[f]).trim() === '') rec[f] = 0;
+          });
           update.push(rec);
         });
         let del = (Params.del || []).map(d => ({ sid: d.sid || d }));

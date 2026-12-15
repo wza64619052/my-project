@@ -16,9 +16,9 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
 }
 
 $serviceName = 'WebBuilderTomcat'
-$base        = 'D:\Code\WebBuilder\webbuilder-win64\apache-tomcat'
+$base        = 'D:\Code\WebBuilder\webbuilder1\apache-tomcat'
 $bin         = Join-Path $base 'bin'
-$javaExe     = 'D:\Code\WebBuilder\webbuilder-win64\java-win64\bin\java.exe'
+$javaExe     = 'D:\Code\WebBuilder\webbuilder1\java-win64\bin\java.exe'
 $svcExe      = Join-Path $bin 'webbuilder-tomcat-svc.exe'
 $monExe      = Join-Path $bin 'webbuilder-tomcat-mon.exe'
 
@@ -100,7 +100,7 @@ Start-Sleep -Seconds 12
 
 # ---- 验证 ----
 $svc = Get-Service -Name $serviceName
-$proc = Get-CimInstance Win32_Process -Filter "name='java.exe'" | Where-Object { $_.CommandLine -like '*webbuilder-tomcat*' -or $_.CommandLine -like '*catalina.base*webbuilder-win64*' }
+$proc = Get-CimInstance Win32_Process -Filter "name='java.exe'" | Where-Object { $_.CommandLine -like '*webbuilder-tomcat*' -or $_.CommandLine -like '*catalina.base*webbuilder1*' }
 try {
     $resp = Invoke-WebRequest -Uri 'http://localhost:8095/' -UseBasicParsing -TimeoutSec 10
     $http = $resp.StatusCode

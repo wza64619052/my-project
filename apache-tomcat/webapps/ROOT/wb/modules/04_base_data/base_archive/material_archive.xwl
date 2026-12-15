@@ -11,7 +11,11 @@ events:
       onChange() { if (app.saveBtn) app.saveBtn.disabled = false; },
       reload() {}, reset() {}, query() {}, save() {}, add() {}, edit() {}, del() {}, deleteChecked() {}, showDetail() {}, beforeLoad() { return true; }
     });
-    Wb.load('@archive/archive_pages.js', () => Wb.ArchivePages.init(app, 'material_archive', xpath));
+    Wb.load('@archive/archive_pages.js', () => {
+      Wb.ArchivePages.init(app, 'material_archive', xpath);
+      // 鞋码下拉联动下方表格（只读展示已勾选鞋码，不写库）
+      Wb.load('@archive/material_size_link.js', () => Wb.MaterialSizeLink.install(app, xpath));
+    });
 hideInMenu: 'false'
 icon: ''
 img: ''
@@ -304,6 +308,26 @@ items:
           text: '备注'
           width: 16em
         text: remarkCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _icon: combo
+          cls: Wb.Select
+          properties:
+            cid: editor
+            forceSelect: 'true'
+            isProperty: 'true'
+            textField: title
+            url: '@xpath + ''/actions&xaction=selectSizeTitles'''
+            valueField: title
+          text: editor
+        properties:
+          cid: sizeTitleCol
+          fieldName: size_title
+          text: '鞋码'
+          width: 12em
+        text: sizeTitleCol
       properties:
         cid: columns
       text: columns
@@ -387,6 +411,22 @@ items:
       minValue: '0'
       text: '单价'
     text: price
+  - _icon: combo
+    cls: Wb.Select
+    properties:
+      cid: size_title
+      forceSelect: 'true'
+      text: '鞋码'
+      textField: title
+      url: '@xpath + ''/actions&xaction=selectSizeTitles'''
+      valueField: title
+    text: size_title
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: size_checked
+      visible: false
+    text: size_checked
   - _icon: textarea
     cls: Wb.TextArea
     properties:
@@ -396,6 +436,13 @@ items:
       maximizable: 'true'
       text: '备注'
     text: remark
+  - _icon: container
+    cls: Wb.Panel
+    properties:
+      cid: sizeTablePanel
+      gridColumn: span 2
+      height: '7em'
+    text: sizeTablePanel
   properties:
     autoGrid: 'true'
     cid: editWin

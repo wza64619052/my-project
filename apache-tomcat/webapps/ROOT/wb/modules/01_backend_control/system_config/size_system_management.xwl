@@ -175,22 +175,6 @@ items:
             isProperty: 'true'
           text: editor
         properties:
-          cid: layerCol
-          fieldName: layer
-          text: '配码层'
-          width: 6em
-        text: layerCol
-      - _expanded: true
-        _icon: column
-        cls: Wb.Column
-        items:
-        - _icon: text
-          cls: Wb.Text
-          properties:
-            cid: editor
-            isProperty: 'true'
-          text: editor
-        properties:
           cid: titleCol
           fieldName: title
           text: '标题'
@@ -249,15 +233,17 @@ items:
       - _expanded: true
         _icon: column
         cls: Wb.Column
+        items:
+        - _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+          text: editor
         properties:
-          checkBox: int
-          checkRefresh: 'false'
-          headerCheck: 'false'
           cid: stdCol
-          fieldName: is_standard
-          menuText: '标准码'
-          sortable: 'false'
-          text: '标准码'
+          fieldName: standard
+          text: '标准'
           width: 5em
         text: stdCol
       - _expanded: true
@@ -319,8 +305,9 @@ items:
       keyFields: sid
       multiSelect: 'false'
       pagingBar: 'true'
-      sorters: sort_order
+      sorters: code
       url: '@xpath + ''/actions&xaction=select'''
+      sortData: true
     text: grid1
   - _icon: label
     cls: Wb.Label

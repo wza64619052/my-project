@@ -321,6 +321,20 @@ label.size-small-title,
 .size-sizegrid .w-grid-content tr:nth-child(4) td:nth-child(11)::after { content: "52.5"; }
 .size-sizegrid .w-grid-content tr:nth-child(4) td:nth-child(12)::after { content: "53"; }
 .size-sizegrid .w-grid-content tr:nth-child(4) td:nth-child(13) { display: none !important; }
+/* flex:'1' 拉伸时 grid 自动补的空白占位行（第 5 行起）没有鞋码数字，只剩空复选框，整行隐藏 */
+.size-sizegrid .w-grid-content tr:nth-child(n+5) { display: none !important; }
+
+/* ===== 材料档案：弹窗下方「鞋码」勾选表（公共样式，material_size_link.js 复用） ===== */
+.material-size-table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.material-size-table th {
+  border: 1px solid #d9dee5; background: #f5f7fa;
+  padding: 4px 8px; text-align: center;
+}
+.material-size-table td {
+  border: 1px solid #d9dee5; padding: 4px 6px;
+  text-align: center; min-width: 2.6em;
+}
+.material-size-table td.material-size-empty { height: 1.8em; }
 
 /* ===== 码制管理：鞋码表头左侧「全选 / 取消全选」工具条 ===== */
 /* 负 margin 让工具条叠在下方表格第一行表头左侧（父列「鞋码」仍居中） */
