@@ -1,0 +1,23 @@
+{
+  "title": "订单委外",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "order_writeoff.xwl",
+    "order_placement_statistics_analysis.xwl",
+    "outsourcing_purchase_quotation.xwl",
+    "outsourcing_purchase_quotation_list.xwl",
+    "outsourcing_purchase_order.xwl",
+    "outsourcing_purchase_instruction.xwl",
+    "outsourcing_purchase_progress.xwl",
+    "outsourcing_purchase_daily_report.xwl",
+    "outsourcing_purchase_material_issue.xwl",
+    "outsourcing_purchase_receiving.xwl",
+    "outsourcing_purchase_receiving_form.xwl",
+    "outsourcing_purchase_quotation_query.xwl",
+    "receiving_alarm.xwl",
+    "outsourcing_return.xwl",
+    "receiving_notice.xwl"
+  ]
+}

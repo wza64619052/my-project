@@ -1,0 +1,79 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+hideInMenu: 'false'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: AI config backend operations.
+  serverScript: |-
+    const file = new Wb.File(true, 'wb/system/ai/models.txt'), object = file.object, name = Params.name;
+
+    let actions = {
+      // List all model
+      list() {
+        let model = Wb.getConfig('sys.ai.model'), items, defaultItem;
+
+        items = Object.keys(object).mixSort().map(name => {
+          return { text: name, _icon: name == model ? 'favorite1' : 'item', _leaf: true };
+        });
+        defaultItem = items.find(item => item.text == model);
+        if (defaultItem) {
+          items.remove(defaultItem);
+          items.insert(0, defaultItem);
+        }
+        Wb.send(items);
+      },
+      // Get model content
+      get() {
+        Wb.send(Wb.encodePretty(object[name]));
+      },
+      // Add new model
+      add() {
+        if (object[name])
+          Wb.raise(Str.alreadyExists.format(name));
+        object[name] = {};
+        file.prettyObject = object;
+      },
+      // Delete model
+      del() {
+        delete object[name];
+        file.prettyObject = object;
+      },
+      // Copy model
+      copy() {
+        let newName = Params.newName;
+        if (object[newName])
+          Wb.raise(Str.alreadyExists.format(newName));
+        object[newName] = object[name];
+        file.prettyObject = object;
+      },
+      // Save changes
+      save() {
+        let newObject = Wb.parse(Params.text);
+        object[name] = newObject;
+        file.prettyObject = object;
+      },
+      // Test
+      test() {
+        let result;
+        Wb.load('wb/modules/dev/ide/ide-ss.js');
+        result = Wb.ide.AIGenerator.requestText('Hello', object[name]);
+        Wb.send(result);
+      },
+      // Set as default
+      setDefault() {
+        Wb.setConfig('sys.ai.model', name);
+      }
+    };
+
+    file.lock();
+    try {
+      actions[Params.xaction]?.();
+    } finally {
+      file.unlock();
+    }
+tags: ''
+text: module
+title: ''

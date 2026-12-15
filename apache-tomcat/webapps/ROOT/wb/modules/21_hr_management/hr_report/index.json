@@ -1,0 +1,16 @@
+{
+  "title": "人事报表",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "resignation.xwl",
+    "promotion_transfer_return_factory.xwl",
+    "hire_roster.xwl",
+    "human_resource_resource_statistics_monthly_report.xwl",
+    "reward_punishment.xwl",
+    "employee_birthday_roster.xwl",
+    "return_factory_employee_roster.xwl",
+    "hr_daily_report.xwl"
+  ]
+}

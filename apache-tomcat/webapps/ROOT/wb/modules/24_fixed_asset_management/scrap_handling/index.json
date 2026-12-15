@@ -1,0 +1,9 @@
+{
+  "title": "报废处理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "asset_scrap.xwl"
+  ]
+}

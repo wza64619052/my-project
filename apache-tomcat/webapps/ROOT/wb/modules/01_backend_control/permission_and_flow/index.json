@@ -1,0 +1,13 @@
+{
+  "title": "权限与流程",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "approval_special.xwl",
+    "user_permission.xwl",
+    "flow_work.xwl",
+    "system_error_log.xwl",
+    "execution_analysis_commandtime.xwl"
+  ]
+}

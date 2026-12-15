@@ -1,0 +1,13 @@
+{
+  "title": "成品检验",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "finished_shoe_testing.xwl",
+    "finished_shoe_task_allocation.xwl",
+    "bulk_goods_finished_shoe_inspection.xwl",
+    "development_finished_shoe_inspection.xwl",
+    "finished_goods_test_registration.xwl"
+  ]
+}

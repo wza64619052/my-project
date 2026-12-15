@@ -1,0 +1,11 @@
+{
+  "title": "考勤管理",
+  "icon": "calendar",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "base_data",
+    "attendance_document",
+    "attendance_report"
+  ]
+}

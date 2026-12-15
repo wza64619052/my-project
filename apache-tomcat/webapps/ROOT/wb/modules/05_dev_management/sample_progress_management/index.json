@@ -1,0 +1,14 @@
+{
+  "title": "样品进度管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "sample_progress_node_setting.xwl",
+    "sample_instruction_old_produce.xwl",
+    "sample_daily_report.xwl",
+    "development_sample_progress_manufacture.xwl",
+    "development_shipment_notice.xwl",
+    "sample_pending_shipment_notice.xwl"
+  ]
+}

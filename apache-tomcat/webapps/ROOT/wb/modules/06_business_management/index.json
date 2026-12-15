@@ -1,0 +1,22 @@
+{
+  "title": "业务管理",
+  "icon": "form",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "order_review.xwl",
+    "business_workbench.xwl",
+    "forecast_order_management",
+    "business_order_management",
+    "sales_price_management",
+    "standard_cost_management",
+    "packing_material_management",
+    "material_business_order_accept",
+    "order_writeoff_management",
+    "management_other",
+    "finished_goods_packing_management",
+    "order_management_delivery",
+    "finished_goods_customs_declaration_management",
+    "business_report_center"
+  ]
+}

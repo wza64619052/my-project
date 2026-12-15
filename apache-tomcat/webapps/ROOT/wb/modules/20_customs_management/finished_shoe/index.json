@@ -1,0 +1,16 @@
+{
+  "title": "成品鞋",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "product_info_xie.xwl",
+    "order_contract.xwl",
+    "finished_goods_customs_declaration.xwl",
+    "customs_declaration_bill_of_lading.xwl",
+    "finished_goods_customs_declaration_bill_of_lading.xwl",
+    "semi_finished_product_info.xwl",
+    "semi_finished_weight_setting.xwl",
+    "semi_finished_container_loading_scan.xwl"
+  ]
+}

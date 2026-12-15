@@ -1,0 +1,13 @@
+{
+  "title": "SOP管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "sop_interface.xwl",
+    "production_task.xwl",
+    "employee_terminal.xwl",
+    "equipment_binding_management.xwl",
+    "sop_craft_management.xwl"
+  ]
+}

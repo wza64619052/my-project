@@ -1,0 +1,12 @@
+{
+  "title": "成品报关管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "shipping.xwl",
+    "modify_record_delivery.xwl",
+    "packing_import.xwl",
+    "product_info_xie.xwl"
+  ]
+}

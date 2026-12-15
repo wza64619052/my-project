@@ -1,0 +1,11 @@
+{
+  "title": "银联账号管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "unionpay_account.xwl",
+    "transaction_transaction_flow.xwl",
+    "transaction_record.xwl"
+  ]
+}

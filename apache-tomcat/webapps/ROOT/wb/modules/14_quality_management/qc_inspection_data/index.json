@@ -1,0 +1,11 @@
+{
+  "title": "QC验货资料",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "qc_inspection_report.xwl",
+    "qc_inspection_report_webbak.xwl",
+    "qc_inspection.xwl"
+  ]
+}

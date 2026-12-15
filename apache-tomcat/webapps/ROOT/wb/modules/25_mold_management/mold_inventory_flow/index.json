@@ -1,0 +1,13 @@
+{
+  "title": "模具进销存",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "mold_purchase.xwl",
+    "mold_purchase_request.xwl",
+    "mold_purchase_request_form.xwl",
+    "mold_purchase_request_purchase.xwl",
+    "mold_purchase_inbound.xwl"
+  ]
+}

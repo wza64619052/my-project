@@ -1,0 +1,28 @@
+{
+  "title": "应收管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "receivable_document_check.xwl",
+    "customer_expense.xwl",
+    "customer_expense_form.xwl",
+    "receipt.xwl",
+    "receipt_form.xwl",
+    "prepayment_receipt_confirm.xwl",
+    "prepayment_receipt_confirm_list.xwl",
+    "customer_reconciliation.xwl",
+    "customer_reconciliation_form.xwl",
+    "receivable_offset_payable.xwl",
+    "receivable_offset_payable_list.xwl",
+    "customer_aging.xwl",
+    "customer_reconciliation_summary.xwl",
+    "customer_reconciliation_detail.xwl",
+    "receivable_un_shou.xwl",
+    "customer_receivable.xwl",
+    "payment_situation_hui.xwl",
+    "customer_receivable_order.xwl",
+    "customer_reconciliation_yue.xwl",
+    "finance_receivable_document_check.xwl"
+  ]
+}

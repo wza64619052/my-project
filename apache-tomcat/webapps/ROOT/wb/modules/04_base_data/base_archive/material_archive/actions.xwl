@@ -1,0 +1,90 @@
+_icon: module
+cls: Wb.Module
+hideInMenu: 'true'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: 'Server-side CRUD for material archive.'
+  serverScript: |-
+    // 公共搜索条件构造（多框 AND，框内多字段 OR，字段名白名单防注入）
+    let archiveUtil = Wb.load('../archive_server_common.mjs');
+    let actions = {
+      /** Query material archive with optional search. */
+      select() {
+        let sql = `select sid, material_code, material_name, specification, category, unit,
+                          supplier, price, status, remark, create_time, update_time
+                   from wb_material_archive`;
+        // 前端配置化搜索：__searchFields = { 参数名: [字段, ...] }
+        // 白名单：字段名必须存在于本表，防止注入；未配置时回退到默认全字段搜索
+        let allowed = ['material_code','material_name','specification','category','unit','supplier','status','remark'];
+        let conds = archiveUtil.buildSearchConds(allowed);
+        if (!conds.length && Params.search) {
+          Wb.setLike('search');
+          conds.push(`(material_code like {?search?} or material_name like {?search?} or specification like {?search?} or category like {?search?} or supplier like {?search?})`);
+        }
+        // 分类树筛选：categoryFilters 为「当前节点 + 所有后代」的分类名数组（JSON），
+        // 兼容旧的单值 categoryFilter。公共工具负责同义词展开(全称<->简称)与双向包含匹配。
+        let catNames = [];
+        if (Params.categoryFilters) {
+          try { catNames = JSON.parse(Params.categoryFilters) || []; } catch (e) {}
+        }
+        if (!catNames.length && Params.categoryFilter) catNames = [Params.categoryFilter];
+        let catCond = archiveUtil.buildCategoryCond(catNames);
+        if (catCond) conds.push(catCond);
+        if (conds.length) sql += ' where ' + conds.join(' and ');
+        sql += Wb.getOrderSql({ material_code: 'material_code' });
+        Wb.sendRowx({ sql, kv: { status: 'status' } });
+      },
+      /** Data source for material category dropdown (category name). Only enabled categories. */
+      selectCategory() {
+        let sql = `select category_name as sid, category_name from wb_material_category
+                   where status = '启用' order by category_code`;
+        Wb.sendRows(sql);
+      },
+      /** Data source for the left category tree: all nodes with parent relation + material count. */
+      selectCategoryTree() {
+        let sql = `select category_code, category_name, parent_code, parent_name
+                   from wb_material_category order by category_code`;
+        let rows = Wb.getRows(sql);
+        // 每个分类附带命中材料数，供前端显示徽标/空分类提示（同一套同义词规则）
+        (rows || []).forEach(r => {
+          r.mat_count = archiveUtil.categoryHitCount(r.category_name, 'wb_material_archive');
+        });
+        Wb.send(rows);
+      },
+      /** Batch save (grid editable mode). */
+      save() {
+        let rec, new_insert = [];
+
+        // 给新增行生成主键 sid，并回传以便前端同步
+        Params.insert?.forEach(item => {
+          rec = { sid: item.sid || Wb.getId() };
+          // 逐字段拷贝，避免 Wb.apply 方向歧义
+          ['material_code','material_name','specification','category','unit','supplier',
+           'price','status','remark'].forEach(f => {
+            if (item[f] !== undefined && item[f] !== null) rec[f] = item[f];
+          });
+          new_insert.push(rec);
+        });
+        // 剔除勾选列的临时字段 checked，避免写入数据库
+        let updates = Params.update?.map(u => { let o = Object.assign({}, u); delete o.checked; return o; });
+        Wb.sync({
+          tableName: 'wb_material_archive',
+          insert: new_insert,
+          update: updates,
+          del: Params.del
+        });
+        // 字段名仍叫 insert 回传前端（前端靠它拿新增行的 sid 回写），值取 new_insert
+        Wb.send({ insert: new_insert });
+      }
+    };
+    // 通用增改删（add/edit/del 复用公共处理器；save 含本页字段逻辑保留自定义）
+    Object.assign(actions, archiveUtil.crud('wb_material_archive', {
+      fields: ['material_code','material_name','specification','category','unit',
+               'supplier','price','status','remark']
+    }));
+    actions[Params.xaction]();
+tags: ''
+text: module
+title: ''

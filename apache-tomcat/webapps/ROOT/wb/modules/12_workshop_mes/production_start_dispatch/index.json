@@ -1,0 +1,12 @@
+{
+  "title": "投产派工",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "production_start_dispatch_operation.xwl",
+    "production_start_dispatch.xwl",
+    "production_start_plan.xwl",
+    "production_start_workreport.xwl"
+  ]
+}

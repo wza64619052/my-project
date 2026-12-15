@@ -1,0 +1,23 @@
+{
+  "title": "生产报表",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "component_inventory.xwl",
+    "output_daily_report.xwl",
+    "inner_box_size_progress.xwl",
+    "order_analysis_dynamic.xwl",
+    "task_feedback.xwl",
+    "molding_qty_qianqingwei.xwl",
+    "order_monthly_report.xwl",
+    "annual_output_analysis.xwl",
+    "output_weekly_report_monthly_report.xwl",
+    "output.xwl",
+    "sole_progress_cai.xwl",
+    "production_inventory_flow.xwl",
+    "production_progress_dynamic.xwl",
+    "order_purchase_material_alert_qian.xwl",
+    "production_material_period_alert_dao.xwl"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "title": "成品条码管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "instruction_payment_barcode_xie.xwl",
+    "outer_box_size_import.xwl",
+    "inner_box_size_import.xwl"
+  ]
+}

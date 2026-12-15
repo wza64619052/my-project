@@ -1,0 +1,13 @@
+{
+  "title": "系统维护",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "analysis.xwl",
+    "system_register.xwl",
+    "account_log_login.xwl",
+    "test_order_clear.xwl",
+    "system_operation_monitor_analysis.xwl"
+  ]
+}

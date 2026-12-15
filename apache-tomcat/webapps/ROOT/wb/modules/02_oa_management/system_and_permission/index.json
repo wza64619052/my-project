@@ -1,0 +1,13 @@
+{
+  "title": "系统与权限",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "language_translation.xwl",
+    "online_user.xwl",
+    "system_log.xwl",
+    "user_permission_authorization.xwl",
+    "user_permission.xwl"
+  ]
+}

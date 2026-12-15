@@ -1,0 +1,11 @@
+{
+  "title": "后台控制",
+  "icon": "gear",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "system_config",
+    "permission_and_flow",
+    "system_maintenance"
+  ]
+}

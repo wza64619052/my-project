@@ -1,0 +1,13 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+hideInMenu: 'false'
+icon: ''
+img: ''
+items: []
+properties:
+  cid: module
+  remark: ''
+tags: ''
+text: module
+title: '装柜总清单(待出库)'

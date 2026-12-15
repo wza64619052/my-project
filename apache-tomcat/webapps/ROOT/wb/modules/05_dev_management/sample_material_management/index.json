@@ -1,0 +1,20 @@
+{
+  "title": "样品材料管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "sample_material_demand.xwl",
+    "sample_material_calculation_wizard.xwl",
+    "development_production_material_status.xwl",
+    "development_material_purchase.xwl",
+    "development_material_purchase_form.xwl",
+    "development_color_card_management.xwl",
+    "development_color_card_management_11.xwl",
+    "development_purchase_return.xwl",
+    "development_material_fa.xwl",
+    "development_material_return.xwl",
+    "development_purchase_inbound.xwl",
+    "temporary_material_confirmation.xwl"
+  ]
+}

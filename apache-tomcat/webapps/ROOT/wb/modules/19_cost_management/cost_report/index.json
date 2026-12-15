@@ -1,0 +1,18 @@
+{
+  "title": "成本报表",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "instruction_cost_quotation_compare.xwl",
+    "instruction_cost_accounting.xwl",
+    "department_cost_monthly.xwl",
+    "product_cost_finished.xwl",
+    "quarter_product_cost_comparison.xwl",
+    "profit_profit_loss_composition.xwl",
+    "instruction_production_cost.xwl",
+    "instruction_production_cost_form.xwl",
+    "expense.xwl",
+    "bulk_goods_analysis_kongzhiyichang.xwl"
+  ]
+}

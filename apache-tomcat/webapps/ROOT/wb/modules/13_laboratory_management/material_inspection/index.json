@@ -1,0 +1,13 @@
+{
+  "title": "材料检验",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "raw_material_task_allocation.xwl",
+    "raw_material_testing.xwl",
+    "development_raw_material_inspection.xwl",
+    "bulk_goods_raw_material_testing.xwl",
+    "material_test_registration.xwl"
+  ]
+}

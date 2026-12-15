@@ -1,0 +1,16 @@
+{
+  "title": "订单配送管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "master_customs.xwl",
+    "plan_packing.xwl",
+    "shipment_plan_management_packing.xwl",
+    "order_shipment_center.xwl",
+    "customs_declaration_shipment_difference.xwl",
+    "order_shipment_notice.xwl",
+    "booking_entrust.xwl",
+    "so_data.xwl"
+  ]
+}

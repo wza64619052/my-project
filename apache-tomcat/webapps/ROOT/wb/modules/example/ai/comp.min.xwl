@@ -1,0 +1,18 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+events:
+  initialize: 'Wb.make(app,{cname:"viewport",layout:"grid1",cid:"viewport1",tbar:{cname:"toolbar",items:[{icon:"gear",cid:"item1",text:"Tool"}]},items:[{cname:"component",textSelectable:"f",tpl:"<div>{name}:
+    {value}</div>",tplData:{name:"ID",value:3},cls:"w",cid:"tplComp",events:{ready(e,a){this.update({value:6})}}},{cname:"view",data:[{name:"ID",value:"20"}],cid:"tplView",itemTpl:"<div>{name}:
+    {value}</div>"},{cname:"view",data:[{account:"012",name:"Tom"}],itemTplFn(e,a){return`<div>Account:
+    ${e.account}, Name: ${Wb.toHTML(e.name)}</div>`},cid:"fnView"},{cname:"view",url:"demo-source?xaction=staffRows",cid:"remoteView",height:"15em",itemTpl:"<div>{code}:
+    {full_name}</div>"}]});'
+hideInMenu: 'false'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: Common components usage.
+tags: ''
+text: module
+title: ''

@@ -1,0 +1,20 @@
+{
+  "title": "人事单据",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "contract_laodongshu.xwl",
+    "contract_list_laodongshu.xwl",
+    "onboard_application.xwl",
+    "factory_cert_production.xwl",
+    "transfer_promotion.xwl",
+    "transfer_promotion_list.xwl",
+    "reward_punishment_record.xwl",
+    "reward_punishment_record_list.xwl",
+    "resignation_change_registration.xwl",
+    "resignation_change_registration_form.xwl",
+    "return_factory_registration.xwl",
+    "return_factory_registration_form.xwl"
+  ]
+}

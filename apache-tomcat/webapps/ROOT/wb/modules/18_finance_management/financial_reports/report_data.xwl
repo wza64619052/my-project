@@ -1,0 +1,28 @@
+_icon: module
+cls: Wb.Module
+hideInMenu: 'true'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: '三大报表数据源：直接查询 MySQL 视图 v_report_balance / v_report_income / v_report_cash。'
+  serverScript: |-
+    let VIEWS = {
+      balance: 'v_report_balance',
+      income:  'v_report_income',
+      cash:    'v_report_cash'
+    };
+    let actions = {
+      /** 按报表名返回视图行；合计/勾稽/供应商期初联动均由视图 SQL 完成 */
+      select() {
+        let name = String(Params.report || 'balance');
+        let view = VIEWS[name];
+        if (!view) { Wb.send({ ok: false, msg: '未知报表: ' + name }); return; }
+        let rows = Wb.getAllRows({ sql: `select * from ${view} order by seq` }) || [];
+        Wb.send({ ok: true, report: name, rows: rows });
+      }
+    };
+    actions[Params.xaction]();
+tags: ''
+text: module
+title: ''

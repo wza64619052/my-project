@@ -1,0 +1,455 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+events:
+  initialize: |-
+    Wb.apply(app, {
+      checkExists(resp) {
+        if (resp?.toLowerCase().includes('wb_staff_code')) {
+          Wb.error(Str.alreadyExists.format(app.code.value), f => app.code.focus(false, true));
+        }
+      }
+    });
+hideInMenu: 'false'
+icon: ''
+img: ''
+items:
+- _expanded: true
+  _icon: window
+  cls: Wb.Window
+  items:
+  - _icon: title
+    cls: Wb.Title
+    properties:
+      cid: generalTitle
+      title: General Information
+    text: generalTitle
+  - _expanded: true
+    _icon: text
+    cls: Wb.Text
+    properties:
+      cid: code
+      maxLength: '5'
+      required: 'true'
+      text: Code
+    text: code
+  - _icon: search-file
+    cls: Wb.FileInput
+    properties:
+      accept: .png
+      browseHeight: 8em
+      browseMode: 'true'
+      cid: photo
+      gridRow: span 3
+      text: Photo
+    text: photo
+  - _expanded: true
+    _icon: text
+    cls: Wb.Text
+    properties:
+      cid: full_name
+      required: 'true'
+      text: Full name
+    text: full_name
+  - _icon: combo
+    cls: Wb.Select
+    properties:
+      bindField: user_id
+      cid: user_name
+      forceSelect: 'true'
+      required: 'true'
+      text: Username
+      textField: user_name
+      url: '@xpath + ''&xaction=selectUsers'''
+      valueField: sid
+    text: user_name
+  - _icon: combo
+    cls: Wb.Select
+    properties:
+      cid: dept_name
+      clearButton: 'true'
+      gridColumn: span 2
+      required: 'true'
+      subtextField: dept_code
+      text: Dept name
+      textField: dept_name
+      treePicker: 'true'
+      url: '@xpath + ''&xaction=selectDeptTree'''
+      valueMap: '{ sid: ''dept_id'', dept_name: ''dept_name'', dept_code: ''dept_code''
+        }'
+    text: dept_name
+  - _icon: calendar
+    cls: Wb.Date
+    properties:
+      cid: birth_date
+      text: Birth date
+    text: birth_date
+  - _icon: combo
+    cls: Wb.Select
+    properties:
+      cid: gender
+      keyName: gender
+      text: Gender
+    text: gender
+  - _icon: number-edit
+    cls: Wb.Number
+    properties:
+      cid: salary
+      decimalCount: '2'
+      text: Salary
+    text: salary
+  - _icon: title
+    cls: Wb.Title
+    properties:
+      cid: cvTitle
+      title: Personal Resume
+    text: cvTitle
+  - _icon: textarea
+    cls: Wb.TextArea
+    properties:
+      cid: cv
+      gridColumn: span 2
+      height: 8em
+    text: cv
+  properties:
+    autoGrid: 'true'
+    cid: editWin
+    layout: grid2
+    resetDialog: 'true'
+  text: editWin
+- _expanded: true
+  _icon: viewport
+  cls: Wb.Viewport
+  items:
+  - _expanded: true
+    _icon: toolbar
+    cls: Wb.Toolbar
+    items:
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: |-
+          let win = app.editWin;
+
+          win.icon = 'add';
+          win.title = Str.add;
+          win.focusControl = null;
+          win.okHandler = (win, values) => {
+            Wb.ajax({
+              url: xpath + '&xaction=add',
+              params: values,
+              json: true,
+              success(resp) {
+                app.grid1.appendRecord(Wb.apply(values, resp));
+                win.hide();
+              },
+              failure(resp) {
+                app.checkExists(resp);
+              }
+            });
+          };
+          win.show();
+          win.resetScroll();
+      properties:
+        cid: addBtn
+        icon: add
+        keys: Ctrl+E
+        text: '@Str.add'
+      text: addBtn
+    - _expanded: true
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: |-
+          let win = app.editWin, rec = app.grid1.selection, data;
+
+          if (!rec) {
+            Wb.tipSelect();
+            return;
+          }
+          data = rec.data;
+          win.icon = 'edit';
+          win.title = Str.edit + ' - ' + data.code;
+          win.focusControl = true;
+          Wb.setValue(win, data);
+          win.down('photo').preview(xpath + '&xaction=getPhoto&sid=' + data.sid + '&' + Wb.getId());
+          win.okHandler = (win, values) => {
+            Wb.ajax({
+              url: xpath + '&xaction=edit',
+              params: rec.getDiffer(values),
+              json: true,
+              success(resp) {
+                rec.update(Wb.apply(values, resp));
+                win.hide();
+              },
+              failure(resp) {
+                app.checkExists(resp);
+              }
+            });
+          };
+          win.show();
+      properties:
+        cid: editBtn
+        icon: edit
+        keys: Ctrl+J
+        text: '@Str.edit'
+      text: editBtn
+    - _expanded: true
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: |-
+          let grid = app.grid1, recs = grid.selections;
+          if (!recs.length) {
+            Wb.tipSelect();
+            return;
+          }
+          Wb.confirm(Wb.getActionHint(recs, 'code'), f => {
+            Wb.ajax({
+              url: xpath + '&xaction=del',
+              params: { del: grid.originData },
+              success() {
+                grid.delRecords();
+              }
+            });
+          });
+      properties:
+        cid: delBtn
+        icon: delete
+        keys: Ctrl+D
+        text: '@Str.del'
+      text: delBtn
+    - _icon: divider
+      cls: Wb.Divider
+      properties:
+        cid: divider1
+      text: divider1
+    - _icon: text
+      cls: Wb.Text
+      events:
+        change: 'app.grid1.delayLoad({ comps: app.search });'
+      properties:
+        cid: search
+        clearButton: 'true'
+        flex: '1'
+        maxWidth: 20em
+        minWidth: 5em
+        placeholder: '@Str.search'
+      text: search
+    properties:
+      cid: tbar
+      isProperty: 'true'
+    text: tbar
+  - _expanded: true
+    _icon: grid
+    cls: Wb.Grid
+    events:
+      itemdblclick: app.editBtn.fireEvent('click');
+    items:
+    - _expanded: true
+      _icon: array
+      cls: Wb.Array
+      items:
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: rowNumCol
+          rowNum: 'true'
+        text: rowNumCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: codeCol
+          fieldName: code
+          text: Code
+          width: 5em
+        text: codeCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: fullNameCol
+          fieldName: full_name
+          text: Full name
+          width: 13em
+        text: fullNameCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: usernameCol
+          fieldName: user_name
+          text: Username
+        text: usernameCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: deptCol
+          fieldName: dept_name
+          render: Wb.Column.addSubText(el, value, data.dept_code);
+          text: Department
+        text: deptCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: birthDateCol
+          fieldName: birth_date
+          text: Birth date
+        text: birthDateCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: genderCol
+          fieldName: gender
+          keyValue: 'true'
+          text: Gender
+          width: 6em
+        text: genderCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: emailCol
+          fieldName: email
+          text: Email
+          width: 18em
+        text: emailCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: salaryCol
+          fieldName: salary
+          text: Salary
+          type: usd
+          width: 9em
+        text: salaryCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: cvCol
+          fieldName: cv
+          text: CV
+          width: 15em
+        text: cvCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: photoCol
+          fieldName: photo
+          render: |-
+            if (value) {
+              let img = el.addEl('w-center').addTag('img');
+              img.style.width = '2em';
+              img.style.height = '2em';
+              img.src = xpath + '&xaction=getPhoto&sid=' + data.sid + '&' + Wb.getId();
+            } else {
+              el.style.height = '2em';
+            }
+          text: Photo
+          width: 5em
+        text: photoCol
+      properties:
+        cid: columns
+      text: columns
+    properties:
+      cid: grid1
+      multiSelect: 'true'
+      url: '@xpath + ''&xaction=select'''
+    text: grid1
+  properties:
+    autoContextMenu: 'true'
+    cid: viewport1
+    layout: fit
+  text: viewport1
+properties:
+  cid: module
+  remark: Dialog based database CRUD.
+  serverScript: |-
+    let action = Params.xaction;
+    if (!action) return;
+    let actions = {
+      select() {
+        let sql;
+
+        sql = `
+            select a.*,b.user_name,c.dept_name,c.dept_code from wb_staff a, wb_user b, wb_dept c
+            where a.user_id=b.sid and a.dept_id=c.sid
+            `;
+        if (Params.search) {
+          Wb.setLike('search');
+          sql += ' and (a.full_name like {?search?} or a.code like {?search?} or b.user_name like {?search?})';
+        }
+        sql += ' order by a.code';
+        Wb.sendRowx({ sql, kv: { gender: 'gender' } });
+      },
+      add() {
+        let rec = { sid: Wb.getId() };
+
+        Wb.set(rec);
+        Wb.sync({ tableName: 'wb_staff', insert: Params });
+        Wb.send(rec);
+      },
+      edit() {
+        // Params contains blob/photo fields
+        Wb.sync({ tableName: 'wb_staff', update: Params });
+      },
+      del() {
+        let del = Wb.getObject('del');
+
+        Wb.sync({ tableName: 'wb_staff', del });
+      },
+      getPhoto() {
+        let row = Wb.getRow({
+          sql: 'select photo from wb_staff where sid={?sid?}',
+          blob: true
+        });
+        if (row?.photo)
+          Wb.exportData(row.photo);
+        else
+          Wb.exportData(new Wb.File(true, 'wb/images/null.png').stream);
+      },
+      selectUsers() {
+        let sql;
+
+        sql = 'select sid,user_name from wb_user';
+        if (Params.query) {
+          Wb.setLike('query');
+          sql += ' where user_name like {?query?}';
+        }
+        sql += ' order by user_name';
+        Wb.sendRows(sql);
+      },
+      selectDeptTree() {
+        let searchClause = '', query = Params.query, firstItem, sql, rows;
+
+        if (query) {
+          Wb.setLike('query');
+          searchClause = 'and (dept_code like {?query?} or dept_name like {?query?})'
+        } else {
+          Params.parent_id = Params.sid || '0';
+          searchClause = 'and a.parent_id={?parent_id?}';
+        }
+        sql = `
+            select a.sid, a.dept_code, a.dept_name, 'folder1' as "_icon",
+            case when (select count(*) from wb_dept b where b.parent_id=a.sid)>0 then 1 else 0 end as items
+            from wb_dept a where a.status=1 ${searchClause} order by a.dept_code
+            `;
+        rows = Wb.getRows({ sql, rs: query ? 100 : -1 });
+        if (!query && !Params.sid && (firstItem = rows[0]) && rows.length == 1)
+          firstItem._expanded = true;
+        Wb.send(rows);
+      }
+    };
+    actions[action]();
+tags: ''
+text: module
+title: ''

@@ -1,0 +1,11 @@
+{
+  "title": "生产计划",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "group_mps.xwl",
+    "production_mps.xwl",
+    "plan_scheduling_aps.xwl"
+  ]
+}

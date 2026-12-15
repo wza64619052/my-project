@@ -1,0 +1,10 @@
+{
+  "title": "楦模管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "shoe_last_inbound.xwl",
+    "shoe_last_outbound.xwl"
+  ]
+}

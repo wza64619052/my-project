@@ -1,0 +1,14 @@
+_icon: module
+cls: Wb.Module
+hideInMenu: 'false'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: '*Server script to delete leave records.'
+  serverScript: function main(){const e=Wb.load("./util.mjs");Params.flowId=Wb.getObject("del").$flow_id;Wb.startTrans();e.checkProcess();Wb.sql("delete
+    from wb_flow where sid={?flowId?}");Wb.sql("delete from wb_flow_user where flow_id={?flowId?}");Wb.sql("delete
+    from wb_leave where flow_id={?flowId?}")}main();
+tags: ''
+text: module
+title: ''

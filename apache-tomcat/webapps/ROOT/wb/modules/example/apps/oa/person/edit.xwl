@@ -1,0 +1,16 @@
+_icon: module
+cls: Wb.Module
+hideInMenu: 'false'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: '*Server script for updating existing staff data.'
+  serverScript: |-
+    function main() {
+      Wb.sync({ tableName: 'wb_staff', update: Params });
+    }
+    main();
+tags: ''
+text: module
+title: ''

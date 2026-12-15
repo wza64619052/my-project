@@ -1,0 +1,13 @@
+{
+  "title": "基础资料",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "shift.xwl",
+    "attendance_scheduling.xwl",
+    "attendance_param_setting_list.xwl",
+    "date_weekday_gai.xwl",
+    "attendance_param_setting.xwl"
+  ]
+}

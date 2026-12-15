@@ -1,0 +1,196 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+events:
+  finalize: |-
+    // 防闪烁：首屏同步盖一层全屏渐变遮罩，遮住原始登录页（不依赖任何 app 对象引用）
+    (function () {
+      try {
+        if (document.getElementById('lk-boot-cover')) return;
+        var pref = localStorage.getItem('wb.login.theme');
+        var h = new Date().getHours();
+        var night = pref === 'night' || (pref !== 'day' && (h < 6 || h >= 18));
+        var bg = night
+          ? 'linear-gradient(160deg,#060b1a 0%,#0a1228 12%,#0d1630 25%,#0b1024 38%,#0e1a35 50%,#0a1228 62%,#0c142e 75%,#080e22 88%,#050a1c 100%)'
+          : 'linear-gradient(160deg,#d2dcf0 0%,#c7d6ed 15%,#bccae0 30%,#d0d5e8 45%,#b8c8db 55%,#c5d4e6 70%,#d0ddf0 85%,#dce4f2 100%)';
+        var st = document.createElement('style');
+        st.textContent = '#lk-boot-cover{position:fixed;left:0;top:0;right:0;bottom:0;'
+          + 'z-index:2147483000;background:' + bg + ';}'
+          + '@keyframes lkCoverOut{to{opacity:0;visibility:hidden;}}'
+          + '#lk-boot-cover.lk-out{animation:lkCoverOut .4s ease 8s forwards;}';
+        (document.head || document.documentElement).appendChild(st);
+        var cover = document.createElement('div');
+        cover.id = 'lk-boot-cover';
+        (document.body || document.documentElement).appendChild(cover);
+        // 皮肤脚本就绪时会给 html 加 lk-page 类，检测到即移除遮罩
+        if (window.MutationObserver) {
+          var obs = new MutationObserver(function () {
+            if (document.documentElement.classList.contains('lk-page')) {
+              var c = document.getElementById('lk-boot-cover');
+              if (c && c.parentNode) c.parentNode.removeChild(c);
+              obs.disconnect();
+            }
+          });
+          obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+        }
+        // 兜底：皮肤脚本异常时 8 秒后自动淡出遮罩，避免一直盖住页面
+        setTimeout(function () {
+          var c = document.getElementById('lk-boot-cover');
+          if (c) c.className = 'lk-out';
+        }, 50);
+      } catch (e) {}
+    })();
+    app.panel1.setLoginFocus();
+    // 同步加载皮肤：在首屏绘制前完成，彻底避免闪老界面（失败时回退异步）
+    (function () {
+      function read(url) {
+        try {
+          var x = new XMLHttpRequest();
+          x.open('GET', url, false);
+          x.send(null);
+          if (x.status === 200 || x.status === 0) return x.responseText;
+        } catch (e) {}
+        return '';
+      }
+      var ts = Date.now();
+      var css = read(Wb.resolveAlias('@theme/login-skin.css') + '?_=' + ts);
+      if (css) {
+        var st = document.createElement('style');
+        st.id = 'lk-skin-style';
+        st.textContent = css;
+        (document.head || document.documentElement).appendChild(st);
+      }
+      var js = read(Wb.resolveAlias('@theme/login_skin.js') + '?_=' + ts);
+      if (js) { try { (0, eval)(js); } catch (e) {} }
+      if (window.WbLoginSkin) { WbLoginSkin.start(app); return; }
+      // 兜底：同步读取失败才走原来的异步加载
+      Wb.load('@theme/login-skin.css', function () {
+        Wb.load('@theme/login_skin.js', function () {
+          if (window.WbLoginSkin) WbLoginSkin.start(app);
+        });
+      });
+    })();
+hideInMenu: 'false'
+icon: ''
+img: ''
+items:
+- _expanded: true
+  _icon: viewport
+  cls: Wb.Viewport
+  items:
+  - _expanded: true
+    _icon: toolbar
+    cls: Wb.Toolbar
+    items:
+    - _icon: logo
+      cls: Wb.Icon
+      properties:
+        cid: logoIcon
+        fontSize: 3em
+        icon: geejing
+      text: logoIcon
+    - _expanded: true
+      _icon: label
+      cls: Wb.Label
+      properties:
+        cid: titleLabel
+        fontSize: 2em
+        style: 'font-weight: bold; color: #333;'
+        text: _$title$_
+      text: titleLabel
+    - _icon: right1
+      cls: Wb.Fill
+      properties:
+        cid: fill1
+        visible: '@!Globals.smallScreen'
+      text: fill1
+    - _expanded: true
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: window.open('https://www.geejing.com');
+      properties:
+        cid: websiteItem
+        fontSize: 1.5em
+        icon: earth
+        plainIcon: 'true'
+        tip: '@Str.officialWebsite'
+        visible: '@!Globals.smallScreen'
+      text: websiteItem
+    - _icon: space
+      cls: Wb.Space
+      properties:
+        cid: space1
+        visible: '@!Globals.smallScreen'
+      text: space1
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: window.location = 'mailto:contact@geejing.com';
+      properties:
+        cid: emailItem
+        fontSize: 1.5em
+        icon: mail
+        plainIcon: 'true'
+        tip: '@Str.email'
+        visible: '@!Globals.smallScreen'
+      text: emailItem
+    properties:
+      cid: tbar
+      isProperty: 'true'
+      padding: 'true'
+    text: tbar
+  - _expanded: true
+    _icon: panel
+    cls: Wb.Panel
+    events:
+      ready: |-
+        let form = Wb.createLoginPanel(this, f => location.replace('home'), false, _$verifyCode$_);
+        if (_$showTip$_)
+          form.add({ cname: 'displayField', icon: 'info', value: Str.firstLoginTip });
+    properties:
+      cid: panel1
+      cls: w-limit-width
+      style: box-shadow:#00000055 0px 2px 10px 5px
+    text: panel1
+  - _expanded: true
+    _icon: toolbar
+    cls: Wb.Toolbar
+    items:
+    - _icon: label
+      cls: Wb.Label
+      properties:
+        cid: copyrightLabel
+        fontSize: .8em
+        style: color:#555
+        text: Copyright © Geejing, All Rights Reserved.
+      text: copyrightLabel
+    properties:
+      cid: bbar
+      isProperty: 'true'
+      layout: hmiddle
+      padding: 'true'
+    text: bbar
+  properties:
+    autoScroll: 'true'
+    bodyStyle: 'background:linear-gradient(160deg,#d2dcf0 0%,#c7d6ed 15%,#bccae0 30%,#d0d5e8 45%,#b8c8db 55%,#c5d4e6 70%,#d0ddf0 85%,#dce4f2 100%);'
+    border: 'false'
+    cid: viewport1
+    layout: middle
+  text: viewport1
+properties:
+  cid: module
+  loginRequired: 'false'
+  remark: Default index page.
+  serverScript: |-
+    Wb.set({
+      title: Wb.getConfig('sys.app.title'),
+      verifyCode: Wb.getConfig('sys.session.verifyCode'),
+      showTip: !Config.isDemo && !!Wb.getRecord("select 1 from wb_user where user_name='admin' and login_times=0")
+    });
+  theme: 'true'
+  title: _$title$_
+tags: '{url: ''index'', newWin: true}'
+text: module
+title: ''

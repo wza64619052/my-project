@@ -1,0 +1,484 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+events:
+  beforeunload: |-
+    if (!app.saveItemBtn.disabled)
+      return false;
+  initialize: |-
+    Wb.apply(app, {
+      onChange() {
+        app.saveItemBtn.disabled = false;
+      },
+      saveItem(callback) {
+        app.itemGrid.sync({
+          url: xpath + '&xaction=saveItem',
+          success() {
+            app.saveItemBtn.disabled = true;
+            callback?.();
+          }
+        });
+      }
+    });
+hideInMenu: 'false'
+icon: ''
+img: ''
+items:
+- _expanded: true
+  _icon: window
+  cls: Wb.Window
+  items:
+  - _icon: title
+    cls: Wb.Title
+    properties:
+      cid: generalTitle
+      title: General Information
+    text: generalTitle
+  - _icon: calendar
+    cls: Wb.Date
+    properties:
+      cid: order_date
+      required: 'true'
+      text: Order Date
+    text: order_date
+  - _expanded: true
+    _icon: text
+    cls: Wb.Text
+    properties:
+      cid: customer_name
+      required: 'true'
+      text: Customer Name
+    text: customer_name
+  - _icon: title
+    cls: Wb.Title
+    properties:
+      cid: remarkTitle
+      title: Remark
+    text: remarkTitle
+  - _icon: textarea
+    cls: Wb.TextArea
+    properties:
+      cid: remark
+      flex: '1'
+      minHeight: 5em
+    text: remark
+  properties:
+    autoGrid: 'true'
+    cid: orderWin
+    defaults: '({ labelWidth: ''12em'' })'
+    layout: form1
+    resetDialog: 'true'
+    width: 50em
+  text: orderWin
+- _expanded: true
+  _icon: viewport
+  cls: Wb.Viewport
+  items:
+  - _expanded: true
+    _icon: container
+    cls: Wb.Container
+    items:
+    - _icon: text
+      cls: Wb.Text
+      properties:
+        cid: customerSearch
+        clearButton: 'true'
+        placeholder: Customer name
+        text: Customer
+        width: 18em
+      text: customerSearch
+    - _icon: button
+      cls: Wb.Button
+      events:
+        click: 'app.orderGrid.load({ comps: app.searchCt });'
+      properties:
+        cid: searchBtn
+        icon: search
+        shrinkSelf: 'false'
+        text: Search
+      text: searchBtn
+    - _expanded: true
+      _icon: button
+      cls: Wb.Button
+      events:
+        click: |-
+          Wb.reset(app.searchCt);
+          app.orderGrid.load();
+      properties:
+        cid: resetBtn
+        icon: undo
+        shrinkSelf: 'false'
+        text: Reset
+      text: resetBtn
+    properties:
+      cid: searchCt
+      gap: 'true'
+      layout: row
+      padding: 'true'
+    text: searchCt
+  - _expanded: true
+    _icon: container
+    cls: Wb.Container
+    items:
+    - _expanded: true
+      _icon: panel
+      cls: Wb.Panel
+      items:
+      - _expanded: true
+        _icon: container
+        cls: Wb.Container
+        items:
+        - _icon: label1
+          cls: Wb.DisplayField
+          properties:
+            cid: orderTitle
+            icon: form
+            value: Order
+          text: orderTitle
+        - _icon: right1
+          cls: Wb.Fill
+          properties:
+            cid: fill1
+          text: fill1
+        - _icon: button
+          cls: Wb.Button
+          events:
+            click: app.orderGrid.insertRecord(xpath + '&xaction=addOrder', app.orderWin);
+          properties:
+            cid: addOrderBtn
+            icon: add
+            text: New Order
+          text: addOrderBtn
+        - _icon: button
+          cls: Wb.Button
+          events:
+            click: app.orderGrid.editRecord(xpath + '&xaction=editOrder', app.orderWin);
+          properties:
+            cid: editOrderBtn
+            icon: edit
+            text: Edit
+          text: editOrderBtn
+        - _icon: button
+          cls: Wb.Button
+          events:
+            click: app.orderGrid.removeRecords(xpath + '&xaction=delOrder', 'customer_name');
+          properties:
+            cid: delOrderBtn
+            icon: delete
+            text: Delete
+          text: delOrderBtn
+        - _expanded: true
+          _icon: button
+          cls: Wb.Button
+          events:
+            click: app.orderGrid.reload();
+          properties:
+            cid: refreshOrderBtn
+            icon: refresh
+            text: Refresh
+          text: refreshOrderBtn
+        properties:
+          cid: orderTools
+          gap: 'true'
+          layout: row
+          padding: 'true'
+        text: orderTools
+      - _expanded: true
+        _icon: grid
+        cls: Wb.Grid
+        events:
+          itemdblclick: app.editOrderBtn.fireEvent('click');
+          selectionchange: |-
+            let data = this.selectionData;
+
+            app.itemTitle.value = Wb.composeText(app.itemTitle.value, data ? data.customer_name : '');
+            app.itemPanel.disabled = !data;
+            app.selOrderData = data;
+            app.itemGrid.load();
+        items:
+        - _expanded: true
+          _icon: array
+          cls: Wb.Array
+          items:
+          - _expanded: true
+            _icon: column
+            cls: Wb.Column
+            properties:
+              cid: rowNumCol
+              rowNum: 'true'
+            text: rowNumCol
+          - _expanded: true
+            _icon: column
+            cls: Wb.Column
+            properties:
+              cid: orderDateCol
+              fieldName: order_date
+              text: Date
+              width: 8em
+            text: orderDateCol
+          - _expanded: true
+            _icon: column
+            cls: Wb.Column
+            properties:
+              cid: customerNameCol
+              fieldName: customer_name
+              text: Customer Name
+              width: 20em
+            text: customerNameCol
+          - _expanded: true
+            _icon: column
+            cls: Wb.Column
+            properties:
+              cid: remarkCol
+              fieldName: remark
+              text: Remark
+              width: '-1'
+            text: remarkCol
+          properties:
+            cid: columns
+          text: columns
+        properties:
+          cid: orderGrid
+          flex: '1'
+          multiSelect: 'true'
+          url: '@xpath + ''&xaction=selectOrder'''
+        text: orderGrid
+      properties:
+        cid: orderPanel
+        flex: '1'
+        layout: column
+        minHeight: 10em
+        roundBorder: 'true'
+      text: orderPanel
+    - _icon: splitter
+      cls: Wb.Splitter
+      properties:
+        cid: splitter1
+        enterShowTarget: 'true'
+      text: splitter1
+    - _expanded: true
+      _icon: panel
+      cls: Wb.Panel
+      items:
+      - _expanded: true
+        _icon: container
+        cls: Wb.Container
+        items:
+        - _icon: label1
+          cls: Wb.DisplayField
+          properties:
+            cid: itemTitle
+            icon: list
+            value: Order Items
+          text: itemTitle
+        - _icon: right1
+          cls: Wb.Fill
+          properties:
+            cid: fill1
+          text: fill1
+        - _icon: button
+          cls: Wb.Button
+          events:
+            click: 'app.itemGrid.addRecord({ order_id: app.selOrderData.sid });'
+          properties:
+            cid: addItemBtn
+            icon: add
+            text: New Item
+          text: addItemBtn
+        - _icon: button
+          cls: Wb.Button
+          events:
+            click: app.itemGrid.delRecords();
+          properties:
+            cid: delItemBtn
+            icon: delete
+            text: Delete
+          text: delItemBtn
+        - _icon: divider
+          cls: Wb.Divider
+          properties:
+            cid: divider1
+          text: divider1
+        - _icon: button
+          cls: Wb.Button
+          events:
+            click: app.saveItem();
+          properties:
+            cid: saveItemBtn
+            disabled: 'true'
+            icon: save
+            text: Save
+          text: saveItemBtn
+        properties:
+          cid: itemTools
+          gap: 'true'
+          layout: row
+          padding: 'true'
+        text: itemTools
+      - _expanded: true
+        _icon: grid
+        cls: Wb.Grid
+        events:
+          beforeload: |-
+            params.order_id = app.selOrderData?.sid;
+            return this.saveConfirm(app.saveItemBtn, app.saveItem);
+          editing: app.onChange();
+          itemchange: app.onChange();
+        items:
+        - _expanded: true
+          _icon: array
+          cls: Wb.Array
+          items:
+          - _expanded: true
+            _icon: column
+            cls: Wb.Column
+            properties:
+              cid: rowNumCol
+              rowNum: 'true'
+            text: rowNumCol
+          - _expanded: true
+            _icon: column
+            cls: Wb.Column
+            items:
+            - _expanded: true
+              _icon: text
+              cls: Wb.Text
+              properties:
+                cid: editor
+                isProperty: 'true'
+                required: 'true'
+              text: editor
+            properties:
+              cid: productNameCol
+              fieldName: product_name
+              text: Product Name
+              width: 15em
+            text: productNameCol
+          - _expanded: true
+            _icon: column
+            cls: Wb.Column
+            items:
+            - _expanded: true
+              _icon: number-edit
+              cls: Wb.Number
+              properties:
+                cid: editor
+                decimalCount: '0'
+                isProperty: 'true'
+              text: editor
+            properties:
+              cid: qtyCol
+              fieldName: qty
+              text: Quantity
+              width: 15em
+            text: qtyCol
+          - _expanded: true
+            _icon: column
+            cls: Wb.Column
+            items:
+            - _expanded: true
+              _icon: number-edit
+              cls: Wb.Number
+              properties:
+                cid: editor
+                decimalCount: '2'
+                isProperty: 'true'
+              text: editor
+            properties:
+              cid: priceCol
+              fieldName: price
+              text: Price
+              width: 15em
+            text: priceCol
+          properties:
+            cid: columns
+          text: columns
+        properties:
+          autoLoad: 'false'
+          cid: itemGrid
+          editable: 'true'
+          flex: '1'
+          url: '@xpath + ''&xaction=selectItem'''
+        text: itemGrid
+      properties:
+        cid: itemPanel
+        disabled: 'true'
+        height: 50%
+        layout: column
+        roundBorder: 'true'
+      text: itemPanel
+    properties:
+      background: 'true'
+      cid: clientCt
+      flex: '1'
+      layout: column
+      padding: 'true'
+    text: clientCt
+  properties:
+    cid: viewport1
+    layout: column
+  text: viewport1
+properties:
+  cid: module
+  remark: Master-Detail database CRUD.
+  serverScript: |-
+    let action = Params.xaction;
+    if (!action) return;
+    let actions = {
+      selectOrder() {
+        let sql;
+
+        sql = `select * from om_order`;
+        if (Params.customerSearch) {
+          Wb.setLike('customerSearch');
+          sql += ' where customer_name like {?customerSearch?}';
+        }
+        sql += ' order by customer_name';
+        Wb.sendRowx(sql);
+      },
+      addOrder() {
+        let rec = { sid: Wb.getId() };
+
+        Wb.set(rec);
+        Wb.sync({ tableName: 'om_order', insert: Params });
+        Wb.send(rec);
+      },
+      editOrder() {
+        Wb.sync({ tableName: 'om_order', update: Params });
+      },
+      delOrder() {
+        let del = Wb.getObject('del'), delItems;
+
+        Wb.sync({ tableName: 'om_order', del });
+        delItems = [];
+        del.each(item => delItems.push({ $order_id: item.$sid }));
+        Wb.syncFree({ tableName: 'om_order_item', del: delItems, whereFields: 'order_id' });
+      },
+      selectItem() {
+        let sql;
+
+        sql = `select * from om_order_item where order_id={?order_id?} order by product_name`;
+        Wb.sendRowx(sql);
+      },
+      saveItem() {
+        let sid, rec, insert = [];
+
+        Params.insert?.forEach(item => {
+          sid = Wb.getId();
+          rec = { sid };
+          Wb.apply(item, rec);
+          insert.push(rec);
+        });
+        Wb.sync({
+          tableName: 'om_order_item',
+          insert: Params.insert,
+          update: Params.update,
+          del: Params.del
+        });
+        Wb.send({ insert });
+      }
+    };
+    actions[action]();
+tags: ''
+text: module
+title: ''

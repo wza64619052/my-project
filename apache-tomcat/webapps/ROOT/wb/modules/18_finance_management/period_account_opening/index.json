@@ -1,0 +1,18 @@
+{
+  "title": "期初开账",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "supplier_account_kai.xwl",
+    "supplier_opening.xwl",
+    "currency_data.xwl",
+    "tax_rate_data.xwl",
+    "non_reconciliation.xwl",
+    "payment_method.xwl",
+    "customer_account_kai.xwl",
+    "trial_balance.xwl",
+    "order_exchange_rate_income.xwl",
+    "month_exchange_rate_setting.xwl"
+  ]
+}

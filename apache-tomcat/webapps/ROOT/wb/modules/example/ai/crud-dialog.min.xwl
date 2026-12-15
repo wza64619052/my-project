@@ -1,0 +1,44 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+events:
+  initialize: Wb.apply(app,{checkExists(e){if(e?.toLowerCase().includes("wb_staff_code")){Wb.error(Str.alreadyExists.format(app.code.value),(e=>app.code.focus(false,true)))}}});Wb.make(app,{cname:"window",layout:"grid2",resetDialog:true,autoGrid:true,cid:"editWin",items:[{cname:"title",title:"General
+    Information",cid:"generalTitle"},{cname:"text",text:"Code",maxLength:5,required:true,cid:"code"},{cname:"fileInput",browseMode:true,browseHeight:"8em",text:"Photo",gridRow:"span
+    3",accept:".png",cid:"photo"},{cname:"text",required:true,cid:"full_name",text:"Full
+    name"},{cname:"select",bindField:"user_id",forceSelect:true,text:"Username",valueField:"sid",required:true,url:xpath+"&xaction=selectUsers",cid:"user_name",textField:"user_name"},{cname:"select",clearButton:true,gridColumn:"span
+    2",valueMap:{sid:"dept_id",dept_name:"dept_name",dept_code:"dept_code"},treePicker:true,text:"Dept
+    name",required:true,url:xpath+"&xaction=selectDeptTree",cid:"dept_name",subtextField:"dept_code",textField:"dept_name"},{cname:"date",cid:"birth_date",text:"Birth
+    date"},{cname:"select",keyName:"gender",cid:"gender",text:"Gender"},{cname:"number",decimalCount:2,cid:"salary",text:"Salary"},{cname:"title",title:"Personal
+    Resume",cid:"cvTitle"},{cname:"textArea",gridColumn:"span 2",cid:"cv",height:"8em"}]});Wb.make(app,{cname:"viewport",autoContextMenu:true,layout:"fit",cid:"viewport1",tbar:{cname:"toolbar",items:[{icon:"add",text:Str.add,keys:"Ctrl+E",cid:"addBtn",events:{click(e,t){let
+    a=app.editWin;a.icon="add";a.title=Str.add;a.focusControl=null;a.okHandler=(e,t)=>{Wb.ajax({url:xpath+"&xaction=add",params:t,json:true,success(a){app.grid1.appendRecord(Wb.apply(t,a));e.hide()},failure(e){app.checkExists(e)}})};a.show();a.resetScroll()}}},{icon:"edit",text:Str.edit,keys:"Ctrl+J",cid:"editBtn",events:{click(e,t){let
+    a=app.editWin,d=app.grid1.selection,i;if(!d){Wb.tipSelect();return}i=d.data;a.icon="edit";a.title=Str.edit+"
+    - "+i.code;a.focusControl=true;Wb.setValue(a,i);a.down("photo").preview(xpath+"&xaction=getPhoto&sid="+i.sid+"&"+Wb.getId());a.okHandler=(e,t)=>{Wb.ajax({url:xpath+"&xaction=edit",params:d.getDiffer(t),json:true,success(a){d.update(Wb.apply(t,a));e.hide()},failure(e){app.checkExists(e)}})};a.show()}}},{icon:"delete",text:Str.del,keys:"Ctrl+D",cid:"delBtn",events:{click(e,t){let
+    a=app.grid1,d=a.selections;if(!d.length){Wb.tipSelect();return}Wb.confirm(Wb.getActionHint(d,"code"),(e=>{Wb.ajax({url:xpath+"&xaction=del",params:{del:a.originData},success(){a.delRecords()}})}))}}},{cname:"divider",cid:"divider1"},{cname:"text",minWidth:"5em",clearButton:true,placeholder:Str.search,flex:1,cid:"search",maxWidth:"20em",events:{change(e,t,a){app.grid1.delayLoad({comps:app.search})}}}]},items:[{cname:"grid",url:xpath+"&xaction=select",cid:"grid1",multiSelect:true,columns:[{cname:"column",cid:"rowNumCol",rowNum:true},{cname:"column",width:"5em",fieldName:"code",text:"Code",cid:"codeCol"},{cname:"column",width:"13em",fieldName:"full_name",text:"Full
+    name",cid:"fullNameCol"},{cname:"column",cid:"usernameCol",fieldName:"user_name",text:"Username"},{cname:"column",fieldName:"dept_name",text:"Department",render(e,t,a,d){Wb.Column.addSubText(d,e,t.dept_code)},cid:"deptCol"},{cname:"column",cid:"birthDateCol",fieldName:"birth_date",text:"Birth
+    date"},{cname:"column",width:"6em",fieldName:"gender",text:"Gender",keyValue:true,cid:"genderCol"},{cname:"column",width:"18em",fieldName:"email",text:"Email",cid:"emailCol"},{cname:"column",width:"9em",fieldName:"salary",text:"Salary",type:"usd",cid:"salaryCol"},{cname:"column",width:"15em",fieldName:"cv",text:"CV",cid:"cvCol"},{cname:"column",width:"5em",fieldName:"photo",text:"Photo",render(e,t,a,d){if(e){let
+    e=d.addEl("w-center").addTag("img");e.style.width="2em";e.style.height="2em";e.src=xpath+"&xaction=getPhoto&sid="+t.sid+"&"+Wb.getId()}else{d.style.height="2em"}},cid:"photoCol"}],events:{itemdblclick(e,t,a){app.editBtn.fireEvent("click")}}}]});
+hideInMenu: 'false'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: Dialog based database CRUD.
+  serverScript: let action=Params.xaction;if(!action)return;let actions={select(){let
+    e;e=`\n        select a.*,b.user_name,c.dept_name,c.dept_code from wb_staff a,
+    wb_user b, wb_dept c\n        where a.user_id=b.sid and a.dept_id=c.sid\n        `;if(Params.search){Wb.setLike("search");e+="
+    and (a.full_name like {?search?} or a.code like {?search?} or b.user_name like
+    {?search?})"}e+=" order by a.code";Wb.sendRowx({sql:e,kv:{gender:"gender"}})},add(){let
+    e={sid:Wb.getId()};Wb.set(e);Wb.sync({tableName:"wb_staff",insert:Params});Wb.send(e)},edit(){Wb.sync({tableName:"wb_staff",update:Params})},del(){let
+    e=Wb.getObject("del");Wb.sync({tableName:"wb_staff",del:e})},getPhoto(){let e=Wb.getRow({sql:"select
+    photo from wb_staff where sid={?sid?}",blob:true});if(e?.photo)Wb.exportData(e.photo);else
+    Wb.exportData(new Wb.File(true,"wb/images/null.png").stream)},selectUsers(){let
+    e;e="select sid,user_name from wb_user";if(Params.query){Wb.setLike("query");e+="
+    where user_name like {?query?}"}e+=" order by user_name";Wb.sendRows(e)},selectDeptTree(){let
+    e="",a=Params.query,s,t,r;if(a){Wb.setLike("query");e="and (dept_code like {?query?}
+    or dept_name like {?query?})"}else{Params.parent_id=Params.sid||"0";e="and a.parent_id={?parent_id?}"}t=`\n        select
+    a.sid, a.dept_code, a.dept_name, 'folder1' as "_icon",\n        case when (select
+    count(*) from wb_dept b where b.parent_id=a.sid)>0 then 1 else 0 end as items\n        from
+    wb_dept a where a.status=1 ${e} order by a.dept_code\n        `;r=Wb.getRows({sql:t,rs:a?100:-1});if(!a&&!Params.sid&&(s=r[0])&&r.length==1)s._expanded=true;Wb.send(r)}};actions[action]();
+tags: ''
+text: module
+title: ''

@@ -1,0 +1,14 @@
+{
+  "title": "物料管理",
+  "icon": "archive",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "warehouse_workbench.xwl",
+    "production_material_prep_management",
+    "material_inbound_management",
+    "material_outbound_management",
+    "material_inventory_management",
+    "material_report"
+  ]
+}

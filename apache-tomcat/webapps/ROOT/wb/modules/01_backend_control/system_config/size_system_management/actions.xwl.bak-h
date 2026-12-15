@@ -1,0 +1,109 @@
+_icon: module
+cls: Wb.Module
+hideInMenu: 'true'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: 'Server-side CRUD for 码制管理（配码维护 + 鞋码绑定）。'
+  serverScript: |-
+    let MAIN_FIELDS = ['code','layer','sort_order','is_standard','title','ref_code',
+                       'mat_code','mat_ref','mat_fill','notice_qty','enabled','remark'];
+
+    let actions = {
+      /** 配码维护表：查询（预告数之前的字段 + 已绑鞋码摘要） */
+      select() {
+        let sql = `select m.sid, ${MAIN_FIELDS.map(f => 'm.' + f).join(',')},
+                          (select group_concat(b.size_code order by b.sort_order separator ',')
+                             from wb_size_bind b where b.main_sid = m.sid) as bind_info
+                   from wb_size_system m`;
+        if (Params.search) {
+          Wb.setLike('search');
+          sql += ` where title like {?search?} or code like {?search?} or ref_code like {?search?}`;
+        }
+        sql += ` order by sort_order, code`;
+        Wb.sendRowx({ sql });
+      },
+      /** 鞋码详情表：列出全部鞋码并标记当前行是否已绑定；only_bound=1 时只看已绑 */
+      selectSizes() {
+        // main_sid 为系统内部 sid（32位十六进制），白名单校验后内联，避免注入
+        let mainSid = String(Params.main_sid || '').replace(/[^0-9a-zA-Z_-]/g, '');
+        let sql = `select c.size_code, c.sort_order,
+                          case when b.sid is null then 0 else 1 end as checked
+                   from wb_size_code c
+                   left join wb_size_bind b
+                     on b.size_code = c.size_code and b.main_sid = '${mainSid}'`;
+        if (Params.only_bound === '1' || Params.only_bound === 1)
+          sql += ` where b.sid is not null`;
+        sql += ` order by c.sort_order`;
+        Wb.sendRowx(sql);
+      },
+      /** 鞋码详情表：当前配码行已绑定的鞋码 */
+      selectBind() {
+        let mainSid = String(Params.main_sid || '').replace(/[^0-9a-zA-Z_-]/g, '');
+        let sql = `select b.sid, b.size_code, b.sort_order
+                   from wb_size_bind b
+                   where b.main_sid = '${mainSid}'
+                   order by b.sort_order`;
+        Wb.sendRowx(sql);
+      },
+      /** 保存某配码行的鞋码绑定：先删该行全部，再按传入码列表重建 */
+      saveBind() {
+        let mainSid = Params.main_sid;
+        if (!mainSid) Wb.raise('SIZE_MAIN_REQUIRED');
+        let codes = Wb.likeArray(Params.codes) ? Params.codes : [];
+        Wb.sql({ sql: `delete from wb_size_bind where main_sid = {?main_sid?}`,
+                 params: { main_sid: mainSid }, returns: false });
+        let order = 0;
+        codes.forEach(function (code) {
+          if (!code) return;
+          Wb.sql({
+            sql: `insert into wb_size_bind (sid, main_sid, size_code, sort_order)
+                  values ({?sid?}, {?main_sid?}, {?size_code?}, {?sort_order?})`,
+            params: { sid: Wb.getId(), main_sid: mainSid, size_code: String(code), sort_order: order++ },
+            returns: false
+          });
+        });
+        Wb.send({ saved: codes.length });
+      },
+      /** 配码维护表：批量保存（表格内编辑 sync） */
+      save() {
+        let insert = [], update = [];
+        const isEmpty = v => v == null || String(v).trim() === '';
+        (Params.insert || []).forEach(item => {
+          if (!item) return;
+          if (isEmpty(item.code)) Wb.raise('SIZE_CODE_REQUIRED');
+          if (isEmpty(item.title)) Wb.raise('SIZE_TITLE_REQUIRED');
+          let rec = { sid: item.sid || Wb.getId() };
+          MAIN_FIELDS.forEach(f => { if (item[f] !== undefined && item[f] !== null) rec[f] = item[f]; });
+          insert.push(rec);
+        });
+        (Params.update || []).forEach(u => {
+          if (!u) return;
+          let rec = Object.assign({}, u);
+          delete rec.checked;
+          update.push(rec);
+        });
+        let del = (Params.del || []).map(d => ({ sid: d.sid || d }));
+        Wb.sync({ tableName: 'wb_size_system', insert, update, del });
+        Wb.send({ saved: insert.length + update.length + del.length });
+      },
+      /** 配码维护表：删除选中（含级联删除鞋码绑定） */
+      del() {
+        let del = Wb.getObject('del');
+        if (Wb.likeArray(del)) del = del.filter(function (r) { return r && r.sid; });
+        if (del && (!Wb.likeArray(del) || del.length)) {
+          let sids = Wb.likeArray(del) ? del.map(r => r.sid) : [del.sid];
+          sids.forEach(function (sid) {
+            Wb.sql({ sql: `delete from wb_size_bind where main_sid = {?main_sid?}`,
+                     params: { main_sid: sid }, returns: false });
+          });
+          Wb.sync({ tableName: 'wb_size_system', del });
+        }
+        Wb.send({});
+      }
+    };
+    actions[Params.xaction]();
+tags: ''
+text: module
+title: ''

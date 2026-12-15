@@ -1,0 +1,13 @@
+{
+  "title": "基础档案",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "mold_material_archive.xwl",
+    "die_mold_confirmation.xwl",
+    "mold_archive.xwl",
+    "mold_location.xwl",
+    "mold_registration.xwl"
+  ]
+}

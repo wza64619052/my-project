@@ -1,0 +1,9 @@
+{
+  "title": "开发色卡管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "development_sample_color_card_confirmation.xwl"
+  ]
+}

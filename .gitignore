@@ -1,0 +1,18 @@
+# Java / GraalVM 运行时（本地依赖，不入库）
+/java-win64/
+
+# Tomcat 服务器本体（保留 webapps/ROOT 下的业务代码）
+/apache-tomcat/bin/
+/apache-tomcat/conf/
+/apache-tomcat/lib/
+/apache-tomcat/jmods/
+/apache-tomcat/temp/
+/apache-tomcat/work/
+/apache-tomcat/logs/
+/apache-tomcat/*.txt
+/apache-tomcat/*.md
+
+# 临时文件与备份
+*.log
+*.zip
+_cleanup_backup_*.zip

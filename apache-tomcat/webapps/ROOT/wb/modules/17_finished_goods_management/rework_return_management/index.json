@@ -1,0 +1,16 @@
+{
+  "title": "返修/退货管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "customer_rework_inbound.xwl",
+    "customer_rework_outbound.xwl",
+    "customer_return_inbound.xwl",
+    "customer_return_inbound_list.xwl",
+    "rework_return.xwl",
+    "rework_returned.xwl",
+    "customer_return_inbound_registration.xwl",
+    "customer_rework_inbound_registration.xwl"
+  ]
+}

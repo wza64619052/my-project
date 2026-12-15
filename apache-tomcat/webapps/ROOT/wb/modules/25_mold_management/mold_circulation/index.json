@@ -1,0 +1,14 @@
+{
+  "title": "模具流转",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "mold_mount.xwl",
+    "mold_requisition.xwl",
+    "mold_unmount.xwl",
+    "mold_return.xwl",
+    "mold_purchase.xwl",
+    "mold_transfer.xwl"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "物料品质",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "material_qc_item.xwl",
+    "pending_inspection_temporary.xwl",
+    "material_inspection.xwl",
+    "qc_occupied.xwl",
+    "pending_inspection_record_report_inspection_waiguancha.xwl",
+    "pending_inspection_record_report_inspection_wuxingcha.xwl",
+    "qc_reject.xwl",
+    "material_inspection_report.xwl"
+  ]
+}

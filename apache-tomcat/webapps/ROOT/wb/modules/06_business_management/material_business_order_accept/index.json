@@ -1,0 +1,16 @@
+{
+  "title": "物料业务接单",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "sell_material_quotation.xwl",
+    "sell_material_quotation_form.xwl",
+    "material_order_cost.xwl",
+    "material_order.xwl",
+    "material_order_change.xwl",
+    "material_order_progress.xwl",
+    "material_shipment.xwl",
+    "material_shipment_form.xwl"
+  ]
+}

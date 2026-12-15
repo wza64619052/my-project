@@ -1,0 +1,32 @@
+{
+  "title": "薪资发放",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "commission_setting.xwl",
+    "commission_calculation.xwl",
+    "commission_calculation_method.xwl",
+    "commission_setting_form.xwl",
+    "should_add_should_deduct.xwl",
+    "should_add_should_deduct_list.xwl",
+    "molding_asset_qty_feedback_jian.xwl",
+    "method_adjustment_payroll.xwl",
+    "employee_management_raise.xwl",
+    "employee_management_list_raise.xwl",
+    "group_piece_coefficient_confirmation.xwl",
+    "group_piece_coefficient_confirmation_form.xwl",
+    "stitching_asset_qty_jian.xwl",
+    "stitching_asset_qty_form_jian.xwl",
+    "group_asset_qty_jian.xwl",
+    "group_asset_qty_form_jian.xwl",
+    "personal_asset_qty_jian.xwl",
+    "personal_asset_qty_form_jian.xwl",
+    "employee_accounting_piecewage.xwl",
+    "employee_accounting_form_piecewage.xwl",
+    "piece_rate_wage_payment.xwl",
+    "piece_rate_wage_payment_form.xwl",
+    "wage_payment_monthsalary.xwl",
+    "wage_payment_form_monthsalary.xwl"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "试做制作与进度",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "trial_inspection_item_setting.xwl",
+    "trial_param_setting_tech.xwl",
+    "mass_production_trial.xwl",
+    "mass_production_trial_form.xwl",
+    "trial_progress.xwl",
+    "trial_result_tracking.xwl",
+    "style_trial_progress.xwl",
+    "style_trial_progress_tracking.xwl"
+  ]
+}

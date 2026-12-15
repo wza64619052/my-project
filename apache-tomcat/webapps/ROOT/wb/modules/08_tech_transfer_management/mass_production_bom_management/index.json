@@ -1,0 +1,13 @@
+{
+  "title": "量产BOM管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "confirmation_material_replace.xwl",
+    "confirmation_consumption_geng.xwl",
+    "bom_confirmation.xwl",
+    "bom_change.xwl",
+    "confirmation_process_setting.xwl"
+  ]
+}

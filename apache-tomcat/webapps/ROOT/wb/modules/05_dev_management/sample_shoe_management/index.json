@@ -1,0 +1,16 @@
+{
+  "title": "样品鞋管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "sample_handle_zheng.xwl",
+    "sample_modify_opinion.xwl",
+    "sample_shoe_inbound.xwl",
+    "sample_shoe_inbound_form.xwl",
+    "problem_collection.xwl",
+    "sample_delivery.xwl",
+    "sample_delivery_form.xwl",
+    "sample_problem_report.xwl"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "财会管理",
+  "icon": "money",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "invoice_management",
+    "finance_workbench.xwl",
+    "period_account_opening",
+    "unionpay_account_management",
+    "payable_management",
+    "receivable_management",
+    "finance_interface",
+    "financial_reports"
+  ]
+}

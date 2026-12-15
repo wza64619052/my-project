@@ -1,0 +1,10 @@
+{
+  "title": "大货材料送检",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "bulk_goods_material_pending_inspection_submit.xwl",
+    "bulk_goods_material_inspection_submit_submit.xwl"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "title": "系统配置",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "cascading_size_cascade.xwl",
+    "pdf_scheme_integration_setting.xwl",
+    "excel_scheme_integration_setting.xwl",
+    "hyperlink_field.xwl",
+    "quick_add_setting.xwl",
+    "config_size.xwl",
+    "size_system_management.xwl",
+    "param_setting.xwl",
+    "cascading_field.xwl",
+    "archive_config.xwl",
+    "archive_log.xwl"
+  ]
+}

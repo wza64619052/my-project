@@ -1,0 +1,11 @@
+{
+  "title": "样品BOM管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "sample_bom.xwl",
+    "sample_bom_form.xwl",
+    "sample_modify.xwl"
+  ]
+}

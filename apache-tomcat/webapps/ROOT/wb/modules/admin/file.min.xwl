@@ -1,0 +1,18 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+events:
+  initialize: Wb.make(app,{cname:"viewport",border:false,layout:"fit",cid:"viewport1",items:[_$004VSLY510WT9$_]});
+hideInMenu: 'false'
+icon: file-admin
+img: ''
+properties:
+  cid: module
+  remark: File management tool.
+tags: ''
+text: module
+title: '@fileManager'
+xwlMap:
+  004VSLY510WT9:
+    cid: browserXwl
+    path: sys/file/browser.xwl

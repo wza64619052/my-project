@@ -1,0 +1,12 @@
+{
+  "title": "人事管理",
+  "icon": "dept",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "basic_data",
+    "hr_document",
+    "training_management",
+    "hr_report"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "title": "成本分析与报价",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "sample_quotation.xwl",
+    "sample_quotation_analysis.xwl",
+    "development_expense.xwl"
+  ]
+}

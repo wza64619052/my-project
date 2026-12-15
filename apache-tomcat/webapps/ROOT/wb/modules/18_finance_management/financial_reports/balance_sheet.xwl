@@ -1,0 +1,155 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+events:
+  initialize: |-
+    Wb.load('wb/modules/18_finance_management/financial_reports/report_page.js', function () {
+      Wb.ReportPage.init(app, xpath, 'balance');
+    });
+hideInMenu: 'false'
+icon: ''
+img: ''
+items:
+- _expanded: true
+  _icon: viewport
+  cls: Wb.Viewport
+  items:
+  - _expanded: true
+    _icon: toolbar
+    cls: Wb.Toolbar
+    items:
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.reload();
+      properties:
+        cid: refreshBtn
+        icon: refresh
+        text: '刷新'
+      text: refreshBtn
+    - _icon: divider
+      cls: Wb.Divider
+      properties:
+        cid: divider1
+      text: divider1
+    - _icon: text
+      cls: Wb.Text
+      properties:
+        cid: periodLabel
+        disabled: 'true'
+        text: '2026 年 11 期'
+        width: 10em
+      text: periodLabel
+    - _icon: text
+      cls: Wb.Text
+      properties:
+        cid: unitLabel
+        disabled: 'true'
+        text: '单位：元'
+        width: 7em
+      text: unitLabel
+    - _icon: fill
+      cls: Wb.Fill
+      properties:
+        cid: filler1
+      text: filler1
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.grid1.exportData('资产负债表_2026年11期', 'xlsx', true, true, '资产负债表');
+      properties:
+        cid: exportBtn
+        icon: download
+        text: '导出'
+      text: exportBtn
+    properties:
+      cid: tbar
+      isProperty: 'true'
+    text: tbar
+  - _expanded: true
+    _icon: grid
+    cls: Wb.Grid
+    properties:
+      cid: grid1
+      cls: erp-grid
+      columnsSortable: 'false'
+      editable: 'false'
+      flex: '1'
+      minWidth: 0
+      multiSelect: 'false'
+      pagingBar: 'false'
+    items:
+    - _expanded: true
+      _icon: array
+      cls: Wb.Array
+      items:
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: aLabelCol
+          fieldName: aLabel
+          text: '资　产'
+          width: 17em
+        text: aLabelCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: aEndCol
+          fieldName: aEnd
+          text: '期末余额'
+          width: 11em
+        text: aEndCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: aBeginCol
+          fieldName: aBegin
+          text: '年初余额'
+          width: 11em
+        text: aBeginCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: lLabelCol
+          fieldName: lLabel
+          text: '负债和所有者权益'
+          width: 17em
+        text: lLabelCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: lEndCol
+          fieldName: lEnd
+          text: '期末余额'
+          width: 11em
+        text: lEndCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: lBeginCol
+          fieldName: lBegin
+          text: '年初余额'
+          width: 11em
+        text: lBeginCol
+      properties:
+        cid: columns
+      text: columns
+    text: grid1
+  properties:
+    cid: viewport1
+    layout: row
+  text: viewport1
+properties:
+  cid: module
+  remark: 'Balance sheet (GJD/UFIDA format).'
+tags: ''
+text: module
+title: '资产负债表'

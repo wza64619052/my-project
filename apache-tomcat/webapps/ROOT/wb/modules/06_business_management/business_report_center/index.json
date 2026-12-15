@@ -1,0 +1,26 @@
+{
+  "title": "业务报表中心",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "cash_goods_report_fa.xwl",
+    "material_pending_jian.xwl",
+    "report_center_gallery.xwl",
+    "order_comparison.xwl",
+    "shipment_alert_analysis.xwl",
+    "order_execution_status.xwl",
+    "order_order_accept.xwl",
+    "order_shipment.xwl",
+    "order_accept_statistics_analysis.xwl",
+    "order_order_accept_analysis.xwl",
+    "shipment_statistics_analysis.xwl",
+    "un_shipment_ontime.xwl",
+    "order_shipment_progress.xwl",
+    "order_cancel.xwl",
+    "payment_inventory_flow_xie.xwl",
+    "production_start.xwl",
+    "daily_customer_delivery_report.xwl",
+    "order_progress_tracking.xwl"
+  ]
+}

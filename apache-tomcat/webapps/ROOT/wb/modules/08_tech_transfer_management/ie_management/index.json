@@ -1,0 +1,19 @@
+{
+  "title": "IE管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "pricing_process.xwl",
+    "style_setting_capacity.xwl",
+    "style_difficulty_coefficient.xwl",
+    "style_process_change.xwl",
+    "style_process_pricing.xwl",
+    "style_process_un_pricing.xwl",
+    "component_process_pending_pricing.xwl",
+    "component_process_change.xwl",
+    "component_process_pricing.xwl",
+    "molding_process_pending_pricing.xwl",
+    "molding_process_pricing.xwl"
+  ]
+}

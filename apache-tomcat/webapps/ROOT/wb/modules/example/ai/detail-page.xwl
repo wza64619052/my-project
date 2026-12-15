@@ -1,0 +1,258 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+hideInMenu: 'false'
+icon: ''
+img: ''
+items:
+- _expanded: true
+  _icon: drawer
+  cls: Wb.Drawer
+  items:
+  - _icon: title
+    cls: Wb.Title
+    properties:
+      cid: title1
+      title: Account Info
+    text: title1
+  - _icon: component
+    cls: Wb.Component
+    properties:
+      cid: userComp
+      cls: w-fit
+      frame: 'true'
+      height: 8em
+      textSelectable: 'false'
+      tpl: |-
+        <div class='w-grid2'>
+          <div>
+            Code
+          </div>
+          <div>
+            {code}
+          </div>
+          <div>
+            Name
+          </div>
+          <div>
+            {full_name}
+          </div>
+        </div>
+    text: userComp
+  properties:
+    cid: detailsDrawer
+    closable: 'true'
+    dockPosition: right
+    layout: grid1
+    title: Details
+    width: 30em
+  text: detailsDrawer
+- _expanded: true
+  _icon: viewport
+  cls: Wb.Viewport
+  items:
+  - _expanded: true
+    _icon: toolbar
+    cls: Wb.Toolbar
+    items:
+    - _expanded: true
+      _icon: item
+      cls: Wb.Item
+      properties:
+        cid: item1
+        icon: add1
+        text: Add
+      text: item1
+    properties:
+      cid: tbar
+      isProperty: 'true'
+    text: tbar
+  - _expanded: true
+    _icon: list-view
+    cls: Wb.View
+    events:
+      selectionchange: |-
+        let breadcrumb = this.tbar[0], data = this.selectionData, title = data.title;
+        breadcrumb.itemsData = ['Home', 'Employee', title];
+        app.blocksContainer.down(c => c instanceof Wb.Title && c.title == title)?.intoViewCenter();
+      success: items[0].selected = true;
+    items:
+    - _icon: right3
+      cls: Wb.Breadcrumb
+      events:
+        itemclick: Wb.tip(item);
+      properties:
+        cid: tbar
+        isProperty: 'true'
+        padding: 'true'
+      text: tbar
+    properties:
+      cid: view1
+      itemTpl: |-
+        <div class="w-row w-align-center w-gapd5 w-padding">
+          <div class="w-icon icon-{icon}"></div>
+          <div class="w-name">{title}</div>
+        </div>
+      padding: 'true'
+      url: demo-source?xaction=cardItems
+      width: 30em
+    text: view1
+  - _icon: splitter
+    cls: Wb.Splitter
+    properties:
+      cid: splitter1
+    text: splitter1
+  - _expanded: true
+    _icon: container
+    cls: Wb.Container
+    events:
+      ready: |-
+        let me = this, el = me.el, titleList = me.downAll(c => c instanceof Wb.Title).map(t => t.el);
+        function selectItem() {
+          let titleEl = el.getCenterEl(titleList), view = app.view1;
+
+          view.suspendEvent('selectionchange');
+          view.findItem('title', titleEl.citem.title)?.select();
+          view.resumeEvent('selectionchange');
+        }
+
+        me.mon('scroll', e => {
+          selectItem.delay(0, 500);
+        });
+    items:
+    - _expanded: true
+      _icon: panel
+      cls: Wb.Panel
+      items:
+      - _icon: title
+        cls: Wb.Title
+        properties:
+          cid: title1
+          title: Basic Info
+        text: title1
+      - _icon: component
+        cls: Wb.Component
+        properties:
+          cid: tplComp
+          cls: w-fit
+          frame: 'true'
+          textSelectable: 'false'
+          tpl: |-
+            <div class='w-row w-gap w-lh w-justify-between w-padding'>
+              <div class='w-padding'>
+                <span class='w-active-color w-bold'>{p1}</span>
+                <br><span>Growth</span>
+              </div>
+              <div class='w-padding'>
+                <span class='w-active-color w-bold'>{[data.p2.usd]}</span>
+                <br><span>Income</span>
+              </div>
+              <div class='w-padding'>
+                <span class='w-active-color w-bold'>{p3}</span>
+                <br><span>Market</span>
+              </div>
+            </div>
+          tplData: '({ p1: ''68.5%'', p2: 325892, p3: ''Geejing'' })'
+        text: tplComp
+      properties:
+        cid: panel1
+        gap: 1em
+        layout: column
+        padding: 1em
+        roundBorder: 'true'
+      text: panel1
+    - _expanded: true
+      _icon: panel
+      cls: Wb.Panel
+      items:
+      - _icon: title
+        cls: Wb.Title
+        properties:
+          cid: title1
+          title: Station Details
+        text: title1
+      - _expanded: true
+        _icon: list-view
+        cls: Wb.View
+        events:
+          itemclick: |-
+            if (e.target.closest('[cid=detail]')) {
+              app.userComp.update(item.data);
+              app.detailsDrawer.show();
+            }
+        properties:
+          cid: fnView
+          height: 10em
+          itemTplFn: |-
+            return `<div class="w-row w-justify-between w-padding"><div>Code: ${data.code},
+             Name: ${Wb.toHTML(data.full_name)}</div><div class="w-link" cid="detail">Show Detail</div></div>`;
+          url: demo-source?xaction=staffDict
+        text: fnView
+      properties:
+        cid: panel2
+        gap: 1em
+        layout: column
+        padding: 1em
+        roundBorder: 'true'
+      text: panel2
+    - _expanded: true
+      _icon: panel
+      cls: Wb.Panel
+      items:
+      - _icon: title
+        cls: Wb.Title
+        properties:
+          cid: title1
+          title: Family Members
+        text: title1
+      - _expanded: true
+        _icon: grid
+        cls: Wb.Grid
+        items:
+        - _expanded: true
+          _icon: array
+          cls: Wb.Array
+          items:
+          - _expanded: true
+            _icon: column
+            cls: Wb.Column
+            properties:
+              cid: col1
+              fieldName: code
+              render: 'return ''Code: '' + value; // Only return plain text, never
+                return HTML; use el.html=html for HTML rendering'
+              text: Code
+              width: 6em
+            text: col1
+          properties:
+            cid: columns
+          text: columns
+        properties:
+          cid: grid1
+          height: 10em
+          url: demo-source?xaction=staffDict
+        text: grid1
+      properties:
+        cid: panel3
+        gap: 1em
+        layout: column
+        padding: 1em
+        roundBorder: 'true'
+      text: panel3
+    properties:
+      background: 'true'
+      cid: blocksContainer
+      flex: '1'
+      layout: grid1
+    text: blocksContainer
+  properties:
+    cid: viewport1
+    layout: row
+  text: viewport1
+properties:
+  cid: module
+  remark: Detail page with left scroll-spy sidebar navigation, breadcrumb, grids,
+    card groups, data views and drawer popups.
+tags: ''
+text: module
+title: ''

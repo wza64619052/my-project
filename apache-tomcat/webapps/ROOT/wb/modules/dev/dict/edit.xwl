@@ -1,0 +1,22 @@
+_icon: module
+cls: Wb.Module
+hideInMenu: 'false'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: Edit dictionary item.
+  serverScript: |-
+    function main() {
+      const Util = Wb.load('./util.mjs');
+      let rows = Wb.getAllRows('select name,alias,group_name from wb_dict where sid={?$sid?}');
+
+      Util.checkDuplicate(Params.name ?? Params.oldName, Params.group_name ?? Params.oldGroup, Params.$sid);
+      Wb.sync({ tableName: 'wb_dict', update: Params });
+      Util.clearBuffer(rows);
+      Util.updateBuffer(true);
+    }
+    main();
+tags: ''
+text: module
+title: ''

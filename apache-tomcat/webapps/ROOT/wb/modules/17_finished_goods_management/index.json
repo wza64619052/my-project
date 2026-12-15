@@ -1,0 +1,13 @@
+{
+  "title": "成品管理",
+  "icon": "box-label",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "finished_goods_barcode_management",
+    "finished_goods_management_inout",
+    "finished_goods_inventory_management",
+    "rework_return_management",
+    "finished_goods_report"
+  ]
+}

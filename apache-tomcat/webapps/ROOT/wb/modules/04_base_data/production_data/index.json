@@ -1,0 +1,16 @@
+{
+  "title": "生产资料",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "menu.xwl",
+    "style_progress_node_setting.xwl",
+    "order_progress_node_setting.xwl",
+    "mass_production_trial_node_setting.xwl",
+    "dev_schedule_setting.xwl",
+    "trial_schedule_setting.xwl",
+    "order_schedule_setting.xwl",
+    "production_calendar.xwl"
+  ]
+}

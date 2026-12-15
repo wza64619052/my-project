@@ -1,0 +1,19 @@
+{
+  "title": "演示",
+  "icon": "example",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "it_test.xwl",
+    "bulk_goods_material_inspection_submit",
+    "bulk_goods_finished_goods_inspection_submit",
+    "development_material_inspection_submit",
+    "development_finished_goods_inspection_submit",
+    "department_1_work.xwl",
+    "it_test_1.xwl",
+    "base_data",
+    "material_inspection",
+    "finished_goods_inspection",
+    "department_work.xwl"
+  ]
+}

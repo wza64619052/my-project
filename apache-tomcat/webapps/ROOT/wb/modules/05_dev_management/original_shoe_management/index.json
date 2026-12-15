@@ -1,0 +1,12 @@
+{
+  "title": "原版鞋管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "original_shoe_data_registration.xwl",
+    "original_shoe_inbound.xwl",
+    "original_shoe_outbound.xwl",
+    "original_shoe.xwl"
+  ]
+}

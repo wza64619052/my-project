@@ -1,0 +1,26 @@
+{
+  "title": "物料库存管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "material_inbound_transaction_flow_chu.xwl",
+    "material_shelving.xwl",
+    "material_warehouse_transfer_zhuan.xwl",
+    "material_warehouse_transfer_form_zhuan.xwl",
+    "order_material_replace.xwl",
+    "order_material_replace_form.xwl",
+    "order_material_release.xwl",
+    "order_material_form_release.xwl",
+    "instruction_stocktake_adjustment.xwl",
+    "instruction_stocktake_adjustment_form.xwl",
+    "warehouse_stocktake_adjustment_lineside.xwl",
+    "stocktake_adjustment.xwl",
+    "warehouse_stocktake_adjustment_form_lineside.xwl",
+    "stocktake_adjustment_form.xwl",
+    "warehouse_stocktake_lineside.xwl",
+    "material_month_end_balance.xwl",
+    "material_month_end_balance_form.xwl",
+    "inventory_material_tracking_dai.xwl"
+  ]
+}

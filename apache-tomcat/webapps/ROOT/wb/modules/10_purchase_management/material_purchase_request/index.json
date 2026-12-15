@@ -1,0 +1,18 @@
+{
+  "title": "物料申购",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "purchase_order_placement_confirmation_time.xwl",
+    "purchase_request_purchase.xwl",
+    "purchase_request_plan.xwl",
+    "purchase_request.xwl",
+    "purchase_request_form.xwl",
+    "purchase_period_registration_jiaohuifu.xwl",
+    "material_purchase.xwl",
+    "purchase_change.xwl",
+    "purchase_change_list.xwl",
+    "material_purchase_form.xwl"
+  ]
+}

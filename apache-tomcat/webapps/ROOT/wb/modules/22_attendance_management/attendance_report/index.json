@@ -1,0 +1,17 @@
+{
+  "title": "考勤报表",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "compensatory_off.xwl",
+    "makeup_clock.xwl",
+    "leave.xwl",
+    "business_trip.xwl",
+    "stoppage.xwl",
+    "attendance.xwl",
+    "personnel_attendance_daily_report.xwl",
+    "full_attendance_personnel_statistics.xwl",
+    "un_clock_in_personnel.xwl"
+  ]
+}

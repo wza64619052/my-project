@@ -1,0 +1,11 @@
+{
+  "title": "薪资管理",
+  "icon": "wallet",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "base_setting",
+    "salary_payment",
+    "salary_report"
+  ]
+}

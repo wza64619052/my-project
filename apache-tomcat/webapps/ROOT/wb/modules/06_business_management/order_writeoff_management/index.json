@@ -1,0 +1,10 @@
+{
+  "title": "订单冲销管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "order_writeoff.xwl",
+    "order_writeoff_form.xwl"
+  ]
+}

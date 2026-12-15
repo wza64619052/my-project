@@ -1,0 +1,15 @@
+_icon: module
+cls: Wb.Module
+hideInMenu: 'false'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: '*Backend logic to log post-operation workflow data.'
+  serverScript: |-
+    Wb.info('after flow action: ' + app.action); // action name
+    Wb.info('after flow id: ' + app.flow.flowId); // workflow id
+    //return 'value'; // return to client
+tags: ''
+text: module
+title: ''

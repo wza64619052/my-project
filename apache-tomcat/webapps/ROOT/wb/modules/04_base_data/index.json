@@ -1,0 +1,11 @@
+{
+  "title": "基础资料",
+  "icon": "database",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "production_data",
+    "base_archive",
+    "material_setting"
+  ]
+}

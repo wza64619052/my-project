@@ -1,0 +1,10 @@
+{
+  "title": "开发成品送检",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "development_finished_goods_pending_inspection_submit.xwl",
+    "development_finished_goods_inspection_submit_submit.xwl"
+  ]
+}

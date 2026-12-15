@@ -1,0 +1,13 @@
+{
+  "title": "成品品质",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "order_test_report.xwl",
+    "order_qc_item.xwl",
+    "order_inspection_notice.xwl",
+    "order_inspection_notice_form.xwl",
+    "order_test_report_summary.xwl"
+  ]
+}

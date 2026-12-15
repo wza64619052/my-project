@@ -1,0 +1,15 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+events:
+  initialize: Wb.apply(app,{onLoad(){Wb.tip("Module is loaded")},onDestroy(){Wb.tip("Module
+    is destroyed")}});
+hideInMenu: 'false'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: Module client-side app load & destroy handlers usage.
+tags: ''
+text: module
+title: ''

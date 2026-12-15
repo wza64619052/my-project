@@ -1,0 +1,11 @@
+{
+  "title": "培训管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "training_course.xwl",
+    "training_plan.xwl",
+    "training_feedback.xwl"
+  ]
+}

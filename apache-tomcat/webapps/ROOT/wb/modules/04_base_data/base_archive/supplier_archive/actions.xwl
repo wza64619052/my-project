@@ -1,0 +1,47 @@
+_icon: module
+cls: Wb.Module
+hideInMenu: 'true'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: 'Server-side CRUD for supplier archive.'
+  serverScript: |-
+    // 公共搜索条件构造（多框 AND，框内多字段 OR，字段名白名单防注入）
+    let archiveUtil = Wb.load('../archive_server_common.mjs');
+    const FIELDS = ['supplier_code','supplier_name','category','contact','mobile','phone','email','address','init_payable','status','remark'];
+    let actions = {
+      /** Query supplier archive with optional search. */
+      select() {
+        let conds = archiveUtil.buildSearchConds(FIELDS);
+        let where = conds.length ? (' where ' + conds.join(' and ')) : '';
+        let sql = `select sid, ${FIELDS.join(', ')}, create_time, update_time from wb_supplier_archive${where}`;
+        sql += Wb.getOrderSql({ supplier_code: 'supplier_code' });
+        Wb.sendRowx({ sql, kv: { status: 'status' } });
+      },
+      /** Batch save (grid editable mode). */
+      save() {
+        let rec, insert = [];
+        Params.insert?.forEach(item => {
+          rec = { sid: item.sid || Wb.getId() };
+          FIELDS.forEach(f => {
+            if (item[f] !== undefined && item[f] !== null) rec[f] = item[f];
+          });
+          insert.push(rec);
+        });
+        let updates = Params.update?.map(u => { let o = Object.assign({}, u); delete o.checked; return o; });
+        Wb.sync({
+          tableName: 'wb_supplier_archive',
+          insert: insert,
+          update: updates,
+          del: Params.del
+        });
+        Wb.send({ insert });
+      }
+    };
+    // 通用增改删（add/edit/del 复用公共处理器；save 含本页字段逻辑保留自定义）
+    Object.assign(actions, archiveUtil.crud('wb_supplier_archive', { fields: FIELDS }));
+    actions[Params.xaction]();
+tags: ''
+text: module
+title: ''

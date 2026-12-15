@@ -1,0 +1,12 @@
+{
+  "title": "开发成本管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "development_material.xwl",
+    "sample_inbound_qty_chuqian.xwl",
+    "development_cost.xwl",
+    "development_progress_tracking.xwl"
+  ]
+}

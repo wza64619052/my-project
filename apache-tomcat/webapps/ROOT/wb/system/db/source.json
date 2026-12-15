@@ -1,0 +1,38 @@
+{
+  "system": {
+    "desc": "Embedded derby database",
+    "driverClassName": "org.apache.derby.jdbc.EmbeddedDriver",
+    "url": "jdbc:derby:$$wb/system/db/derby;create=true",
+    "disableConnectionPooling": false,
+    "cacheState": true,
+    "autoCommitOnReturn": true,
+    "rollbackOnReturn": true,
+    "maxTotal": 200,
+    "maxIdle": 10,
+    "testOnCreate": false,
+    "testOnBorrow": false,
+    "testOnReturn": false,
+    "testWhileIdle": false,
+    "logExpiredConnections": false,
+    "lifo": true,
+    "poolPreparedStatements": false,
+    "accessToUnderlyingConnectionAllowed": false,
+    "removeAbandonedOnMaintenance": false,
+    "removeAbandonedOnBorrow": false,
+    "logAbandoned": false,
+    "abandonedUsageTracking": false,
+    "fastFailValidation": false
+  },
+  "mysql": {
+    "desc": "MySQL webbuilder business database",
+    "driverClassName": "com.mysql.cj.jdbc.Driver",
+    "url": "jdbc:mysql://127.0.0.1:3306/webbuilder?autoReconnect=true&allowMultiQueries=true&useUnicode=true&characterEncoding=utf-8&nullCatalogMeansCurrent=true&serverTimezone=Asia/Shanghai",
+    "username": "root",
+    "password": "$$:Emh9+4D6dw8=",
+    "cacheState": true,
+    "autoCommitOnReturn": true,
+    "rollbackOnReturn": true,
+    "maxTotal": 200,
+    "maxIdle": 10
+  }
+}

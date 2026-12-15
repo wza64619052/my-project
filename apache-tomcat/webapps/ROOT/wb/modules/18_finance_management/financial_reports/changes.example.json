@@ -1,0 +1,10 @@
+{
+  "period": "2026-11",
+  "report_items": [
+    {"table": "cash", "item_key": "saleCash", "term": "cur", "amount": 9300000, "item_name": "销售商品、提供劳务收到的现金"},
+    {"table": "balance", "item_key": "accountsRecv", "term": "cur", "amount": 1900000, "item_name": "应收账款"}
+  ],
+  "suppliers": [
+    {"code": "SUP003", "name": "正新橡胶", "payable": 5600}
+  ]
+}

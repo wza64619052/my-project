@@ -1,0 +1,17 @@
+{
+  "title": "底模管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "outsole_mold_archive.xwl",
+    "sole_mold_flow_setting.xwl",
+    "sole_notice_kai.xwl",
+    "sole_confirmation_kaihan.xwl",
+    "sole_mold_design_planning.xwl",
+    "mold_task_scan_kai.xwl",
+    "sole_mold_inbound.xwl",
+    "sole_mold_outbound.xwl",
+    "sole_mold_progress_plan.xwl"
+  ]
+}

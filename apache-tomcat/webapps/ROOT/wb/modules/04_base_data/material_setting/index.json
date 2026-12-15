@@ -1,0 +1,27 @@
+{
+  "title": "材料设置",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "material_category_type.xwl",
+    "material_tc_code_ku.xwl",
+    "leather_standard_setting_ratio.xwl",
+    "unit_data.xwl",
+    "color_system_data.xwl",
+    "thickness_data.xwl",
+    "material_info_supplement.xwl",
+    "texture_data.xwl",
+    "material_color.xwl",
+    "finished_goods_tc_code_ku.xwl",
+    "material_type_archive.xwl",
+    "width_data.xwl",
+    "material_replace.xwl",
+    "material_unit_replace.xwl",
+    "material_tc_setting.xwl",
+    "finished_goods_tc_setting.xwl",
+    "finished_goods_tc.xwl",
+    "material_param.xwl",
+    "material_tc.xwl"
+  ]
+}

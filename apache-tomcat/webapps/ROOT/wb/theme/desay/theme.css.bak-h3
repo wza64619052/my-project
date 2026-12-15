@@ -1,0 +1,282 @@
+/* ===== from css/desay.css ===== */
+/* === DESAY STYLE OVERRIDE === */
+/* 德赛配色还原：仅作用于首页 .w-home，不影响其他模块 */
+.w-home.w-dark-home > .w-toolbar.w-tbar {
+  background: linear-gradient(to right, #0368ba, #06a0ac, #a04cff) !important;
+}
+.w-home.w-dark-home .w-toolbar.w-tbar .w-toolbar-item,
+.w-home.w-dark-home .w-toolbar.w-tbar a,
+.w-home.w-dark-home .w-toolbar.w-tbar span {
+  color: #fff !important;
+}
+/* 顶栏 5 个工具图标（后退/前进/刷新/主页/链接）：图标本身及 hover 全白 */
+.w-home.w-dark-home .w-tbar .w-home-tbtn .w-icon,
+.w-home.w-dark-home .w-tbar .w-home-tbtn > .w-icon {
+  color: #fff !important;
+  border-color: #fff !important;
+}
+.w-desktop.w-x .w-dark-home > .w-tbar .w-home-tbtn:hover .w-icon,
+.w-desktop.w-x .w-dark-home > .w-tbar .w-home-tbtn:focus .w-icon,
+.w-desktop.w-x .w-dark-home > .w-tbar .w-home-tbtn:active .w-icon {
+  color: #fff !important;
+  border-color: #fff !important;
+}
+/* 左侧菜单容器统一深藏青 */
+.w-home.w-dark-home .w-ts-menu,
+.w-home.w-dark-home .w-ts-menu .w-body,
+.w-home.w-dark-home .w-ts-menu .w-grid-content,
+.w-home.w-dark-home .w-ts-menu .w-item-tree,
+.w-home.w-dark-home .w-ts-menu table,
+.w-home.w-dark-home .w-ts-menu tbody,
+.w-home.w-dark-home .w-ts-menu tr,
+.w-home.w-dark-home .w-ts-menu td {
+  background: #122138 !important;
+}
+/* 默认：每一行整条链深藏青（> 直接子，只命中当前行自身） */
+.w-home.w-dark-home .w-ts-menu .w-item,
+.w-home.w-dark-home .w-ts-menu .w-item > .w-item-content,
+.w-home.w-dark-home .w-ts-menu .w-item > .w-item-content > div,
+.w-home.w-dark-home .w-ts-menu .w-item > .w-item-content > div > .w-expander-wrap {
+  background: #122138 !important;
+  background-image: none !important;
+}
+/* 默认：文字图标浅色 */
+.w-home.w-dark-home .w-ts-menu .w-text,
+.w-home.w-dark-home .w-ts-menu .w-icon,
+.w-home.w-dark-home .w-ts-menu .w-expander,
+.w-home.w-dark-home .w-ts-menu a {
+  color: #c8d3e0 !important;
+}
+/* ===== 父项（有展开箭头）：背景恒深藏青不变，hover/选中只字变青色 ===== */
+.w-home.w-dark-home .w-ts-menu .w-item:has(> .w-item-content .w-expander),
+.w-home.w-dark-home .w-ts-menu .w-item:has(> .w-item-content .w-expander) > .w-item-content,
+.w-home.w-dark-home .w-ts-menu .w-item:has(> .w-item-content .w-expander) > .w-item-content > div,
+.w-home.w-dark-home .w-ts-menu .w-item:has(> .w-item-content .w-expander) > .w-item-content > div > .w-expander-wrap {
+  background: #122138 !important;
+  background-image: none !important;
+}
+.w-home.w-dark-home .w-ts-menu .w-item:has(> .w-item-content .w-expander):hover > .w-item-content .w-text,
+.w-home.w-dark-home .w-ts-menu .w-item:has(> .w-item-content .w-expander).w-item-sel > .w-item-content .w-text,
+.w-home.w-dark-home .w-ts-menu .w-item:has(> .w-item-content .w-expander):hover > .w-item-content .w-icon,
+.w-home.w-dark-home .w-ts-menu .w-item:has(> .w-item-content .w-expander).w-item-sel > .w-item-content .w-icon {
+  color: #12bcd5 !important;
+}
+/* ===== 叶子项（无展开箭头）：hover/选中才整行蓝青渐变 + 白字 ===== */
+.w-home.w-dark-home .w-ts-menu .w-item:not(:has(> .w-item-content .w-expander)):hover,
+.w-home.w-dark-home .w-ts-menu .w-item:not(:has(> .w-item-content .w-expander)):hover > .w-item-content,
+.w-home.w-dark-home .w-ts-menu .w-item:not(:has(> .w-item-content .w-expander)):hover > .w-item-content > div,
+.w-home.w-dark-home .w-ts-menu .w-item:not(:has(> .w-item-content .w-expander)):hover > .w-item-content > div > .w-expander-wrap,
+.w-home.w-dark-home .w-ts-menu .w-item:not(:has(> .w-item-content .w-expander)).w-item-sel,
+.w-home.w-dark-home .w-ts-menu .w-item:not(:has(> .w-item-content .w-expander)).w-item-sel > .w-item-content,
+.w-home.w-dark-home .w-ts-menu .w-item:not(:has(> .w-item-content .w-expander)).w-item-sel > .w-item-content > div,
+.w-home.w-dark-home .w-ts-menu .w-item:not(:has(> .w-item-content .w-expander)).w-item-sel > .w-item-content > div > .w-expander-wrap {
+  background: linear-gradient(90deg, #0b9ceb, #36c7a8) !important;
+}
+.w-home.w-dark-home .w-ts-menu .w-item:not(:has(> .w-item-content .w-expander)):hover > .w-item-content .w-text,
+.w-home.w-dark-home .w-ts-menu .w-item:not(:has(> .w-item-content .w-expander)):hover > .w-item-content .w-icon,
+.w-home.w-dark-home .w-ts-menu .w-item:not(:has(> .w-item-content .w-expander)).w-item-sel > .w-item-content .w-text,
+.w-home.w-dark-home .w-ts-menu .w-item:not(:has(> .w-item-content .w-expander)).w-item-sel > .w-item-content .w-icon,
+.w-home.w-dark-home .w-ts-menu .w-item:not(:has(> .w-item-content .w-expander)):hover > .w-item-content a,
+.w-home.w-dark-home .w-ts-menu .w-item:not(:has(> .w-item-content .w-expander)).w-item-sel > .w-item-content a {
+  color: #fff !important;
+}
+/* === END DESAY STYLE OVERRIDE === */
+
+/* ===== from css/wb-custom.css ===== */
+/* ==========================================================================
+ * wb-custom.css - 全站自定义公共样式
+ * 由 config.json 的 sys.app.links 全局自动加载，所有页面生效。
+ * 需要多个页面共用的样式统一写在这里，功能页面无需单独引用。
+ * ========================================================================== */
+
+/* 搜索按钮：纯图标 + DESAY 蓝底白图标（只命中工具栏里带放大镜的按钮） */
+.w-toolbar .w-btn:has(.w-icon.icon-search),
+.w-toolbar .w-btn:has(.w-icon.icon-search):hover,
+.w-toolbar .w-btn:has(.w-icon.icon-search):focus,
+.w-toolbar .w-btn:has(.w-icon.icon-search):active {
+  color: #fff !important;
+  background: #0368ba !important;
+  border-color: #0368ba !important;
+}
+.w-toolbar .w-icon.icon-search {
+  color: #fff !important;
+  font-size: 1.2em !important;
+  text-shadow: none !important;
+}
+
+/* ===== from modules/sys/portal/home/sidebar-effects.css ===== */
+/* ============================================================
+   左侧导航侧边栏增强特效 (Sidebar Effects)
+   ------------------------------------------------------------
+   在原有德赛三级菜单样式基础上叠加视觉增强，不改动菜单逻辑：
+   - 选中/悬停行左侧霓虹色条 + 光带扫入
+   - 图标轻微发光/位移
+   - 展开箭头平滑旋转
+   - 顶部标题区渐变分隔线
+   同时适配 w-dark-home(深藏青) 与 w-home(亮色) 两套主题。
+   作用域严格限定 .w-home / .w-dark-home 内的树，不误伤其它面板。
+   ============================================================ */
+
+/* ---------- 深藏青主题（默认 classic） ---------- */
+
+/* 树面板右侧加一条竖向渐变描边，增加层次 */
+.w-home.w-dark-home .w-ts-menu > .w-body,
+.w-home.w-dark-home .w-ts-menu .w-grid-content {
+  position: relative;
+}
+
+/* 统一给所有行一个过渡，避免效果生硬 */
+.w-home.w-dark-home .w-ts-menu .w-item > .w-item-content,
+.w-home .w-ts-menu .w-item > .w-item-content {
+  transition: background .22s ease, box-shadow .22s ease, transform .18s ease !important;
+  position: relative;
+}
+
+/* 父项（有展开箭头）：hover 时文字左侧轻微位移 + 左侧青色细条 */
+.w-home.w-dark-home .w-ts-menu .w-item:has(> .w-item-content .w-expander):hover > .w-item-content,
+.w-home.w-dark-home .w-ts-menu .w-item:has(> .w-item-content .w-expander).w-item-sel > .w-item-content {
+  box-shadow: inset 3px 0 0 #12bcd5 !important;
+}
+.w-home.w-dark-home .w-ts-menu .w-item:has(> .w-item-content .w-expander):hover > .w-item-content .w-icon,
+.w-home.w-dark-home .w-ts-menu .w-item:has(> .w-item-content .w-expander).w-item-sel > .w-item-content .w-icon {
+  transform: translateX(2px);
+  text-shadow: 0 0 8px rgba(18,188,213,.55);
+  display: inline-block;
+}
+
+/* 叶子项：选中/hover 已有蓝青渐变，这里补一层光带扫入 + 图标发光 */
+.w-home.w-dark-home .w-ts-menu .w-item:not(:has(> .w-item-content .w-expander)):hover > .w-item-content,
+.w-home.w-dark-home .w-ts-menu .w-item:not(:has(> .w-item-content .w-expander)).w-item-sel > .w-item-content {
+  box-shadow: inset 4px 0 0 rgba(255,255,255,.85), 0 0 14px rgba(11,156,235,.35) !important;
+}
+.w-home.w-dark-home .w-ts-menu .w-item:not(:has(> .w-item-content .w-expander)):hover > .w-item-content .w-icon,
+.w-home.w-dark-home .w-ts-menu .w-item:not(:has(> .w-item-content .w-expander)).w-item-sel > .w-item-content .w-icon {
+  filter: drop-shadow(0 0 5px rgba(255,255,255,.8));
+  transform: translateX(2px);
+  display: inline-block;
+}
+
+/* 展开/收起箭头平滑旋转：用 font-size/透明过渡模拟（伪元素由框架控制 content） */
+.w-home.w-dark-home .w-ts-menu .w-expander,
+.w-home .w-ts-menu .w-expander {
+  transition: transform .2s ease, color .2s ease !important;
+}
+.w-home.w-dark-home .w-ts-menu .w-item.w-expand > .w-item-content .w-expander,
+.w-home .w-ts-menu .w-item.w-expand > .w-item-content .w-expander {
+  transform: rotate(90deg);
+  color: #12bcd5 !important;
+}
+
+/* ---------- 亮色主题（app.theme == dark 时走 w-home 不带 dark-home） ---------- */
+
+/* 亮色下选中行：淡蓝渐变 + 左侧蓝条 */
+.w-home:not(.w-dark-home) .w-ts-menu .w-item.w-item-sel > .w-item-content,
+.w-home:not(.w-dark-home) .w-ts-menu .w-item:hover > .w-item-content {
+  background: linear-gradient(90deg, #e8f3fd, #d9edfb) !important;
+  box-shadow: inset 3px 0 0 #1a73c8 !important;
+}
+.w-home:not(.w-dark-home) .w-ts-menu .w-item.w-item-sel > .w-item-content .w-text,
+.w-home:not(.w-dark-home) .w-ts-menu .w-item:hover > .w-item-content .w-text,
+.w-home:not(.w-dark-home) .w-ts-menu .w-item.w-item-sel > .w-item-content .w-icon,
+.w-home:not(.w-dark-home) .w-ts-menu .w-item:hover > .w-item-content .w-icon {
+  color: #125ea8 !important;
+}
+.w-home:not(.w-dark-home) .w-ts-menu .w-item:hover > .w-item-content .w-icon,
+.w-home:not(.w-dark-home) .w-ts-menu .w-item.w-item-sel > .w-item-content .w-icon {
+  display: inline-block;
+  transform: translateX(2px);
+}
+
+/* ---------- 顶部标题栏：加渐变分隔线 ---------- */
+.w-home.w-dark-home > .w-tbar,
+.w-home:not(.w-dark-home) > .w-tbar {
+  position: relative;
+}
+.w-home.w-dark-home > .w-tbar::after,
+.w-home:not(.w-dark-home) > .w-tbar::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #4f7de8, #12bcd5, #36c7a8, #12bcd5, #4f7de8);
+  background-size: 200% 100%;
+  opacity: .85;
+  animation: sbFlow 8s linear infinite;
+  pointer-events: none;
+}
+
+/* ---------- 滚动条美化 ---------- */
+.w-home .w-ts-menu .w-scrollbar,
+.w-home .w-ts-menu ::-webkit-scrollbar {
+  width: 8px;
+}
+.w-home .w-ts-menu ::-webkit-scrollbar-thumb {
+  background: rgba(79,125,232,.35);
+  border-radius: 4px;
+}
+.w-home .w-ts-menu ::-webkit-scrollbar-thumb:hover {
+  background: rgba(79,125,232,.6);
+}
+.w-home .w-ts-menu ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes sbFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* ---------- 码制管理：表格标题与列字体缩小（仅作用于本页面专用 class） ---------- */
+/* 分区标题「配码维护表」「采购对照表」 */
+label.size-small-title,
+.size-small-title {
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  padding: 3px 0 3px 12px !important;
+}
+/* 两张宽表的表头与单元格 */
+.size-small-grid .w-text,
+.size-small-grid td,
+.size-small-grid th,
+.size-small-grid .w-grid-cell,
+.size-small-grid .w-header,
+.size-small-grid .w-column-header {
+  font-size: 12px !important;
+}
+
+/* ===== 所有表格字段名称（表头列名）可复制为文本 ===== */
+/* 框架默认 .w-grid-header{user-select:none} 导致列名无法选中，这里全局放开 */
+.w-grid-header,
+.w-grid-header td,
+.w-grid-header td .w-text {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+}
+
+/* ===== 码制管理：鞋码绑定表（多级表头：父列「鞋码」+ 数据格「□ 数字」） ===== */
+/* 第二行是空子表头（子列 text 为空），压掉高度，只留父列「鞋码」一行 */
+.size-sizegrid .w-grid-header tr:nth-child(2) td {
+  height: 0 !important;
+  line-height: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  overflow: hidden !important;
+}
+/* 父列「鞋码」居中显示 */
+.size-sizegrid .w-grid-header tr:first-child td {
+  text-align: center !important;
+}
+/* 数据格：勾选框 + 鞋码数字，同一行并排 */
+.size-sizegrid .w-check-box {
+  vertical-align: middle !important;
+}
+.size-sizegrid .w-size-num {
+  display: inline !important;
+  margin-left: 3px !important;
+  font-size: 11px !important;
+  color: #333 !important;
+  vertical-align: middle !important;
+  cursor: pointer !important;
+}

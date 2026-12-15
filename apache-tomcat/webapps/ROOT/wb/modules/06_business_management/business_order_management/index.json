@@ -1,0 +1,18 @@
+{
+  "title": "业务订单管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "pending_review_order.xwl",
+    "order_progress_node_setting.xwl",
+    "sales_order.xwl",
+    "sales_order_list.xwl",
+    "sales_order_import.xwl",
+    "order_change.xwl",
+    "pending_kaituo.xwl",
+    "pending_bom_kaituo.xwl",
+    "customer_complaint_case_management.xwl",
+    "temporary_credit_limit_application.xwl"
+  ]
+}

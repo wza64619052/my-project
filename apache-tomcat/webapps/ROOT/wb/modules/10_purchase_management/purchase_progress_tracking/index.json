@@ -1,0 +1,18 @@
+{
+  "title": "采购进度跟踪",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "purchase_request_progress.xwl",
+    "purchase_analysis.xwl",
+    "purchase.xwl",
+    "development_purchase.xwl",
+    "supplier_audit_analysis_kao.xwl",
+    "supplier_audit_kao.xwl",
+    "purchase_period_alarm_chao.xwl",
+    "purchase_qty_alarm_chao.xwl",
+    "production_material_demand_alert.xwl",
+    "inventory_alarm_safety.xwl"
+  ]
+}

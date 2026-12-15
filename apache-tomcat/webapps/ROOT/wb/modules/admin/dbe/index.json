@@ -1,0 +1,11 @@
+{
+  "title": "@dbe",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "true",
+  "items": [
+    "select-tree.xwl",
+    "select-table.xwl",
+    "execute-sql.xwl"
+  ]
+}

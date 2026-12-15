@@ -1,0 +1,14 @@
+{
+  "title": "生产补制管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "consumable_material_chao.xwl",
+    "handle_chaohaofa.xwl",
+    "qty_add_overuse.xwl",
+    "qty_add_form_overuse.xwl",
+    "expense_handle_chaohaofa.xwl",
+    "material_replenish_analysis_overuse.xwl"
+  ]
+}

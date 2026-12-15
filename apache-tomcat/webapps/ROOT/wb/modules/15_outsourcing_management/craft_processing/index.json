@@ -1,0 +1,25 @@
+{
+  "title": "工艺加工",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "process_pending_outsourcing.xwl",
+    "process_craft_pending_quotation.xwl",
+    "process_craft_quotation.xwl",
+    "process_craft_quotation_list.xwl",
+    "process_outsourcing_processing.xwl",
+    "sample_process_outsourcing_processing.xwl",
+    "process_outsourcing_return_warehouse.xwl",
+    "process_outsourcing_return_warehouse_list.xwl",
+    "sample_process_outsourcing_return_warehouse.xwl",
+    "process_craft_quotation_query.xwl",
+    "process_outsourcing_execution_status.xwl",
+    "process_outsourcing_execution_status_analysis.xwl",
+    "process_outsourcing_tracking.xwl",
+    "component_outsourcing_processing.xwl",
+    "component_outsourcing_return_warehouse.xwl",
+    "component_outsourcing_return_warehouse_list.xwl",
+    "component_outsourcing_execution_status.xwl"
+  ]
+}

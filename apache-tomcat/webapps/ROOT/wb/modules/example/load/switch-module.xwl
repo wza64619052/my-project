@@ -1,0 +1,12 @@
+_icon: module
+cls: Wb.Module
+hideInMenu: 'false'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: Dynamically invoke different modules by parameter.
+  serverScript: 'Wb.invoke(Params.type == ''someType'' ? ''admin/user'' : ''dbe'');'
+tags: ''
+text: module
+title: ''

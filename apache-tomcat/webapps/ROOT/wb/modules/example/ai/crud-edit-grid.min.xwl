@@ -1,0 +1,34 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+events:
+  initialize: Wb.apply(app,{onChange(){app.saveBtn.disabled=false},save(e){app.grid1.sync({url:xpath+"&xaction=save",success(){app.saveBtn.disabled=true;e?.()},failure(e){if(e?.toLowerCase().includes("wb_staff_code"))Wb.error(Str.duplicate.format(Str.code))}})}});Wb.make(app,{cname:"viewport",layout:"fit",cid:"viewport1",tbar:{cname:"toolbar",items:[{icon:"add",text:Str.add,keys:"Ctrl+E",cid:"addBtn",events:{click(e,t){app.grid1.addRecord()}}},{icon:"delete",text:Str.del,keys:"Ctrl+D",cid:"delBtn",events:{click(e,t){app.grid1.delRecords()}}},{cname:"divider",cid:"divider1"},{icon:"save",disabled:true,text:Str.save,keys:"Ctrl+S",cid:"saveBtn",events:{click(e,t){app.save()}}},{cname:"divider",cid:"divider2"},{cname:"text",minWidth:"5em",clearButton:true,placeholder:Str.search,flex:1,cid:"search",maxWidth:"20em",events:{change(e,t,a){app.grid1.delayLoad({comps:app.search})}}}]},items:[{cname:"grid",editable:true,url:xpath+"&xaction=select",cid:"grid1",multiSelect:true,columns:[{cname:"column",cid:"rowNumCol",rowNum:true},{cname:"column",width:"5em",fieldName:"code",text:"Code",cid:"codeCol",editor:{cname:"text",maxLength:5,required:true}},{cname:"column",width:"13em",fieldName:"full_name",text:"Full
+    name",cid:"fullNameCol",editor:{cname:"text",required:true}},{cname:"column",cid:"usernameCol",fieldName:"user_name",text:"Username",editor:{cname:"select",bindField:"user_id",forceSelect:true,valueField:"sid",required:true,url:xpath+"&xaction=selectUsers",textField:"user_name"}},{cname:"column",width:"20em",fieldName:"dept_name",text:"Department",render(e,t,a,d){Wb.Column.addSubText(d,e,t.dept_code)},cid:"deptCol",editor:{cname:"select",valueMap:{sid:"dept_id",dept_name:"dept_name",dept_code:"dept_code"},treePicker:true,required:true,url:xpath+"&xaction=selectDeptTree",subtextField:"dept_code",textField:"dept_name"}},{cname:"column",cid:"birthDateCol",fieldName:"birth_date",text:"Birth
+    date",editor:{cname:"date"}},{cname:"column",width:"6em",fieldName:"gender",text:"Gender",keyValue:true,cid:"genderCol",editor:{cname:"select",keyName:"gender"}},{cname:"column",width:"9em",fieldName:"salary",text:"Salary",type:"usd",cid:"salaryCol",editor:{cname:"number",decimalCount:2}},{cname:"column",width:"15em",fieldName:"cv",text:"CV",cid:"cvCol",editor:{cname:"textArea",maximizable:true}},{cname:"column",width:"15em",fieldName:"photo",text:"Photo",render(e,t,a,d){if(e)return
+    e instanceof File?e.name:"(photo)"},cid:"photoCol",editor:{cname:"fileInput",download:true,accept:".png"}}],events:{itemchange(e,t){app.onChange()},beforeedit(e,t,a,d){if(t.fieldName=="photo"){let
+    d=t.render.call(e,a.value,e.data);if(d)a.value=d}},beforeload(e,t,a){return this.saveConfirm(app.saveBtn,app.save)},editing(e,t,a){app.onChange()}}}]});Wb.onUnload(parentContainer,(()=>{if(!app.saveBtn.disabled)return
+    false}));
+hideInMenu: 'false'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: Editable grid based database CRUD.
+  serverScript: let action=Params.xaction;if(!action)return;let actions={select(){let
+    e=Wb.getObject("download");if(e){let a=Wb.getRow({sql:"select full_name, photo
+    from wb_staff where sid={?$sid?}",blob:true,params:e});if(a?.photo)Wb.exportData(a.photo,a.full_name+".png");else
+    Wb.raise("Photo not found.")}else{let e;e=`\n        select a.*,b.user_name,c.dept_name,c.dept_code
+    from wb_staff a, wb_user b, wb_dept c\n        where a.user_id=b.sid and a.dept_id=c.sid\n        `;if(Params.search){Wb.setLike("search");e+="
+    and (a.full_name like {?search?} or a.code like {?search?} or b.user_name like
+    {?search?})"}e+=" order by a.code";Wb.sendRowx({sql:e,kv:{gender:"gender"}})}},save(){let
+    e,a,s=[];Params.insert?.forEach((r=>{e=Wb.getId();a={sid:e};Wb.apply(r,a);s.push(a)}));Wb.sync({tableName:"wb_staff",insert:Params.insert,update:Params.update,del:Params.del});Wb.send({insert:s})},selectUsers(){let
+    e;e="select sid,user_name from wb_user";if(Params.query){Wb.setLike("query");e+="
+    where user_name like {?query?}"}e+=" order by user_name";Wb.sendRows(e)},selectDeptTree(){let
+    e="",a=Params.query,s,r,t;if(a){Wb.setLike("query");e="and (dept_code like {?query?}
+    or dept_name like {?query?})"}else{Params.parent_id=Params.sid||"0";e="and a.parent_id={?parent_id?}"}r=`\n        select
+    a.sid, a.dept_code, a.dept_name, 'folder1' as "_icon",\n        case when (select
+    count(*) from wb_dept b where b.parent_id=a.sid)>0 then 1 else 0 end as items\n        from
+    wb_dept a where a.status=1 ${e} order by a.dept_code\n        `;t=Wb.getRows({sql:r,rs:a?100:-1});if(!a&&!Params.sid&&(s=t[0])&&t.length==1)s._expanded=true;Wb.send(t)}};actions[action]();
+tags: ''
+text: module
+title: ''

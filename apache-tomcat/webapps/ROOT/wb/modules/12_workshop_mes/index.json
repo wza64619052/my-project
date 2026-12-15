@@ -1,0 +1,13 @@
+{
+  "title": "车间MES",
+  "icon": "console",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "barcode_onsite",
+    "dispatch_kai",
+    "production_start_dispatch",
+    "dispatch_material_issue",
+    "daily_report_and_supporting"
+  ]
+}

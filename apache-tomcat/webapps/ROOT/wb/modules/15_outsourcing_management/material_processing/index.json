@@ -1,0 +1,19 @@
+{
+  "title": "材料加工",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "material_processing_blend.xwl",
+    "material_processing_form_blend.xwl",
+    "processing_material_issue.xwl",
+    "processing_material_issue_form.xwl",
+    "processing_inbound.xwl",
+    "processing_inbound_form.xwl",
+    "material_craft_processing.xwl",
+    "material_craft_processing_form.xwl",
+    "pending_processing_material_alarm.xwl",
+    "outsourcing_processing_tracking.xwl",
+    "processing_return_warehouse.xwl"
+  ]
+}

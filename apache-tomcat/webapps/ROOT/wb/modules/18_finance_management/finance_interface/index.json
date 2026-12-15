@@ -1,0 +1,13 @@
+{
+  "title": "财务接口",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "interface_server_setting.xwl",
+    "item_ke.xwl",
+    "voucher_template.xwl",
+    "voucher_generate.xwl",
+    "voucher_document.xwl"
+  ]
+}

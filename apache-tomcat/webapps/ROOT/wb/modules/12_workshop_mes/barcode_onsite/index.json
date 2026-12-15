@@ -1,0 +1,11 @@
+{
+  "title": "现场条码",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "inner_box_scan_certificate_biaoyan.xwl",
+    "barcode_comprehensive_setting.xwl",
+    "employee_department_process_setting.xwl"
+  ]
+}

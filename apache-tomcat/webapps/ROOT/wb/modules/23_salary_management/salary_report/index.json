@@ -1,0 +1,12 @@
+{
+  "title": "薪资报表",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "should_add_should_deduct.xwl",
+    "asset_qty_jian.xwl",
+    "payment_process_labor_price_xie.xwl",
+    "employee_wage.xwl"
+  ]
+}

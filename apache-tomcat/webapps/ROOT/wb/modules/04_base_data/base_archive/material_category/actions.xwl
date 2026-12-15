@@ -1,0 +1,73 @@
+_icon: module
+cls: Wb.Module
+hideInMenu: 'true'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: 'Server-side CRUD for product category.'
+  serverScript: |-
+    // 公共搜索条件构造（多框 AND，框内多字段 OR，字段名白名单防注入）
+    let archiveUtil = Wb.load('../archive_server_common.mjs');
+    let actions = {
+      /** Query product category with optional search. */
+      select() {
+        let sql = `select sid, category_code, category_name, parent_name, parent_code, status from wb_material_category`;
+        let allowed = ['category_code','category_name','parent_name','parent_code','status'];
+        let conds = archiveUtil.buildSearchConds(allowed);
+        if (!conds.length && Params.search) {
+          Wb.setLike('search');
+          conds.push(`(category_code like {?search?} or category_name like {?search?})`);
+        }
+        if (conds.length) sql += ' where ' + conds.join(' and ');
+        sql += Wb.getOrderSql({ category_code: 'category_code' });
+        Wb.sendRowx({ sql });
+      },
+      /** Data source for parent category dropdown (name + code). */
+      selectParent() {
+        let sql = `select category_code as sid, category_name, category_code from wb_material_category`;
+        if (Params.query) {
+          Wb.setLike('query');
+          sql += ` where category_name like {?query?} or category_code like {?query?}`;
+        }
+        sql += ` order by category_code`;
+        Wb.sendRows(sql);
+      },
+      /** Batch save (grid editable mode). */
+      save() {
+        let rec, insert = [];
+        // 类别编号必填校验：新增行必须有编号；修改行若显式清空编号也拦截
+        const isEmpty = v => v == null || String(v).trim() === '';
+        Params.insert?.forEach(item => {
+          if (!item || isEmpty(item.category_code)) Wb.raise('CATEGORY_CODE_REQUIRED');
+          if (isEmpty(item.category_name)) Wb.raise('CATEGORY_NAME_REQUIRED');
+          rec = { sid: item.sid || Wb.getId() };
+          ['category_code','category_name','parent_name','parent_code','status'].forEach(f => {
+            if (item[f] !== undefined && item[f] !== null) rec[f] = item[f];
+          });
+          insert.push(rec);
+        });
+        Params.update?.forEach(item => {
+          if (item && Object.prototype.hasOwnProperty.call(item, 'category_code') && isEmpty(item.category_code))
+            Wb.raise('CATEGORY_CODE_REQUIRED');
+        });
+        // 剔除勾选列的临时字段 checked，避免写入数据库
+        let updates = Params.update?.map(u => { let o = Object.assign({}, u); delete o.checked; return o; });
+        Wb.sync({
+          tableName: 'wb_material_category',
+          insert: insert,
+          update: updates,
+          del: Params.del
+        });
+        Wb.send({ insert });
+      }
+    };
+    // 通用增改删（add/edit/del 复用公共处理器；save 含必填校验保留自定义）
+    Object.assign(actions, archiveUtil.crud('wb_material_category', {
+      fields: ['category_code','category_name','parent_name','parent_code','status'],
+      editArr: false
+    }));
+    actions[Params.xaction]();
+tags: ''
+text: module
+title: ''

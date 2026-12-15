@@ -1,0 +1,10 @@
+{
+  "title": "个人设置",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "personal_email_account_setting.xwl",
+    "modify_password.xwl"
+  ]
+}

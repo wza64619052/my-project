@@ -1,0 +1,12 @@
+_icon: module
+cls: Wb.Module
+hideInMenu: 'false'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: '*Module to query database and return data rows.'
+  serverScript: Wb.sendRows('select * from wb_staff');
+tags: ''
+text: module
+title: ''

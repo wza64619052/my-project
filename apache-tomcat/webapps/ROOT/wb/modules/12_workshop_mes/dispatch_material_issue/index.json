@@ -1,0 +1,15 @@
+{
+  "title": "派工领料",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "dispatch_material_issue.xwl",
+    "dispatch_pending_material_issue.xwl",
+    "pending_dispatch_material_replenish.xwl",
+    "dispatch_material_replenish.xwl",
+    "pending_dispatch_material_return.xwl",
+    "dispatch_merge_material_jian.xwl",
+    "dispatch_material_return.xwl"
+  ]
+}

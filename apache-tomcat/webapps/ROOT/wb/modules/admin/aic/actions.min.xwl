@@ -1,0 +1,16 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+hideInMenu: 'false'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: AI config backend operations.
+  serverScript: const file=new Wb.File(true,"wb/system/ai/models.txt"),object=file.object,name=Params.name;let
+    actions={list(){let e=Wb.getConfig("sys.ai.model"),t,a;t=Object.keys(object).mixSort().map((t=>({text:t,_icon:t==e?"favorite1":"item",_leaf:true})));a=t.find((t=>t.text==e));if(a){t.remove(a);t.insert(0,a)}Wb.send(t)},get(){Wb.send(Wb.encodePretty(object[name]))},add(){if(object[name])Wb.raise(Str.alreadyExists.format(name));object[name]={};file.prettyObject=object},del(){delete
+    object[name];file.prettyObject=object},copy(){let e=Params.newName;if(object[e])Wb.raise(Str.alreadyExists.format(e));object[e]=object[name];file.prettyObject=object},save(){let
+    e=Wb.parse(Params.text);object[name]=e;file.prettyObject=object},test(){let e;Wb.load("wb/modules/dev/ide/ide-ss.js");e=Wb.ide.AIGenerator.requestText("Hello",object[name]);Wb.send(e)},setDefault(){Wb.setConfig("sys.ai.model",name)}};file.lock();try{actions[Params.xaction]?.()}finally{file.unlock()}
+tags: ''
+text: module
+title: ''

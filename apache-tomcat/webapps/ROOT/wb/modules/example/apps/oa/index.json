@@ -1,0 +1,13 @@
+{
+  "title": "",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "home.xwl",
+    "person.xwl",
+    "person",
+    "leave.xwl",
+    "leave"
+  ]
+}

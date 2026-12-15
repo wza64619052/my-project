@@ -1,0 +1,411 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+events:
+  beforeunload: |-
+    if (app.saveBtn && !app.saveBtn.disabled)
+      return false;
+  initialize: |-
+    // 同步占位：grid 的 beforeload 在组件创建期就会求值，必须早于异步 js 加载
+    Wb.apply(app, {
+      onChange() { if (app.saveBtn) app.saveBtn.disabled = false; },
+      reload() {}, reset() {}, query() {}, save() {}, add() {}, edit() {}, del() {}, deleteChecked() {}, showDetail() {}, beforeLoad() { return true; }
+    });
+    Wb.load('@archive/archive_pages.js', () => Wb.ArchivePages.init(app, 'material_archive', xpath));
+hideInMenu: 'false'
+icon: ''
+img: ''
+items:
+- _expanded: true
+  _icon: viewport
+  cls: Wb.Viewport
+  items:
+  - _expanded: true
+    _icon: toolbar
+    cls: Wb.Toolbar
+    items:
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.reset();
+      properties:
+        cid: refreshBtn
+        icon: refresh
+        text: '刷新'
+      text: refreshBtn
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.add();
+      properties:
+        cid: addBtn
+        icon: add
+        keys: Ctrl+E
+        text: '新增'
+      text: addBtn
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.edit();
+      properties:
+        cid: editBtn
+        icon: edit
+        keys: Ctrl+J
+        text: '编辑'
+      text: editBtn
+    - _expanded: true
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.del();
+      properties:
+        cid: delBtn
+        icon: delete
+        keys: Ctrl+D
+        text: '删除'
+      text: delBtn
+    - _icon: divider
+      cls: Wb.Divider
+      properties:
+        cid: divider1
+      text: divider1
+    - _expanded: true
+      _icon: text
+      cls: Wb.Text
+      properties:
+        cid: searchCode
+        clearButton: 'true'
+        flex: '1'
+        maxWidth: 14em
+        minWidth: 7em
+        placeholder: '材料编码'
+      text: searchCode
+    - _expanded: true
+      _icon: text
+      cls: Wb.Text
+      properties:
+        cid: searchName
+        clearButton: 'true'
+        flex: '1'
+        maxWidth: 14em
+        minWidth: 7em
+        placeholder: '材料名称'
+      text: searchName
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.query();
+      properties:
+        cid: searchBtn
+        icon: search
+        text: ''
+      text: searchBtn
+    properties:
+      cid: tbar
+      isProperty: 'true'
+    text: tbar
+  - _expanded: true
+    _icon: tree-view
+    cls: Wb.Tree
+    properties:
+      cid: categoryTree
+      width: 14em
+      minWidth: 9em
+      maxWidth: 32em
+      autoLoad: 'false'
+      autoSelect: 'false'
+      showIcon: 'false'
+      url: '@xpath + ''/actions&xaction=selectCategoryTree'''
+    text: categoryTree
+  - _icon: splitter
+    cls: Wb.Splitter
+    properties:
+      cid: categorySplitter
+    text: categorySplitter
+  - _expanded: true
+    _icon: grid
+    cls: Wb.Grid
+    events:
+      beforeload: app.beforeLoad();
+      editing: app.onChange();
+      itemchange: app.onChange();
+      itemdblclick: |-
+        if (item && item.data) app.showDetail(item.data);
+    items:
+    - _expanded: true
+      _icon: array
+      cls: Wb.Array
+      items:
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: rowNumCol
+          rowNum: 'true'
+        text: rowNumCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          checkBox: int
+          checkRefresh: 'true'
+          cid: checkCol
+          fieldName: checked
+          menuText: '勾选'
+          sortable: 'false'
+          width: 3em
+        text: checkCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+            maxLength: '50'
+            required: 'true'
+          text: editor
+        properties:
+          cid: codeCol
+          fieldName: material_code
+          text: '材料编码'
+          width: 10em
+        text: codeCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+            required: 'true'
+          text: editor
+        properties:
+          cid: nameCol
+          fieldName: material_name
+          text: '材料名称'
+          width: 14em
+        text: nameCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+          text: editor
+        properties:
+          cid: specCol
+          fieldName: specification
+          text: '规格型号'
+          width: 14em
+        text: specCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _icon: combo
+          cls: Wb.Select
+          properties:
+            cid: editor
+            forceSelect: 'true'
+            isProperty: 'true'
+            textField: category_name
+            url: '@xpath + ''/actions&xaction=selectCategory'''
+            valueField: category_name
+          text: editor
+        properties:
+          cid: categoryCol
+          fieldName: category
+          text: '材料类别'
+          width: 9em
+        text: categoryCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+          text: editor
+        properties:
+          cid: unitCol
+          fieldName: unit
+          text: '单位'
+          width: 7em
+        text: unitCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+          text: editor
+        properties:
+          cid: supplierCol
+          fieldName: supplier
+          text: '供应商'
+          width: 13em
+        text: supplierCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: number-edit
+          cls: Wb.Number
+          properties:
+            cid: editor
+            decimalCount: '2'
+            isProperty: 'true'
+            minValue: '0'
+          text: editor
+        properties:
+          cid: priceCol
+          fieldName: price
+          text: '单价'
+          width: 8em
+        text: priceCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: textarea
+          cls: Wb.TextArea
+          properties:
+            cid: editor
+            isProperty: 'true'
+            maximizable: 'true'
+          text: editor
+        properties:
+          cid: remarkCol
+          fieldName: remark
+          text: '备注'
+          width: 16em
+        text: remarkCol
+      properties:
+        cid: columns
+      text: columns
+    properties:
+      cid: grid1
+      cls: erp-grid
+      columnsSortable: 'true'
+      stateId: wb.material_archive.grid1
+      editable: 'false'
+      flex: '1'
+      keyFields: sid
+      minWidth: 0
+      multiSelect: 'true'
+      pagingBar: 'true'
+      sorters: material_code
+      url: '@xpath + ''/actions&xaction=select'''
+    text: grid1
+  properties:
+    cid: viewport1
+    layout: row
+  text: viewport1
+- _expanded: true
+  _icon: window
+  cls: Wb.Window
+  items:
+  - _icon: title
+    cls: Wb.Title
+    properties:
+      cid: generalTitle
+      title: '材料信息'
+    text: generalTitle
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: material_code
+      maxLength: '50'
+      required: 'true'
+      text: '材料编码'
+    text: material_code
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: material_name
+      required: 'true'
+      text: '材料名称'
+    text: material_name
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: specification
+      text: '规格型号'
+    text: specification
+  - _icon: combo
+    cls: Wb.Select
+    properties:
+      cid: category
+      forceSelect: 'true'
+      text: '材料类别'
+      textField: category_name
+      url: '@xpath + ''/actions&xaction=selectCategory'''
+      valueField: category_name
+    text: category
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: unit
+      required: 'true'
+      text: '单位'
+    text: unit
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: supplier
+      text: '供应商'
+    text: supplier
+  - _icon: number-edit
+    cls: Wb.Number
+    properties:
+      cid: price
+      decimalCount: '2'
+      minValue: '0'
+      text: '单价'
+    text: price
+  - _icon: textarea
+    cls: Wb.TextArea
+    properties:
+      cid: remark
+      gridColumn: span 2
+      height: '6em'
+      maximizable: 'true'
+      text: '备注'
+    text: remark
+  properties:
+    autoGrid: 'true'
+    cid: editWin
+    layout: grid2
+    resetDialog: 'true'
+    width: '48em'
+  text: editWin
+properties:
+  cid: module
+  remark: 'Material archive CRUD.'
+tags: ''
+text: module
+title: '材料档案'

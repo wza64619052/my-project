@@ -1,0 +1,10 @@
+{
+  "title": "开发材料送检",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "development_material_pending_inspection_submit.xwl",
+    "development_material_inspection_submit_submit.xwl"
+  ]
+}

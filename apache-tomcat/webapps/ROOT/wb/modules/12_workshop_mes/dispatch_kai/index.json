@@ -1,0 +1,14 @@
+{
+  "title": "派工开单",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "die_cutting_dispatch.xwl",
+    "central_warehouse_dispatch.xwl",
+    "die_cutting_dispatch_plan.xwl",
+    "central_warehouse_dispatch_plan.xwl",
+    "outsourcing_dispatch.xwl",
+    "outsourcing_dispatch_plan.xwl"
+  ]
+}

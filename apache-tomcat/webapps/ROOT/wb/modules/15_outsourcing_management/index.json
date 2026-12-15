@@ -1,0 +1,12 @@
+{
+  "title": "委外管理",
+  "icon": "dispatch",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "outsourcing_workbench.xwl",
+    "material_processing",
+    "craft_processing",
+    "order_outsourcing"
+  ]
+}

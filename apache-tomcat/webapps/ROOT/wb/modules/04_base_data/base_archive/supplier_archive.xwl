@@ -1,0 +1,485 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+events:
+  beforeunload: |-
+    if (app.saveBtn && !app.saveBtn.disabled)
+      return false;
+  initialize: |-
+    // 同步占位：grid 的 beforeload 在组件创建期就会求值，必须早于异步 js 加载
+    Wb.apply(app, {
+      onChange() { if (app.saveBtn) app.saveBtn.disabled = false; },
+      reload() {}, reset() {}, query() {}, save() {}, add() {}, edit() {}, del() {}, deleteChecked() {}, showDetail() {}, beforeLoad() { return true; }
+    });
+    Wb.load('@archive/archive_pages.js', () => Wb.ArchivePages.init(app, 'supplier_archive', xpath));
+hideInMenu: 'false'
+icon: ''
+img: ''
+items:
+- _expanded: true
+  _icon: viewport
+  cls: Wb.Viewport
+  items:
+  - _expanded: true
+    _icon: toolbar
+    cls: Wb.Toolbar
+    items:
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.reset();
+      properties:
+        cid: refreshBtn
+        icon: refresh
+        text: '刷新'
+      text: refreshBtn
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.add();
+      properties:
+        cid: addBtn
+        icon: add
+        keys: Ctrl+E
+        text: '新增'
+      text: addBtn
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.edit();
+      properties:
+        cid: editBtn
+        icon: edit
+        keys: Ctrl+J
+        text: '编辑'
+      text: editBtn
+    - _expanded: true
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.del();
+      properties:
+        cid: delBtn
+        icon: delete
+        keys: Ctrl+D
+        text: '删除'
+      text: delBtn
+    - _icon: divider
+      cls: Wb.Divider
+      properties:
+        cid: divider1
+      text: divider1
+    - _expanded: true
+      _icon: text
+      cls: Wb.Text
+      properties:
+        cid: searchCode
+        clearButton: 'true'
+        flex: '1'
+        maxWidth: 14em
+        minWidth: 7em
+        placeholder: '供应商编号'
+      text: searchCode
+    - _expanded: true
+      _icon: text
+      cls: Wb.Text
+      properties:
+        cid: searchName
+        clearButton: 'true'
+        flex: '1'
+        maxWidth: 14em
+        minWidth: 7em
+        placeholder: '供应商名称'
+      text: searchName
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.query();
+      properties:
+        cid: searchBtn
+        icon: search
+        text: '搜索'
+      text: searchBtn
+    properties:
+      cid: tbar
+      isProperty: 'true'
+    text: tbar
+  - _expanded: true
+    _icon: grid
+    cls: Wb.Grid
+    events:
+      beforeload: app.beforeLoad();
+      editing: app.onChange();
+      itemchange: app.onChange();
+    items:
+    - _expanded: true
+      _icon: array
+      cls: Wb.Array
+      items:
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: rowNumCol
+          rowNum: 'true'
+        text: rowNumCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          checkBox: int
+          checkRefresh: 'true'
+          cid: checkCol
+          fieldName: checked
+          menuText: '勾选'
+          sortable: 'false'
+          width: 3em
+        text: checkCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+            maxLength: '50'
+            required: 'true'
+          text: editor
+        properties:
+          cid: codeCol
+          fieldName: supplier_code
+          text: '供应商编号'
+          width: 10em
+        text: codeCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+            required: 'true'
+          text: editor
+        properties:
+          cid: nameCol
+          fieldName: supplier_name
+          text: '供应商名称'
+          width: 14em
+        text: nameCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _icon: combo
+          cls: Wb.Select
+          properties:
+            cid: editor
+            data: '[''皮革类'', ''布料类'', ''鞋底类'', ''五金类'', ''辅料类'', ''包装类'', ''其他'']'
+            forceSelect: 'true'
+            isProperty: 'true'
+          text: editor
+        properties:
+          cid: categoryCol
+          fieldName: category
+          text: '供应商分类'
+          width: 9em
+        text: categoryCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+          text: editor
+        properties:
+          cid: contactCol
+          fieldName: contact
+          text: '联系人'
+          width: 9em
+        text: contactCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+          text: editor
+        properties:
+          cid: mobileCol
+          fieldName: mobile
+          text: '手机号码'
+          width: 12em
+        text: mobileCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+          text: editor
+        properties:
+          cid: phoneCol
+          fieldName: phone
+          text: '电话'
+          width: 12em
+        text: phoneCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+          text: editor
+        properties:
+          cid: emailCol
+          fieldName: email
+          text: '邮箱'
+          width: 14em
+        text: emailCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+          text: editor
+        properties:
+          cid: addressCol
+          fieldName: address
+          text: '联系地址'
+          width: 16em
+        text: addressCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: number-edit
+          cls: Wb.Number
+          properties:
+            cid: editor
+            decimalCount: '2'
+            isProperty: 'true'
+            minValue: '0'
+          text: editor
+        properties:
+          cid: payableCol
+          fieldName: init_payable
+          text: '期初应付'
+          width: 9em
+        text: payableCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _icon: combo
+          cls: Wb.Select
+          properties:
+            cid: editor
+            data: '[''启用'', ''停用'']'
+            forceSelect: 'true'
+            isProperty: 'true'
+          text: editor
+        properties:
+          cid: statusCol
+          fieldName: status
+          text: '状态'
+          width: 7em
+        text: statusCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: textarea
+          cls: Wb.TextArea
+          properties:
+            cid: editor
+            isProperty: 'true'
+            maximizable: 'true'
+          text: editor
+        properties:
+          cid: remarkCol
+          fieldName: remark
+          text: '备注'
+          width: 16em
+        text: remarkCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: array
+          cls: Wb.Array
+          items:
+          - _expanded: false
+            _icon: item
+            cls: Wb.Item
+            events:
+              click: app.showDetail(this.data);
+            properties:
+              cid: detailBtn
+              icon: search
+              text: '详情'
+              tip: '查看详情'
+            text: detailBtn
+          properties:
+            cid: buttons
+          text: buttons
+        properties:
+          cid: actionsCol
+          text: '操作'
+          width: 5em
+        text: actionsCol
+      properties:
+        cid: columns
+      text: columns
+    properties:
+      cid: grid1
+      cls: erp-grid
+      columnsSortable: 'true'
+      editable: 'false'
+      flex: '1'
+      keyFields: sid
+      minWidth: 0
+      multiSelect: 'true'
+      pagingBar: 'true'
+      sorters: supplier_code
+      url: '@xpath + ''/actions&xaction=select'''
+    text: grid1
+  properties:
+    cid: viewport1
+    layout: row
+  text: viewport1
+- _expanded: true
+  _icon: window
+  cls: Wb.Window
+  items:
+  - _icon: title
+    cls: Wb.Title
+    properties:
+      cid: generalTitle
+      title: '供应商信息'
+    text: generalTitle
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: supplier_code
+      maxLength: '50'
+      required: 'true'
+      text: '供应商编号'
+    text: supplier_code
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: supplier_name
+      required: 'true'
+      text: '供应商名称'
+    text: supplier_name
+  - _icon: combo
+    cls: Wb.Select
+    properties:
+      cid: category
+      data: '[''皮革类'', ''布料类'', ''鞋底类'', ''五金类'', ''辅料类'', ''包装类'', ''其他'']'
+      forceSelect: 'true'
+      text: '供应商分类'
+    text: category
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: contact
+      text: '联系人'
+    text: contact
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: mobile
+      text: '手机号码'
+    text: mobile
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: phone
+      text: '电话'
+    text: phone
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: email
+      text: '邮箱'
+    text: email
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: address
+      gridColumn: span 2
+      text: '联系地址'
+    text: address
+  - _icon: number-edit
+    cls: Wb.Number
+    properties:
+      cid: init_payable
+      decimalCount: '2'
+      minValue: '0'
+      text: '期初应付'
+    text: init_payable
+  - _icon: combo
+    cls: Wb.Select
+    properties:
+      cid: status
+      data: '[''启用'', ''停用'']'
+      forceSelect: 'true'
+      text: '状态'
+    text: status
+  - _icon: textarea
+    cls: Wb.TextArea
+    properties:
+      cid: remark
+      gridColumn: span 2
+      height: '6em'
+      maximizable: 'true'
+      text: '备注'
+    text: remark
+  properties:
+    autoGrid: 'true'
+    cid: editWin
+    layout: grid2
+    resetDialog: 'true'
+    width: '56em'
+  text: editWin
+properties:
+  cid: module
+  remark: 'Supplier archive CRUD.'
+tags: ''
+text: module
+title: '供应商档案'

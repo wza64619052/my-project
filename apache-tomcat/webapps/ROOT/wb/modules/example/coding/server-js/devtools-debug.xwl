@@ -1,0 +1,52 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+hideInMenu: 'false'
+icon: ''
+img: ''
+items:
+- _icon: viewport
+  cls: Wb.Viewport
+  events:
+    ready: |-
+      let div, el = this.el;
+
+      if (Str.lang == 'zh-cn')
+        div = el.query('[cid=lang-zh-cn]');
+      else
+        div = el.query('[cid=lang-en]');
+      div.setStyle('display', 'block');
+  properties:
+    autoScroll: 'true'
+    cid: viewport1
+    html: |-
+      <div cid='lang-en' class='w-html' style='line-height:2;display:none;'>
+        <div>This example demonstrates how to remotely debug server-side code using the browser "devtools":</div>
+        <ol>
+          <li>Add the module file "test.xwl" and write arbitrary code in the serverScript property, such as "Wb.log('test')".
+          </li>
+          <li>Select the "test.xwl" module and click IDE menu [Run] ->[Toggle Debugging Status].</li>
+          <li>Click the IDE menu [Run] -> [Run] to run "test.xwl".</li>
+          <li>Click the "Debugging" tab card at the bottom of the IDE, and double-click the "test1.xwl" debugging item to open
+            new window.</li>
+          <li>After adding the keyword "debugger" anywhere in the script, the code will pause and wait for debugging there.
+          </li>
+        </ol>
+      </div>
+      <div cid='lang-zh-cn' class='w-html' style='line-height:2;display:none;'>
+        <div>该示例演示了如何使用浏览器"devtools"远程调试服务器端代码：</div>
+        <ol>
+          <li>添加模块文件"test.xwl"，并在serverScript属性中编写任意代码，如："Wb.log('test')"。</li>
+          <li>选择"test.xwl"模块，并点击IDE菜单[运行]->[切换调试状态]。</li>
+          <li>点击IDE菜单[运行]->[运行]，运行"test.xwl"。</li>
+          <li>点击IDE底部的"调试"选项卡，并双击"test1.xwl"调试项打开新窗口。</li>
+          <li>在脚本任意处添加关键字"debugger"后，代码将在该处暂停运行并等待调试。</li>
+        </ol>
+      </div>
+  text: viewport1
+properties:
+  cid: module
+  remark: '*Devtools debug instructions.'
+tags: ''
+text: module
+title: ''

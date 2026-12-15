@@ -1,0 +1,13 @@
+{
+  "title": "OA 管理",
+  "icon": "approval",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "param_quiz.xwl",
+    "collaboration_office",
+    "personal_setting",
+    "document_management",
+    "system_and_permission"
+  ]
+}

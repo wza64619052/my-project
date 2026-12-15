@@ -1,0 +1,73 @@
+_icon: module
+cls: Wb.Module
+hideInMenu: 'false'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: Provide export, import, and AI‑powered database services.
+  serverScript: |2-
+
+    let actions = {
+      /**
+       * Export data to the client.
+       */
+      export() {
+        Wb.checkDemo();
+        let sql, tableName = Params.tableName,
+          writer = new java.io.BufferedWriter(new java.io.OutputStreamWriter(new Classes.GZIPOutputStream(response.getOutputStream()), 'utf-8'));
+
+        Wb.setContentType(tableName + '.wbt', true);
+        sql = Params.data;
+        if (sql)
+          sql = Wb.decodeBase64(sql);
+        else
+          sql = 'select * from ' + tableName;
+        Wb.sql({
+          sql, db: Params.db, blob: 'text', fn(row) {
+            writer.write(Wb.encode(row));
+            writer.write('\n');
+          }
+        });
+        writer.close();
+      },
+      /**
+       * Import data to the table.
+       */
+      import() {
+        const Util = Wb.load('./util.mjs'), fileExt = Wb.getFileExt(Params.file.name);
+        switch (fileExt) {
+          case 'wbt':
+            Util.importWbTable();
+            break;
+          case 'xls':
+          case 'xlsx':
+            Util.importExcel();
+            break;
+          case 'txt':
+          case 'csv':
+            Util.importText(fileExt);
+            break;
+        }
+      },
+      /**
+       * Text to SQL by AI.
+       */
+      createSQL() {
+        Wb.load('wb/modules/dev/ide/ide-ss.js');
+        const AI = Wb.ide.AIGenerator;
+        let configs = [], content, conn, dbName;
+
+        conn = Wb.getConn(Params.db);
+        dbName = conn.dbName;
+        conn.close();
+        content = new Wb.File(true, 'wb/system/ai/create-sql.txt').text.replaceParams({ db: dbName });
+        AI.addPrompt(configs, Params.text, null, content);
+        content = AI.request(configs);
+        Wb.send(content);
+      }
+    };
+    actions[Params.xaction]();
+tags: ''
+text: module
+title: ''

@@ -1,0 +1,280 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+events:
+  beforeunload: |-
+    if (app.saveBtn && !app.saveBtn.disabled) return false;
+  initialize: |-
+    Wb.apply(app, {
+      onChange() { if (app.saveBtn) app.saveBtn.disabled = false; },
+      reload() {}, reset() {}, query() {}, save() {}, add() {}, edit() {}, del() {}, deleteChecked() {}, beforeLoad() { return true; }
+    });
+    Wb.load('wb/modules/18_finance_management/finance_interface/subject_page.js', function () {
+      Wb.SubjectPage.init(app, xpath);
+    });
+hideInMenu: 'false'
+icon: ''
+img: ''
+items:
+- _expanded: true
+  _icon: viewport
+  cls: Wb.Viewport
+  items:
+  - _expanded: true
+    _icon: toolbar
+    cls: Wb.Toolbar
+    items:
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.reload();
+      properties:
+        cid: refreshBtn
+        icon: refresh
+        text: '刷新'
+      text: refreshBtn
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.add();
+      properties:
+        cid: addBtn
+        icon: add
+        text: '新增'
+      text: addBtn
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.edit();
+      properties:
+        cid: editBtn
+        icon: edit
+        text: '编辑'
+      text: editBtn
+    - _expanded: true
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.del();
+      properties:
+        cid: delBtn
+        icon: delete
+        text: '删除'
+      text: delBtn
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.save();
+      properties:
+        cid: saveBtn
+        disabled: 'true'
+        icon: save
+        text: '保存'
+      text: saveBtn
+    - _icon: divider
+      cls: Wb.Divider
+      properties:
+        cid: divider1
+      text: divider1
+    - _icon: combo
+      cls: Wb.Select
+      properties:
+        cid: searchType
+        data: '[''全部'', ''资产'', ''负债'', ''共同'', ''所有者权益'', ''成本'', ''损益'']'
+        forceSelect: 'true'
+        width: 10em
+      text: searchType
+    - _icon: text
+      cls: Wb.Text
+      properties:
+        cid: searchKey
+        clearButton: 'true'
+        placeholder: '科目编码/名称'
+        width: 14em
+      text: searchKey
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.query();
+      properties:
+        cid: searchBtn
+        icon: search
+        text: '搜索'
+      text: searchBtn
+    properties:
+      cid: tbar
+      isProperty: 'true'
+    text: tbar
+  - _expanded: true
+    _icon: tree-view
+    cls: Wb.Tree
+    events:
+      beforeload: app.beforeLoad();
+      editing: app.onChange();
+      itemchange: app.onChange();
+    items:
+    - _expanded: true
+      _icon: array
+      cls: Wb.Array
+      items:
+      - _icon: column
+        cls: Wb.Column
+        properties:
+          checkBox: int
+          checkRefresh: 'true'
+          cid: checked
+          fieldName: checked
+          menuText: '勾选'
+          sortable: 'false'
+          width: 3em
+        text: checked
+      - _icon: column
+        cls: Wb.Column
+        properties:
+          cid: codeCol
+          fieldName: subject_code
+          text: '科目编码'
+          width: 10em
+        text: codeCol
+      - _icon: column
+        cls: Wb.Column
+        properties:
+          cid: nameCol
+          expander: 'true'
+          fieldName: subject_name
+          text: '科目名称'
+          width: 16em
+        text: nameCol
+      - _icon: column
+        cls: Wb.Column
+        properties:
+          cid: typeCol
+          fieldName: subject_type
+          text: '科目类别'
+          width: 11em
+        text: typeCol
+      - _icon: column
+        cls: Wb.Column
+        properties:
+          cid: dirCol
+          fieldName: balance_dir
+          text: '余额方向'
+          width: 8em
+        text: dirCol
+      - _icon: column
+        cls: Wb.Column
+        properties:
+          cid: parentCol
+          fieldName: parent_code
+          text: '上级科目'
+          width: 10em
+        text: parentCol
+      - _icon: column
+        cls: Wb.Column
+        properties:
+          cid: statusCol
+          fieldName: status
+          text: '状态'
+          width: 7em
+        text: statusCol
+      properties:
+        cid: columns
+      text: columns
+    properties:
+      cid: grid1
+      cls: erp-grid
+      columnsSortable: 'false'
+      defaultColumns: 'false'
+      editable: 'false'
+      flex: '1'
+      keyFields: sid
+      leafIndent: 'true'
+      minWidth: 0
+      multiSelect: 'true'
+      pagingBar: 'false'
+      url: '@xpath + ''/actions&xaction=select'''
+    text: grid1
+  properties:
+    cid: viewport1
+    layout: row
+  text: viewport1
+- _expanded: true
+  _icon: window
+  cls: Wb.Window
+  items:
+  - _icon: title
+    cls: Wb.Title
+    properties:
+      cid: generalTitle
+      title: '会计科目'
+    text: generalTitle
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: subject_code
+      maxLength: '20'
+      required: 'true'
+      text: '科目编码'
+    text: subject_code
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: subject_name
+      required: 'true'
+      text: '科目名称'
+    text: subject_name
+  - _icon: combo
+    cls: Wb.Select
+    properties:
+      cid: subject_type
+      data: '[''资产'', ''负债'', ''共同'', ''所有者权益'', ''成本'', ''损益'']'
+      forceSelect: 'true'
+      text: '科目类别'
+    text: subject_type
+  - _icon: combo
+    cls: Wb.Select
+    properties:
+      cid: balance_dir
+      data: '[''借'', ''贷'']'
+      forceSelect: 'true'
+      text: '余额方向'
+    text: balance_dir
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: parent_code
+      text: '上级科目编码'
+    text: parent_code
+  - _icon: combo
+    cls: Wb.Select
+    properties:
+      cid: status
+      data: '[''启用'', ''停用'']'
+      forceSelect: 'true'
+      text: '状态'
+    text: status
+  - _icon: textarea
+    cls: Wb.TextArea
+    properties:
+      cid: remark
+      gridColumn: span 2
+      text: '备注'
+    text: remark
+  properties:
+    autoGrid: 'true'
+    cid: editWin
+    layout: grid2
+    resetDialog: 'true'
+    width: '50em'
+  text: editWin
+properties:
+  cid: module
+  remark: 'Account subject (GJD/UFIDA chart of accounts).'
+tags: ''
+text: module
+title: '会计科目表'

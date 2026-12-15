@@ -1,0 +1,15 @@
+{
+  "title": "资产日常管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "asset_registration.xwl",
+    "asset_change.xwl",
+    "asset_borrow.xwl",
+    "asset_stocktake.xwl",
+    "asset_sell.xwl",
+    "asset_depreciation.xwl",
+    "asset_return.xwl"
+  ]
+}

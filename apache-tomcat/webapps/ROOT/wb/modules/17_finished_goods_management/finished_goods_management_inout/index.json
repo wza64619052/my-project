@@ -1,0 +1,20 @@
+{
+  "title": "成品出入管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "instruction_finished_goods_inbound.xwl",
+    "instruction_finished_goods_inbound_list.xwl",
+    "general_finished_goods_inbound.xwl",
+    "general_finished_goods_inbound_list.xwl",
+    "order_delivery_outbound.xwl",
+    "order_delivery_outbound_list.xwl",
+    "general_finished_goods_outbound.xwl",
+    "general_finished_goods_outbound_list.xwl",
+    "finished_goods_sale_zhuan.xwl",
+    "finished_goods_sale_form_zhuan.xwl",
+    "customer_return.xwl",
+    "customer_return_form.xwl"
+  ]
+}

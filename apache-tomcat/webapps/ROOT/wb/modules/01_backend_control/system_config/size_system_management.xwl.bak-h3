@@ -1,0 +1,1275 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+events:
+  initialize: |-
+    // 同步占位：grid 创建期事件需要，早于异步 js 加载
+    Wb.apply(app, {
+      reload() {}, save() {}, saveAs() {}, add() {}, edit() {}, cancel() {},
+      del() {}, addRow() {}, insertRow() {}, delRow() {}, onCellEdit() {}, beforeLoad() { return true; },
+      // grid 事件在异步 js 加载前就会触发，占位必须齐全，否则白屏
+      onSelectMain() {}, beforeLoadBind() { return true; }, onBindChange() {}, onSizeCellEdit() {}, showAllSizes() {}
+    });
+    Wb.load('@archive/size_system.js', () => Wb.SizeSystem.init(app, xpath));
+hideInMenu: 'false'
+icon: ''
+img: ''
+items:
+- _expanded: true
+  _icon: viewport
+  cls: Wb.Viewport
+  items:
+  - _expanded: true
+    _icon: toolbar
+    cls: Wb.Toolbar
+    items:
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.reload();
+      properties:
+        cid: refreshBtn
+        icon: refresh
+        text: '刷新'
+      text: refreshBtn
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.add();
+      properties:
+        cid: addBtn
+        icon: add
+        text: '新增'
+      text: addBtn
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.saveAs();
+      properties:
+        cid: saveAsBtn
+        icon: copy
+        text: '另存'
+      text: saveAsBtn
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.save();
+      properties:
+        cid: saveBtn
+        icon: save
+        text: '保存'
+      text: saveBtn
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.edit();
+      properties:
+        cid: editBtn
+        icon: edit
+        text: '编辑'
+      text: editBtn
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.cancel();
+      properties:
+        cid: cancelBtn
+        icon: undo
+        text: '取消'
+      text: cancelBtn
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.del();
+      properties:
+        cid: delBtn
+        icon: delete
+        text: '删除'
+      text: delBtn
+    properties:
+      cid: tbar
+      isProperty: 'true'
+    text: tbar
+  - _icon: label
+    cls: Wb.Label
+    properties:
+      cid: mTitle
+      cls: w-title3 size-small-title
+      text: '配码维护表'
+    text: mTitle
+  - _expanded: true
+    _icon: toolbar
+    cls: Wb.Toolbar
+    items:
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.addRow();
+      properties:
+        cid: mAddRow
+        icon: add
+        text: '新增行'
+      text: mAddRow
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.insertRow();
+      properties:
+        cid: mInsRow
+        icon: insert
+        text: '插入行'
+      text: mInsRow
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.delRow();
+      properties:
+        cid: mDelRow
+        icon: delete
+        text: '删除行'
+      text: mDelRow
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.save();
+      properties:
+        cid: mSaveRow
+        icon: save
+        text: '保存行'
+      text: mSaveRow
+    properties:
+      cid: mSubTbar
+    text: mSubTbar
+  - _expanded: true
+    _icon: grid
+    cls: Wb.Grid
+    events:
+      beforeload: app.beforeLoad();
+      itemchange: app.onCellEdit();
+      selectionchange: app.onSelectMain(this.selectionData);
+    items:
+    - _expanded: true
+      _icon: array
+      cls: Wb.Array
+      items:
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+          text: editor
+        properties:
+          cid: codeCol
+          fieldName: code
+          text: '配码编号'
+          width: 7em
+        text: codeCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+          text: editor
+        properties:
+          cid: layerCol
+          fieldName: layer
+          text: '配码层'
+          width: 6em
+        text: layerCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+          text: editor
+        properties:
+          cid: sortCol
+          fieldName: sort_order
+          text: '排序'
+          width: 5em
+        text: sortCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+          text: editor
+        properties:
+          cid: stdCol
+          fieldName: is_standard
+          text: '标准'
+          width: 5em
+        text: stdCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+          text: editor
+        properties:
+          cid: titleCol
+          fieldName: title
+          text: '标题'
+          width: 12em
+        text: titleCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+          text: editor
+        properties:
+          cid: refCol
+          fieldName: ref_code
+          text: '参照码'
+          width: 12em
+        text: refCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+          text: editor
+        properties:
+          cid: matCodeCol
+          fieldName: mat_code
+          text: '物料码'
+          width: 6em
+        text: matCodeCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+          text: editor
+        properties:
+          cid: matRefCol
+          fieldName: mat_ref
+          text: '物码参照'
+          width: 7em
+        text: matRefCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+          text: editor
+        properties:
+          cid: matFillCol
+          fieldName: mat_fill
+          text: '物码补空'
+          width: 7em
+        text: matFillCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+          text: editor
+        properties:
+          cid: noticeCol
+          fieldName: notice_qty
+          text: '预告数'
+          width: 7em
+        text: noticeCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+          text: editor
+        properties:
+          cid: bindCol
+          fieldName: bind_info
+          text: '已绑鞋码'
+          width: 16em
+        text: bindCol
+      properties:
+        cid: columns
+      text: columns
+    properties:
+      cid: grid1
+      cls: erp-grid size-small-grid
+      columnsSortable: 'false'
+      stateId: wb.size_system.grid1
+      editable: 'true'
+      flex: '1'
+      keyFields: sid
+      multiSelect: 'false'
+      pagingBar: 'true'
+      sorters: sort_order
+      url: '@xpath + ''/actions&xaction=select'''
+    text: grid1
+  - _icon: label
+    cls: Wb.Label
+    properties:
+      cid: dTitle
+      cls: w-title3 size-small-title
+      text: '鞋码绑定表'
+    text: dTitle
+  - _expanded: true
+    _icon: grid
+    cls: Wb.Grid
+    events:
+      beforeload: app.beforeLoadBind(params);
+      edit: app.onSizeCellEdit();
+    items:
+    - _expanded: true
+      _icon: array
+      cls: Wb.Array
+      items:
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc28
+            fieldName: size_28
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '28';
+              return undefined;
+          text: c_sc28
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc28_5
+            fieldName: size_28_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '28.5';
+              return undefined;
+          text: c_sc28_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc29
+            fieldName: size_29
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '29';
+              return undefined;
+          text: c_sc29
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc29_5
+            fieldName: size_29_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '29.5';
+              return undefined;
+          text: c_sc29_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc30
+            fieldName: size_30
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '30';
+              return undefined;
+          text: c_sc30
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc30_5
+            fieldName: size_30_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '30.5';
+              return undefined;
+          text: c_sc30_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc31
+            fieldName: size_31
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '31';
+              return undefined;
+          text: c_sc31
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc31_5
+            fieldName: size_31_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '31.5';
+              return undefined;
+          text: c_sc31_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc32
+            fieldName: size_32
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '32';
+              return undefined;
+          text: c_sc32
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc32_5
+            fieldName: size_32_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '32.5';
+              return undefined;
+          text: c_sc32_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc33
+            fieldName: size_33
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '33';
+              return undefined;
+          text: c_sc33
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc33_5
+            fieldName: size_33_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '33.5';
+              return undefined;
+          text: c_sc33_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc34
+            fieldName: size_34
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '34';
+              return undefined;
+          text: c_sc34
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc34_5
+            fieldName: size_34_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '34.5';
+              return undefined;
+          text: c_sc34_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc35
+            fieldName: size_35
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '35';
+              return undefined;
+          text: c_sc35
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc35_5
+            fieldName: size_35_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '35.5';
+              return undefined;
+          text: c_sc35_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc36
+            fieldName: size_36
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '36';
+              return undefined;
+          text: c_sc36
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc36_5
+            fieldName: size_36_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '36.5';
+              return undefined;
+          text: c_sc36_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc37
+            fieldName: size_37
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '37';
+              return undefined;
+          text: c_sc37
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc37_5
+            fieldName: size_37_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '37.5';
+              return undefined;
+          text: c_sc37_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc38
+            fieldName: size_38
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '38';
+              return undefined;
+          text: c_sc38
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc38_5
+            fieldName: size_38_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '38.5';
+              return undefined;
+          text: c_sc38_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc39
+            fieldName: size_39
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '39';
+              return undefined;
+          text: c_sc39
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc39_5
+            fieldName: size_39_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '39.5';
+              return undefined;
+          text: c_sc39_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc40
+            fieldName: size_40
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '40';
+              return undefined;
+          text: c_sc40
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc40_5
+            fieldName: size_40_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '40.5';
+              return undefined;
+          text: c_sc40_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc41
+            fieldName: size_41
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '41';
+              return undefined;
+          text: c_sc41
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc41_5
+            fieldName: size_41_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '41.5';
+              return undefined;
+          text: c_sc41_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc42
+            fieldName: size_42
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '42';
+              return undefined;
+          text: c_sc42
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc42_5
+            fieldName: size_42_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '42.5';
+              return undefined;
+          text: c_sc42_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc43
+            fieldName: size_43
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '43';
+              return undefined;
+          text: c_sc43
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc43_5
+            fieldName: size_43_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '43.5';
+              return undefined;
+          text: c_sc43_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc44
+            fieldName: size_44
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '44';
+              return undefined;
+          text: c_sc44
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc44_5
+            fieldName: size_44_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '44.5';
+              return undefined;
+          text: c_sc44_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc45
+            fieldName: size_45
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '45';
+              return undefined;
+          text: c_sc45
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc45_5
+            fieldName: size_45_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '45.5';
+              return undefined;
+          text: c_sc45_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc46
+            fieldName: size_46
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '46';
+              return undefined;
+          text: c_sc46
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc46_5
+            fieldName: size_46_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '46.5';
+              return undefined;
+          text: c_sc46_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc47
+            fieldName: size_47
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '47';
+              return undefined;
+          text: c_sc47
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc47_5
+            fieldName: size_47_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '47.5';
+              return undefined;
+          text: c_sc47_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc48
+            fieldName: size_48
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '48';
+              return undefined;
+          text: c_sc48
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc48_5
+            fieldName: size_48_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '48.5';
+              return undefined;
+          text: c_sc48_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc49
+            fieldName: size_49
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '49';
+              return undefined;
+          text: c_sc49
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc49_5
+            fieldName: size_49_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '49.5';
+              return undefined;
+          text: c_sc49_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc50
+            fieldName: size_50
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '50';
+              return undefined;
+          text: c_sc50
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc50_5
+            fieldName: size_50_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '50.5';
+              return undefined;
+          text: c_sc50_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc51
+            fieldName: size_51
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '51';
+              return undefined;
+          text: c_sc51
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc51_5
+            fieldName: size_51_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '51.5';
+              return undefined;
+          text: c_sc51_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc52
+            fieldName: size_52
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '52';
+              return undefined;
+          text: c_sc52
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc52_5
+            fieldName: size_52_5
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '52.5';
+              return undefined;
+          text: c_sc52_5
+        - _expanded: true
+          _icon: column
+          cls: Wb.Column
+          properties:
+            checkBox: int
+            checkRefresh: 'false'
+            headerCheck: 'false'
+            cid: c_sc53
+            fieldName: size_53
+            sortable: 'false'
+            text: ''
+            width: 4.6em
+            render: |-
+              Wb.Column.checkRender(value, data, col, el);
+              el.addEl('w-size-num').textContent = '53';
+              return undefined;
+          text: c_sc53
+        properties:
+          cid: sizeGroup
+          text: '鞋码'
+          titleAlign: center
+        text: sizeGroup
+      properties:
+        cid: columns
+      text: columns
+    properties:
+      cid: grid2
+      cls: erp-grid size-small-grid size-sizegrid
+      columnsSortable: 'false'
+      editable: 'true'
+      flex: '1'
+      keyFields: sid
+      multiSelect: 'false'
+      pagingBar: 'false'
+      url: '@xpath + ''/actions&xaction=selectSizesPivot'''
+    text: grid2
+  properties:
+    cid: viewport1
+    layout: column
+  text: viewport1
+properties:
+  cid: module
+  remark: '码制管理：配码维护 + 鞋码绑定（点行即编辑）。'
+tags: ''
+text: module
+title: '码制管理'

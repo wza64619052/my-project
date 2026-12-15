@@ -1,0 +1,14 @@
+{
+  "title": "基础设置",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "employee_process_setting.xwl",
+    "salary_param_setting.xwl",
+    "salary_method_setting.xwl",
+    "review_setting_level.xwl",
+    "should_add_should_deduct_item.xwl",
+    "employee_setting_grade.xwl"
+  ]
+}

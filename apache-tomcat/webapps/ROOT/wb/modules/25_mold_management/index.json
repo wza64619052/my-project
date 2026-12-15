@@ -1,0 +1,14 @@
+{
+  "title": "模具管理",
+  "icon": "cube",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "base_archive",
+    "mold_circulation",
+    "repair_maintenance",
+    "scrap_handling",
+    "alert_management",
+    "mold_inventory_flow"
+  ]
+}

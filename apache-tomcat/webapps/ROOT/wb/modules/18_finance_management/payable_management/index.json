@@ -1,0 +1,27 @@
+{
+  "title": "应付管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "payable_payment.xwl",
+    "payment.xwl",
+    "reimbursement.xwl",
+    "payable_document_check.xwl",
+    "vendor_expense.xwl",
+    "vendor_expense_form.xwl",
+    "payment_form.xwl",
+    "prepayment.xwl",
+    "vendor_reconciliation.xwl",
+    "vendor_reconciliation_form.xwl",
+    "payable_unpaid.xwl",
+    "vendor_payable.xwl",
+    "vendor_reconciliation_summary.xwl",
+    "vendor_reconciliation_detail.xwl",
+    "vendor_reconciliation_yue.xwl",
+    "vendor_aging.xwl",
+    "vendor_expense_detail.xwl",
+    "payment_query.xwl",
+    "payable_account_payment.xwl"
+  ]
+}

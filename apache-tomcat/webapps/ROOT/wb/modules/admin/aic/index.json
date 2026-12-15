@@ -1,0 +1,9 @@
+{
+  "title": "@aiConfig",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "true",
+  "items": [
+    "actions.xwl"
+  ]
+}

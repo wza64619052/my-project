@@ -1,0 +1,107 @@
+_icon: module
+cls: Wb.Module
+hideInMenu: 'true'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: 'Server-side CRUD for account subject.'
+  serverScript: |-
+    const FIELDS = ['subject_code','subject_name','subject_type','balance_dir','parent_code','is_leaf','status','remark'];
+    // 余额字段由试算平衡表独占维护，科目表只管科目档案（结构、名称、类别、方向、状态）
+    const BAL = ['begin_debit','begin_credit','period_debit','period_credit'];
+    const PERIOD = '2026-11';
+    let archiveUtil = Wb.load('wb/modules/04_base_data/base_archive/archive_server_common.mjs');
+    let actions = {
+      /** Query account subjects as a nested tree (parent -> children), expanded by default. */
+      select() {
+        // 「全部」不是有效筛选值，当作未选
+        if (Params.searchType === '全部') Params.searchType = '';
+        let conds = archiveUtil.buildSearchConds(FIELDS);
+        let where = conds.length ? (' where ' + conds.join(' and ')) : '';
+        let sql = `select sid, ${FIELDS.join(', ')}, create_time, update_time from wb_account_subject${where}`;
+        sql += ` order by subject_code`;
+        let rows = Wb.getRows(sql) || [];
+
+        // 有搜索条件时，补回命中行的祖先链，保证树结构完整（子节点不会孤立成根）
+        if (conds.length) {
+          let all = Wb.getRows(`select sid, ${FIELDS.join(', ')}, create_time, update_time from wb_account_subject order by subject_code`) || [];
+          let index = {};
+          all.forEach(r => index[r.subject_code] = r);
+          let seen = {};
+          rows.forEach(r => seen[r.subject_code] = true);
+          rows.forEach(r => {
+            let p = r.parent_code;
+            let guard = 0;
+            while (p && index[p] && !seen[p] && guard++ < 16) {
+              seen[p] = true;
+              rows.push(index[p]);
+              p = index[p].parent_code;
+            }
+          });
+          rows.sort((a, b) => String(a.subject_code).localeCompare(String(b.subject_code)));
+        }
+
+        // 平铺行 -> 嵌套树：text 取科目名称，_leaf 由 is_leaf 决定，默认全部展开
+        let nodeMap = {}, roots = [];
+        rows.forEach(r => {
+          nodeMap[r.subject_code] = Object.assign({}, r, {
+            text: r.subject_name,
+            _leaf: String(r.is_leaf) === '1',
+            _expanded: true,
+            items: []
+          });
+        });
+        rows.forEach(r => {
+          let node = nodeMap[r.subject_code];
+          let parent = r.parent_code && nodeMap[r.parent_code];
+          if (parent && parent !== node) parent.items.push(node);
+          else roots.push(node);
+        });
+        Wb.send(roots);
+      },
+      /** Trial balance: all subjects with nonzero opening balance. */
+      trialBalance() {
+        let sql = `select subject_code, subject_name, subject_type, balance_dir,
+                          begin_debit, begin_credit
+                   from wb_account_subject
+                   where (begin_debit <> 0 or begin_credit <> 0) or status = '启用'
+                   order by subject_code`;
+        Wb.sendRowx({ sql });
+      },
+      /** Batch save.（只维护科目档案；余额由试算平衡表独占，任何科目改动都不碰余额） */
+      save() {
+        // 结账锁：期间已结账时，科目档案也不允许增删改（避免绕过试算平衡表的锁改结构）
+        let closed = Wb.getRow({ sql: `select close_time from wb_period_close where period = '${PERIOD}'` });
+        if (closed) { Wb.send({ ok: false, msg: '本期已结账，请先反结转再修改会计科目' }); return; }
+
+        let insert = [];
+        Params.insert?.forEach(item => {
+          let rec = { sid: item.sid || Wb.getId() };
+          FIELDS.forEach(f => {
+            if (item[f] !== undefined && item[f] !== null) rec[f] = item[f];
+          });
+          rec.is_leaf = '1'; // 新科目天然是末级
+          insert.push(rec);
+        });
+        // 无条件剔除余额字段：科目表不写余额，即便前端误传也不落库
+        let updates = (Params.update || []).map(u => {
+          let o = Object.assign({}, u);
+          let rec = {};
+          FIELDS.forEach(f => { if (o[f] !== undefined) rec[f] = o[f]; });
+          BAL.forEach(f => { delete rec[f]; });
+          return rec;
+        });
+        Wb.sync({
+          tableName: 'wb_account_subject',
+          insert: insert,
+          update: updates,
+          del: Params.del
+        });
+        Wb.send({ insert });
+      }
+    };
+    actions[Params.xaction]();
+tags: ''
+text: module
+title: ''

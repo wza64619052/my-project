@@ -1,0 +1,24 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+events:
+  initialize: Wb.define(app,{get$currentName(){return app.listTree.selection.text},save(e){if(Wb.verify(app.detailPanel)){Wb.ajax({url:xpath+"/actions&xaction=save",params:{name:app.currentName,text:app.configText.value},success(){app.saveBtn.disabled=true;e?.call()}})}}});Wb.make(app,{cname:"viewport",layout:"row",cid:"viewport1",tbar:{cname:"toolbar",items:[{icon:"add",text:Str.add,keys:"Ctrl+E",cid:"addBtn",events:{click(e,t){Wb.prompt({title:Str.add,icon:"add"},{cid:"name",text:Str.name,required:true},((e,t)=>{Wb.ajax({url:xpath+"/actions&xaction=add",params:e,success(){let
+    a=app.listTree.addData({text:e.name,_icon:"item",_leaf:true});a.select();t.close()}})}))}}},{icon:"copy",cid:"copyBtn",text:Str.copy,events:{click(e,t){let
+    a=app.listTree.selection,s=a.text;Wb.prompt({title:Str.copy+" - "+s,icon:"copy"},{cid:"newName",text:Str.name,required:true,value:s+"1",selectOnInit:true},((e,t)=>{e.name=s;Wb.ajax({url:xpath+"/actions&xaction=copy",params:e,success(){a=app.listTree.insertDataAfter({text:e.newName,_icon:"item",_leaf:true},a);a.select();t.close()}})}))}}},{icon:"delete",text:Str.del,keys:"Ctrl+D",cid:"deleteBtn",events:{click(e,t){let
+    a=app.currentName;Wb.confirm(Str.deleteConfirm.format(a),(e=>{Wb.ajax({url:xpath+"/actions&xaction=del",params:{name:a},success(){app.saveBtn.disabled=true;app.listTree.delRecords()}})}))}}},{icon:"save",disabled:true,text:Str.save,keys:"Ctrl+S",cid:"saveBtn",events:{click(e,t){app.save()}}},{cname:"divider",cid:"divider1"},{icon:"bolt",cid:"testBtn",text:Str.test,events:{click(e,t){let
+    a=app.currentName,testFn=e=>Wb.ajax({url:xpath+"/actions&xaction=test",params:{name:a},success(e){Wb.tip(e)}});if(app.saveBtn.disabled)testFn();else
+    Wb.confirm(Str.modifiedConfirm.format(a),(e=>{app.save(testFn)}))}}},{icon:"favorite1",tip:Str.setAsDefault,text:Str.default,cid:"defaultBtn",events:{click(e,t){let
+    a=app.currentName;Wb.ajax({url:xpath+"/actions&xaction=setDefault",params:{name:a},success(){app.listTree.cascade((e=>{e.icon=e.text==a?"favorite1":"item"}));app.defaultBtn.disabled=true}})}}},{cname:"divider",cid:"divider2"},{icon:"refresh",cid:"refreshBtn",text:Str.refresh,events:{click(e,t){let
+    a=app.listTree;if(app.saveBtn.disabled)a.loadSelect();else Wb.choose(Str.saveChanges.format(Str.dbc),(e=>{if(e=="yes"){app.save((e=>a.loadSelect()))}else
+    if(e=="no"){app.saveBtn.disabled=true;a.loadSelect()}}))}}}]},items:[{cname:"tree",width:"15em",autoSelect:true,url:xpath+"/actions&xaction=list",cid:"listTree",events:{beforeselect(e,t){if(app.saveBtn.disabled){Wb.ajax({url:xpath+"/actions&xaction=get",params:{name:e.text},success(t){app.stopChange=true;app.editNode=e;app.configText.rawValue=t;app.stopChange=false}})}else{Wb.choose(Str.saveChanges.format(Str.aiConfig),(t=>{if(t=="yes"){app.save((t=>e.select()))}else
+    if(t=="no"){app.saveBtn.disabled=true;e.select()}}));return false}},select(e,t){app.defaultBtn.disabled=e.icon=="favorite1"}}},{cname:"splitter",cid:"splitter1"},{cname:"codeEditor",border:true,language:"json",wrapBorder:false,flex:1,cid:"configText",events:{change(e,t){app.saveBtn.disabled=false}}}]});Wb.onUnload(parentContainer,(()=>{if(!app.saveBtn.disabled)return
+    false}));
+hideInMenu: 'false'
+icon: intl
+img: ''
+properties:
+  cid: module
+  links: '["wb/js/monaco.js"]'
+tags: ''
+text: module
+title: '@aiConfig'

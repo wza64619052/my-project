@@ -1,0 +1,29 @@
+{
+  "title": "考勤单据",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "business_trip_registration.xwl",
+    "business_trip_registration_list.xwl",
+    "compensatory_off_registration.xwl",
+    "compensatory_off_registration_list.xwl",
+    "registration_restday.xwl",
+    "registration_list_restday.xwl",
+    "overtime_registration.xwl",
+    "overtime_registration_list.xwl",
+    "leave_registration.xwl",
+    "leave_registration_list.xwl",
+    "makeup_clock_registration.xwl",
+    "makeup_clock_registration_list.xwl",
+    "personal_stoppage_registration.xwl",
+    "personal_stoppage_registration_list.xwl",
+    "department_stoppage_registration.xwl",
+    "department_stoppage_registration_list.xwl",
+    "attendance_import_confirmation.xwl",
+    "attendance_import_confirmation_form.xwl",
+    "attendance_clock_in_record.xwl",
+    "attendance_calculation.xwl",
+    "daily_attendance_result.xwl"
+  ]
+}

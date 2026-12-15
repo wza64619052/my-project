@@ -1,0 +1,76 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+hideInMenu: 'false'
+icon: ''
+img: ''
+items:
+- _expanded: true
+  _icon: viewport
+  cls: Wb.Viewport
+  items:
+  - _expanded: true
+    _icon: toolbar
+    cls: Wb.Toolbar
+    items:
+    - _expanded: true
+      _icon: item
+      cls: Wb.Item
+      properties:
+        cid: item1
+        icon: gear
+        text: Tool
+      text: item1
+    properties:
+      cid: tbar
+      isProperty: 'true'
+    text: tbar
+  - _expanded: true
+    _icon: component
+    cls: Wb.Component
+    events:
+      ready: |-
+        this.update({ value: 6 });
+        // Complex html: this.html=html;
+    properties:
+      cid: tplComp
+      cls: w
+      textSelectable: f
+      tpl: '<div>{name}: {value}</div>'
+      tplData: '({ name: "ID", value: 3 })'
+    text: tplComp
+  - _expanded: true
+    _icon: list-view
+    cls: Wb.View
+    properties:
+      cid: tplView
+      data: '[{ name: "ID", value: "20" }]'
+      itemTpl: '<div>{name}: {value}</div>'
+    text: tplView
+  - _expanded: true
+    _icon: list-view
+    cls: Wb.View
+    properties:
+      cid: fnView
+      data: '[{ account: "012", name: "Tom" }]'
+      itemTplFn: 'return `<div>Account: ${data.account}, Name: ${Wb.toHTML(data.name)}</div>`;'
+    text: fnView
+  - _expanded: true
+    _icon: list-view
+    cls: Wb.View
+    properties:
+      cid: remoteView
+      height: 15em
+      itemTpl: '<div>{code}: {full_name}</div>'
+      url: demo-source?xaction=staffRows
+    text: remoteView
+  properties:
+    cid: viewport1
+    layout: grid1
+  text: viewport1
+properties:
+  cid: module
+  remark: Common components usage.
+tags: ''
+text: module
+title: ''

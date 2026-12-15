@@ -1,0 +1,108 @@
+_icon: module
+cls: Wb.Module
+hideInMenu: 'true'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: '供应商期初（期初应付）服务端：查询/保存/从供应商档案带入/同步试算平衡。数据源 wb_supplier_opening，供应商档案为带入依据。'
+  serverScript: |-
+    let PERIOD = '2026-11';
+    // 全部小写下划线，规避框架 sys.db.lowercase 把驼峰列名转小写导致的取值不匹配
+    let FIELDS = ['period','supplier_code','supplier_name','init_payable','remark'];
+    let actions = {
+      /** 查询本期供应商开账期初：明细 + 合计 + 结账状态 */
+      select() {
+        let rows = Wb.getAllRows({ sql: `select sid, ${FIELDS.join(', ')}, create_time, update_time
+                                          from wb_supplier_opening where period='${PERIOD}'
+                                          order by supplier_code` }) || [];
+        let total = 0;
+        rows.forEach(r => { total += Number(r.init_payable || 0); });
+        total = Math.round(total * 100) / 100;
+        let closed = !!Wb.getRow({ sql: `select close_time from wb_period_close where period='${PERIOD}'` });
+        Wb.send({ ok: true, period: PERIOD, total: total, count: rows.length,
+                  closed: closed, rows: rows });
+      },
+      /** 保存期初应付（按 period+supplier_code 唯一键 UPSERT），结账后禁止修改 */
+      save() {
+        let closed = Wb.getRow({ sql: `select close_time from wb_period_close where period='${PERIOD}'` });
+        if (closed) { Wb.send({ ok: false, msg: '本期已结账，请先到试算平衡表反结转再修改期初' }); return; }
+        let payload = [];
+        try { payload = JSON.parse(Params.rows || '[]'); } catch (e) { payload = []; }
+        if (!payload.length) { Wb.send({ ok: true, msg: '没有需要保存的数据' }); return; }
+        let inserts = [], updates = [];
+        payload.forEach(item => {
+          let code = String(item.supplier_code || '').trim();
+          if (!code) return;
+          let amt = Number(item.init_payable || 0);
+          if (!isFinite(amt) || amt < 0) return;
+          let row = {
+            period: PERIOD, supplier_code: code,
+            supplier_name: String(item.supplier_name || code),
+            init_payable: Math.round(amt * 100) / 100,
+            remark: String(item.remark || '')
+          };
+          let exist = Wb.getRow({ sql: `select sid from wb_supplier_opening
+                                        where period='${PERIOD}' and supplier_code={?code?}`,
+                                  params: { code: code } });
+          if (exist) { row.sid = exist.sid; updates.push(row); }
+          else { row.sid = Wb.getId(); inserts.push(row); }
+        });
+        inserts.forEach(r => Wb.sql({
+          sql: `insert into wb_supplier_opening (sid,period,supplier_code,supplier_name,init_payable,remark,create_time,update_time)
+                values ({?sid?},{?period?},{?supplier_code?},{?supplier_name?},{?init_payable?},{?remark?},now(),now())`,
+          params: r, returns: false
+        }));
+        updates.forEach(r => Wb.sql({
+          sql: `update wb_supplier_opening set supplier_name={?supplier_name?},init_payable={?init_payable?},
+                remark={?remark?},update_time=now() where sid={?sid?}`,
+          params: r, returns: false
+        }));
+        Wb.send({ ok: true, msg: '供应商期初已保存', inserted: inserts.length, updated: updates.length });
+      },
+      /** 删除一行期初 */
+      del() {
+        let closed = Wb.getRow({ sql: `select close_time from wb_period_close where period='${PERIOD}'` });
+        if (closed) { Wb.send({ ok: false, msg: '本期已结账，不能删除期初' }); return; }
+        let sid = String(Params.sid || '');
+        if (sid) Wb.sql({ sql: `delete from wb_supplier_opening where sid={?sid?}`, params: { sid: sid }, returns: false });
+        Wb.send({ ok: true, msg: '已删除' });
+      },
+      /** 从供应商档案带入期初应付（唯一依据：wb_supplier_archive.init_payable），已存在的跳过 */
+      importFromArchive() {
+        let closed = Wb.getRow({ sql: `select close_time from wb_period_close where period='${PERIOD}'` });
+        if (closed) { Wb.send({ ok: false, msg: '本期已结账，不能带入期初' }); return; }
+        let archives = Wb.getAllRows({ sql: `select supplier_code, supplier_name, init_payable
+                                             from wb_supplier_archive order by supplier_code` }) || [];
+        let added = 0, skipped = 0;
+        archives.forEach(a => {
+          let code = String(a.supplier_code || '').trim();
+          if (!code) return;
+          let exist = Wb.getRow({ sql: `select sid from wb_supplier_opening
+                                        where period='${PERIOD}' and supplier_code={?code?}`,
+                                  params: { code: code } });
+          if (exist) { skipped++; return; }
+          Wb.sql({
+            sql: `insert into wb_supplier_opening (sid,period,supplier_code,supplier_name,init_payable,remark,create_time,update_time)
+                  values ({?sid?},{?period?},{?code?},{?name?},{?amt?},{?remark?},now(),now())`,
+            params: { sid: Wb.getId(), period: PERIOD, code: code,
+                      name: String(a.supplier_name || code),
+                      amt: Math.round(Number(a.init_payable || 0) * 100) / 100,
+                      remark: '从供应商档案带入' }, returns: false
+          });
+          added++;
+        });
+        Wb.send({ ok: true, msg: '从供应商档案带入 ' + added + ' 家，已存在跳过 ' + skipped + ' 家',
+                  added: added, skipped: skipped });
+      },
+      /** 查询当前期间结账状态 */
+      status() {
+        let row = Wb.getRow({ sql: `select close_time from wb_period_close where period='${PERIOD}'` });
+        Wb.send({ ok: true, closed: !!row,
+                  closeTime: row ? (row.close_time ? String(row.close_time) : '') : '' });
+      }
+    };
+    actions[Params.xaction]();
+tags: ''
+text: module
+title: ''

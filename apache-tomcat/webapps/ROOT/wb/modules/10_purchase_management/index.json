@@ -1,0 +1,16 @@
+{
+  "title": "采购管理",
+  "icon": "cart",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "purchase_workbench.xwl",
+    "supplier_evaluation",
+    "material_quotation",
+    "bulk_goods_purchase_plan",
+    "material_purchase_request",
+    "inventory_management_available",
+    "purchase_order_management",
+    "purchase_progress_tracking"
+  ]
+}

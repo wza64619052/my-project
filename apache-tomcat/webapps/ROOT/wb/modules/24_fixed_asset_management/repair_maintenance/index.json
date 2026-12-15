@@ -1,0 +1,10 @@
+{
+  "title": "维修保养",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "equipment_maintenance_return.xwl",
+    "equipment_maintenance_registration.xwl"
+  ]
+}

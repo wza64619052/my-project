@@ -1,0 +1,12 @@
+{
+  "title": "报价管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "purchase_inquiry_account_tai.xwl",
+    "pending_quotation_supplier.xwl",
+    "purchase_request_pending_inquiry.xwl",
+    "purchase_pending_inquiry.xwl"
+  ]
+}

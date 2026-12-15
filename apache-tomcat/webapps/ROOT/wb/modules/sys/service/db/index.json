@@ -1,0 +1,11 @@
+{
+  "title": "",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "sql-provider.xwl",
+    "actions.xwl",
+    "util.mjs"
+  ]
+}

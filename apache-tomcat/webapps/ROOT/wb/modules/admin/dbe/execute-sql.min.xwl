@@ -1,0 +1,13 @@
+_icon: module
+cls: Wb.Module
+hideInMenu: 'false'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: Execute arbitrary SQL.
+  serverScript: function main(){const e=Wb.load("wb/modules/sys/service/db/util.mjs");let
+    a={array:true};if(Wb.getBool("blob"))a.blob="text";Wb.sendSql(Wb.apply(a,{sql:Wb.decodeBase64(Params.data),db:Params.db,returnObject:true,readonly:true,dateFormat:true,rs:e.maxRows}))}main();
+tags: ''
+text: module
+title: ''

@@ -1,0 +1,11 @@
+{
+  "title": "财务报表",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "balance_sheet.xwl",
+    "income_statement.xwl",
+    "cash_flow.xwl"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "物料报价",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "material_pending_quotation.xwl",
+    "supplier_quotation.xwl",
+    "supplier_quotation_list.xwl",
+    "material_inquiry_report.xwl"
+  ]
+}

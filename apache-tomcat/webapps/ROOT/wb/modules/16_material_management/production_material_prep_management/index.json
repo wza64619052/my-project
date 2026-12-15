@@ -1,0 +1,10 @@
+{
+  "title": "生产备料管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "instruction_material_prep_wizard.xwl",
+    "instruction_material_prep.xwl"
+  ]
+}

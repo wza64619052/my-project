@@ -1,0 +1,11 @@
+{
+  "title": "文档管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "help_document.xwl",
+    "center_doc.xwl",
+    "download_center.xwl"
+  ]
+}

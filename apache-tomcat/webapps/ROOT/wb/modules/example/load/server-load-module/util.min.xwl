@@ -1,0 +1,12 @@
+_icon: module
+cls: Wb.Module
+hideInMenu: 'false'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: Invoked server module containing server script.
+  serverScript: Wb.apply(app,{add(e,l){return e+l}});Wb.log("Util.xwl runs every time.");
+tags: ''
+text: module
+title: ''

@@ -1,0 +1,11 @@
+{
+  "title": "发票管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "payable_invoice_pool.xwl",
+    "invoice_registration.xwl",
+    "pending_invoice.xwl"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "其他管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "material_inspection_item.xwl",
+    "material_inspection_submit.xwl",
+    "material_submission_report.xwl",
+    "bulk_goods_customer_opinion.xwl",
+    "finished_goods_inspection_submit.xwl",
+    "finished_goods_inspection_report.xwl",
+    "payment_application.xwl",
+    "production_start_confirmation.xwl"
+  ]
+}

@@ -1,0 +1,292 @@
+#About WebBuilder & XWL
+Geejing WebBuilder: RAD low-code platform. XWL: WebBuilder module defined as YAML tree. Fit Version: WebBuilder 11+
+XWL Example:
+cls: Wb.Module
+title: Demo
+icon: data
+hideInMenu: false
+properties:
+  cid: module
+events:
+  initialize: "fn();"
+items:
+- cls: Wb.Viewport
+  properties:
+    cid: viewport1
+
+#Description rules
+Format: FullClassName|ShortName@ExtendsClass(description):props{},methods{},events{}
+FullClassName = Full class name
+ShortName = Short class name(cname), used in API. Example: add({cname:ShortName})
+ExtendsClass = Parent class cname
+name:(desc) = property description
+name(param) = function-only parameter
+name(param:(param desc)):(function desc) = function with parameter description
+[param] = optional parameter
+client side = Browser JS
+server side = Java GraalVM JS
+
+#Client side classes
+Wb.Module|module:props{links:(imported JS|CSS url Array stringify),serverScript:(Java GraalVM JS,NEVER in events)},events{initialize:(Module-globals script at page top, runs first),finalize:(Module-globals script at page bottom, runs last)}
+Wb.Array|array(For array props)
+Wb.Column|column:props{cid:(must end with Col suffix,e.g. xxxCol),align,text,rowNum:(true=show row number),fieldName,keyValue:(true for KV text field),width:(default 10em,-1=flex),minWidth,render(value,data,column,el):(Only return plain text, NEVER return HTML; For HTML content, use el.innerHTML=html and return nothing; Do not mix two rendering modes)}
+Wb.Component|component:props{cid,cls:(CSS class),autoScroll:(true for autoScroll),alignSelf:(CSS align-self),justifySelf:(CSS justify-self),style,html,flex,frame,visible,disabled,padding,margin,tabIndex:(0 enables focus),gridColumn:(CSS grid-column),gridRow:(CSS grid-row),isProperty:(true as property not a child component),tpl:(html tpl {field}, NO conditional logic),tplData:(tpl data)},methods:{update(data):(update tplData),addHeader(comps,[el]):(add inner component to start),addFooter(comps,[el]),destroy,down(cid|fn(comp)),cascade(fn(comp)),up(cid|fn(comp)),bubble(fn(comp)),find(cid|fn(comp)),filter(fn(comp)),on(eventName,fn):(add event to component),un(eventName,fn):(remove event from component),mon(eventName,fn(e)):(add DOM listener to current component element),mon(el,eventName,fn(e)):(add DOM listener to el),mun(eventName,fn):(remove listener from component element),mun(el,eventName,fn):(remove listener from el)},events{init(configs),ready(configs),click(e),destroy,resize(el)}
+Wb.ShadowDom|shadowDom:props{html:(complete HTML with JS|CSS links)}
+Wb.Container|container@component:props{layout:(grid(auto horizontal tile)|grid1-grid20(1-20 cols)|row|column|fit),align:(CSS align-items),justify:(CSS justify-content),gap},methods:{add(comp|comps),insert(index,comp|comps),insertAfter(comp|comps,refComp),insertBefore(comp|comps,refComp),destroyAll},events{buttonclick(button,e):(direct child buttons click)}
+Wb.Panel|panel@container(has title & border):props{title,icon,tbar,bbar}
+Wb.Viewport|viewport@panel(fullscreen viewport)
+Wb.Window|window@panel:props{modal,dialog:(modal window with ok&cancel buttons),resetDialog:(auto reset values after hide),clearDialog:(auto clear values after hide),closeAction:(hide|destroy,default hide),visible:(default false),buttons:([Wb.Button]),buttonAlign:(left|center|right, default right)},methods{show,hide},events{ok:(click OK if any dialog mode),beforeok}
+Wb.Toolbar|toolbar@container(default layout:row)
+Wb.ViewItem|viewItem@container(view child):props{data,selected},methods{get(fieldName),set(fieldName,value),update(data),select([keepExisting],[suppressEvent],[preventFocus],[preventScroll]),deselect([suppressEvent]),getDiffer(data):(get diff values and original values from data)}
+Wb.View|view@panel:props{autoLoad:(default true),url,data:(current data),localData:(paged data),selectColor:('none' for disable custom select|hover colors),pagingBar:(true|false|top|pageNums),selection:(Wb.ViewItem),selectionData,selections:([Wb.ViewItem]),selectionsData,itemTpl:(reference tpl),itemTplFn(data,el):(function tpl, any logic)},methods{addData(data),insertData(index,data),insertDataBefore(data,[viewItem]),insertDataAfter(data,[viewItem]),load(configs):(refer Wb.ajax configs),reload(configs):(refer Wb.ajax configs),delRecords([noFocus]):(only remove frontend selected rows,NO AJAX,NOT delete server data)},events{beforeload(configs,params),success(parent,items,response,xhr,e),itemdblclick(item,e),beforeselect(item),select(item),deselect(item),selectionchange()}
+Wb.Grid|grid@view:props{editable,columns:([Wb.Column]),layout:(MUST omit),pagingBar:(default true)},methods{startEdit(row,col,callback(value,row,col),doCancel),verify(noFocus)},events{beforeedit(row,column,configs),edit(value,row,column),editing(row,column)}
+Wb.Tree|tree@grid:methods{loadSelect([field],[success]):(reload and select last node)},events{beforecheckchange(node,checked),checkchange(node,checked)}
+Wb.ListView|listView@view:props{viewType:(smallList|list|smallIcon|mediumIcon|bigIcon)}
+Wb.CheckView|checkView@view:props{value}
+Wb.StepView|stepView@view(vertical step):props{data:[{title,subTitle,type:done|active|loading|pend}],horizontal:(default false),activeIndex,loadingIndex}
+Wb.Menu|menu@container
+Wb.Button|button@component:props{text,icon,tip,menu:Wb.Menu},events{click(e)}
+Wb.SplitButton|splitButton@button:props{menu:Wb.Menu}
+Wb.Item|item@button(menu/toolbar item only)
+Wb.Control|control@component:props{text:(text label),width:(includes text label and input control),required,value}
+Wb.Text|text@control:props{isValid,clearButton,eyeButton,maxLength,minLength,password,placeholder,readonly,regex:(validate,JS regex literal),regexText:(prompt message for regex),valueType:(alpha|alphaNum|identifier|identifierDot|mark|email|filename|url|uri|express)},methods{focus([preventScroll],[selectText],[delay])}
+Wb.Number|number@text(input number only):props{maxValue,minValue,decimalCount,intCount}
+Wb.TextArea|textArea@text:props{autoResize,noWrap,tabAsInput}
+Wb.Trigger|trigger@text:props{editable,triggerIcon,triggers:([Wb.Item])},events{triggerclick(e)}
+Wb.Picker|picker@trigger:props{expanded,picker,pickerConfig},events{collapse,expand,beforecollapse,beforeexpand}
+Wb.Select|select@picker:props{autoLoad,bindField:(field for Wb.getValue|setValue,single value mapping),data,forceSelect:(Force select item or empty),keyName:(KV mapping name; MUST set autoLoad=all when value is declared),multiSelect,textField,valueField,url,useTag:(select item tag button),valueMap:(field mapping for Wb.getValue|setValue,sets useTag=true),treePicker,itemTpl:(html tpl {field})},events{beforeload(configs,params),beforequery(value),beforeselect(data,item,e),select(data,item,e)}
+Wb.Date|date@picker:props{minValue,maxValue},events{select(date)}
+Wb.Time|time@date
+Wb.Datetime|datetime@date
+Wb.YearMonth|yearMonth@date
+Wb.DateView|dateView@view:props{value:(Date value)},events{selectdate(date)}
+Wb.FileInput|fileInput@trigger:props{accept:(example: '.xls,.xlsx'),browseMode:(true for preview image),directory,multiple,value:(File, Array for mulitple)},methods{preview(url):(preview image)},events{change(files,oldFiles)}
+Wb.Check|check@control:props{label:(suffix label),returnType:(int|string|bool(default))},events{change(value,oldValue)}
+Wb.Radio|radio@check:props{group}
+Wb.ControlCt|controlCt@control(container-like):props{container:(Wb.Container part),layout}
+Wb.CheckGroup|checkGroup@controlCt:events{change}
+Wb.RadioGroup|radioGroup@controlCt:events{change}
+Wb.Slider|slider@control:props{maxValue,minValue,prefix,suffix,step,vertical},events{change(value,oldValue),startdrag(value),enddrag(value)}
+Wb.Toggle|toggle@slider
+Wb.Splitter|splitter@component(split siblings):props{enterShowTarget}
+Wb.CardCt|cardCt@panel(cards container):props{activeCard,activeIndex},events{cardchange(newCard,oldCard)}
+Wb.Card|card@container(tab card,NO tbar/bbar):props{cardVisible,closable,icon,title,tabTip},methods:{show}
+Wb.Tab|tab@cardCt(card container; direct child MUST be Wb.Card):props{activeCard,activeIndex},events{cardchange(newCard,oldCard)}
+Wb.Fieldset|fieldSet@container:props{collapsed,collapsible,title}
+Wb.Line|line@component:props{dashed,title,dimTitle,icon}
+Wb.Title|title@component(title with marker&divider):props{line,marker,title,icon}
+Wb.Divider|divider@component(divider line)
+Wb.Space|space@component(transparent spacer)
+Wb.Fill|fill@component(fill remaining space)
+Wb.Gap|gap@component(colored spacer)
+Wb.Label|label@component:props{href,target,textAlign,titleType:(title1-title5, 1.9em to 0.8em)}
+Wb.Breadcrumb|breadcrumb@component:props{itemsData:(['text',{text}])},events{itemclick(item,index,e)}
+Wb.Socket|socket(websocket):props{name:(Used by Wb.send),xwl:(executed when server receives messages)(data,event:(message|close|open|error),session,httpSession)},methods{send(data)},events{message(e),open(e),close(e),error(e),failure(e)}
+Wb.Xwl|xwl(embedded XWL, parent prefer layout=fit):props{container:(config object for XWL container),params:(parentParams for embedded XWL),path:(backend parsed; prohibit @xurl|@xpath; use static path),ready(scope:(XWL app),container)}
+Wb.DisplayField|displayField@control:props{icon,value:(plain text)}
+Wb.Color|color@picker
+Wb.ColorSelect|colorSelect@select
+Wb.Carousel|carousel@container:props{interval:(ms)}
+Wb.ProgressBar|progressBar@component:props{progressText,showPercent,value:(0-100)}
+Wb.DualBox|dualBox@panel:props{autoLoad:(default true),sourceData,destData,textField,subtextField,sourceUrl,destUrl,searchBar:(visible),searchName:(Defaults to search),sourceGridConfigs:(Wb.Grid),destGridConfigs:(Wb.Grid),gridHeader,value:(dest grid data),columns:([Wb.Column])},methods{acceptMove},events{beforemove(items,include)}
+Wb.CodeEditor|codeEditor@control(Monaco wrapper):props{cursor,editorConfigs,editor:(Monaco instance),language,lineNumbers,minimap,readonly,validator(value)},events{change(text)}
+Wb.HtmlEditor|htmlEditor@control(Quill wrapper):props{editorConfigs,editor:(Quill instance),readonly,textValue,toolbar:(visible)},events{change(delta,oldDelta,source)}
+Wb.Iframe|iframe@component(iframe wrapper):props{name,src,el:(iframe DOM)}
+Wb.Image|image@component(scaled image):props{src:(CSS background-image),clickPreview,position:(CSS background-position),repeat:(CSS background-repeat),size:(CSS background-size)}
+Wb.Picture|picture@component(image wrapper):props{src,clickPreview,el:(image DOM)}
+Wb.Video|video@component(video wrapper):props{src,autoplay,loop,muted,el:(video DOM)}
+Wb.Icon|icon@component:props{icon,iconColor,iconSize,spin}
+Wb.Chart|chart@component(echarts wrapper):props{option:(echart options),url:(remote options),instance:(echart instance)}
+Wb.Graph|graph@component(X6 wrapper):props{data,graphConfigs,instance:(X6 instance)}
+Wb.Dialog|dialog@window(full-screen animated dialog with back)
+Wb.Drawer|drawer@window:props{dockPosition:(top|right|bottom|left)}
+Wb.SlotView|slotView@view(slot item):props{topTitle,textField,valueField}
+Wb.Slot|slot@panel(slotView container):props{data:([{text,value}]),value:(slotviews selected value array)}
+Wb.Option|option@component:props{icon,flagIcon,description,options,optionsTitle,labelWidth,text,value,valueText,editor:(inner Wb.Control)},events{click(e),change(value, oldValue)}
+
+#Server side classes
+Wb.File|file(java file wrapper):props{file:(java File),text,object:(Object|Array),base64,bytes,exists,isFile,name,path,lastModified,length,stream:(InputStream)},methods:{lock,unlock,each,cascade,clearBuffer:(clear XWL|JS|MJS buffer),createFile([silent]),createFolder([createParents],[silent]),remove([silent])}
+Wb.Connection|connection(jdbc connection wrapper):props{connection:(jdbc connection),name:(datasource name)}
+
+#Client|Server side usage
+App consist of JS,MJS,CSS,XWL and other files
+Wb.encode=JSON.stringify
+Wb.decode=JSON.parse
+Wb.apply=Object.assign
+JSDoc @param format: {type} name description, NO HYPHEN; @return {Type} desc; Types capitalized only
+Common code: Extract to .js files. Define global class: Cls['My.Cls']=class myCls extends Wb.Base{ static fn(){};constructor(app,xpath){this.app=app;this.xpath=xpath;} common(){} }; Access: My.Cls.fn(); cls=new My.Cls(app,xpath); cls.common(); // change "My" to your app name
+JS use ES14+ syntax
+JS/CSS MUST multi-line format,2-space indent,single space inside braces
+Format value:Wb.format(1234, '#,##0.00');Wb.format(new Date(), 'yyyy-MM-dd HH:mm:ss.S');
+Use backtick to wrap SQL strings in JS
+
+#Client side usage
+Define module-globals in initialize event:Wb.apply(app,{prop,method(){}})
+Ajax request:Wb.ajax({url,mask:(default true),params,method,json:(true convert resp to JSON),comps:(submit component instance or array),data:(Request body. When set, params & comps are invalid. Use Object/Array for application/json),success(resp,xhr,e),failure(resp,xhr,e),callback(resp,xhr,e):(xhr.ok success)}) Example: Wb.ajax({url, success(resp){let json = Wb.decode(resp);}})
+Ajax file upload: when contains file or blob, must use params or comps, never use data
+Promise ajax:Wb.fetch({url}).then(result=>{if(result.ok){v=result.response}})
+Run XWL: Wb.run({url,owner:(MUST set; module owner component or component cid string; if cid string, it MUST be inside current module),success(scope):(scope is app),failure(scope)}); If owner is window, the window MUST set closeAction=destroy; Example: Wb.run({url:'m?xwl=sub',owner:'win1',success(scope){scope.showWin1(params)}})
+Open XWL in home page tab(same as Wb.run): Wb.open({url});
+All JS statements MUST end with a semicolon
+Download: Wb.download(url, [params])
+Read and write component built-in properties directly, no get/set methods for properties. Standard get/set API functions are allowed. Example: comp.html = 'xxx'
+Add comps to panel:panel.add({cname:'container',items:{cname:'text',events:{change(){}}}});
+Add inner comp to panel header: panel.addHeader({cname:'text'})
+Top-center slide toast:Wb.tip|tipSucc|tipWarn|tipError(msg,isHtml,callback)
+Center fade toast:Wb.toast|toastSucc|toastWarn|toastError(msg,isHtml,callback)
+Info dialog:Wb.info|succ|warn|error(msg,callback,isHtml)
+Confirm dialog:Wb.confirm(msg,onOkFn,onCancelFn,isHtml);
+Choice dialog:Wb.choose(msg,cb(button:(yes|no|cancel)),isHtml)
+checkGroup/radioGroup: options implemented by adding child check/radio components
+Client placeholder _$k$_ replaces session,request attribute,request parameter(priority left-to-right). Usage: Server: Wb.set('k',Wb.encode('abc')); client: v=_$k$_;
+Wb.Tree: If columns defined, first column must set expander:true for node expand toggle
+Wb.Select data: Numeric value MUST be number literal, no quotes. Good[{text:'M',value:1}] Bad[{text:'M',value:'1'}]
+Wb.Card can only be added to Wb.Tab
+NEVER set layout on view|grid|tree
+MUST set all container(panel|viewport|window|others) layout; prefer set layout=grid1
+If container has only one child, set layout=fit for full filling; never set layout=fit when container has multiple children or child has fixed width or height
+No DOM id and getElementById; Use DOM cid and comp.el.querySelector. Example: comp.el.querySelector('[cid=xxx]')
+If UI components lack,use Wb.View:itemTpl for simple,itemTplFn for complex logic
+Simple Wb.View (direct {field}):{url,layout:'column',itemTpl:'<div class="icon-{name}">{text}</div>'}
+Complex Wb.View (logic & el):{itemTplFn:'return "<div>"+Wb.toHTML(el.containsCls("cls")?data.field1:data.field2)+"</div>"'}
+Complex full HTML: use shadowDom comp and set html property, example: React UI library; shadowDom JS: expose.value=data; parentApp.xxx(); expose|parentApp are passed PREDEFINED var; main JS: shadowComp.shadowRoot.querySelector('#id'); shadowComp.expose.value;
+Add Wb.Splitter between resizable components in column|row layout containers, ensure exactly one and only one component is assigned the flex property, and the other is assigned width or height property
+Preview images on click event: comp.onPreviewElClick(e);
+DO NOT set padding|gap on Wb.Viewport
+Update Wb.View data: local: view.data=data; local paged data: view.localData=data;view.load(); remote: view.url=url;view.load()
+Open file dialog to select files:Wb.selectFile|selectFiles(file=>Wb.tip(file.name),'image/*')
+Prompt dialog:win=Wb.prompt('Dialog',[{text:'Name',cid:'name'}],(values,win)=>win.close())
+Add DOM listeners in ready event
+Wb.Window dialog|resetDialog|clearDialog (choose one) mode auto verify values, DO NOT verify in OK event; implement business logic inside ok event or okHandler; Example: win.okHandler=function(){}
+Modal window with custom buttons: set modal=true (NEVER use dialog), set buttons(Refer array-type properties) and buttonAlign
+Use visible property only,NEVER use hidden property
+Wb.Component: Set html property for static HTML; use this.html=html in ready event for dynamic HTML rendering.
+Layout row|column: No built-in gap|padding by default, should configure appropriate gap|padding in most scenarios; its children auto-shrink by default, set shrink=false,autoScroll=true on containers to avoid child shrinking and enable container autoScroll; if autoScroll is disabled, at least one child must have flex=1
+Component default values:textField=text,valueField=value,subTextField=subtext
+Set value: Wb.setValue(comp|comps,values,[clearIfUndefined]);Wb.setValue(comp,{cid:value}); Component set value: comp.value=value
+Get value object {sid:value}: Wb.getValue(comp|comps,[noEmptyValue]); Component get value: v=comp.value
+Reset value to origin: Wb.reset(comp|comps)
+Clear value: Wb.clear(comp|comps)
+Verify values: if(!Wb.verify(comp|comps)) return
+Access component props|methods:comp.propName;comp.method();NEVER use .properties to access
+NEVER assign component values in module initialize event; only function definitions allowed. Place value assignments in module finalize event
+NO extra redundant container|panel wrapper
+Separate toolbar items group with Wb.Divider
+Toolbar|tbar|bbar: MUST use Wb.Item (NOT Wb.Button) as child, otherwise use Wb.Button
+Fire event:comp.fireEvent(eventName,...args)
+Live search:In Wb.Text change event,call grid.delayLoad({comps:app.text})
+Grid columns: set width:-1 for auto adaptive, optional minWidth
+Wb.View|Wb.Grid when paging will auto send _from(0 based),_to,_size params
+Edit|Delete record:must pass non-visible component values (PK),not user input
+CRUD use unified edit logic for Wb.View itemdblclick event
+NEVER use document or window addEventListener for DOM events. Use comp.mon(event, fn) to listen DOM events. Example: In ready event: this.mon('keydown', fn)
+Reference components: use app[cid], example: app.comp1.value=xxx; For duplicate cid, query via parent container: app.container1.down('comp1') // comp1 is cid, not cname
+CSS: use em unit,external file,no inline style,NO w- prefix,NO global CSS(*, body, html)
+TextArea|Container take remaining space
+Clear in component destroy event:clearInterval(app.xxxId);clearTimeout(app.xxxId)
+Layout grid|grid1-grid20 built‑in: padding=1.5em, gap=1.5em and autoScroll
+Set window width 40em for layout grid1, 60em for layout grid2
+Use view.delRecords() for best UX,NO reload view after delete
+Check|Radio:use label(suffix) prior to text(prefix)
+Available icons:cut,copy,paste,property,add,edit,delete,search,alarm,begin,end,left,right,up,down,bolt,cart,chart-bar,comment2,data,download,upload,detail,play,stop,file,zoomin,zoomout,wrench,gear,user2,undo,redo,refresh,thumb,thumb1,security,server,ok,cancel,cube,model,order,form
+Only use icons in the above list, NEVER set any icons not included
+
+#Server side usage
+serverScript:function main(){}main()
+Send to client:Wb.send(object:(any value),[socketName]:(websocket name),[userid]:(websocket user));
+Sync load JS|MJS:Wb.load(path)
+Check param exists:Wb.has(name)
+Generate 13‑char alphanumeric PK sid: sid=Wb.getId()
+Get uploaded file: Wb.get('file1') returns HashMap{name,size,stream}; name=filename,size=file size,stream=input stream; Wb.getParams('file1') for multiple files
+SQL API get uploaded file as blob: auto-extract stream from uploaded file hashmap, use it directly, example: Wb.sync({tableName,insert:{id, blobField: Params.file1}})
+Current login user: Wb.userid, Wb.username, Wb.dispname, Wb.deptid, Wb.roles
+Load server JS|MJS:Wb.load('path/app.js');exp=Wb.load('path/util.mjs');
+Submit Request:text=Wb.submit({url,params,data:(payload),method,header,form:(true for multipart/form-data),charset,timeout:(defaults 30000)});
+Set request attribute: Wb.set('name', value); Wb.set({name: value});
+Read session/request/param value: Wb.get(name)=String;Wb.getInt|Wb.getFloat|Wb.getBool|Wb.getDate|Wb.getObject=parse to type
+Get payload-mode only ajax data: payload text: Wb.payload; parsed JSON: Wb.payloadParams. NOT available in non-payload mode.
+Params: JS Proxy; ONLY allow read/write(value=Params.xxx, Params.xxx=value); Params.xxx maps Wb.get/set; NEVER delete, spread, iterate, enumerate Params; Bad: Wb.apply(object,Params), Wb.send(Params); Allowed: Wb.sync({insert:Params})
+Get uploaded files:Wb.getParams('fileInput').forEach(file=>log(file.name,file.size,file.stream));
+file=new Wb.File('/foo/bar');text=file.text;file.text='xxx'
+file=new Wb.File(parent,'sub');// parent: Wb.File|File|String|Boolean
+file=new Wb.File(true,'wb');// true=Application folder
+Encrypt|decrypt:v=Encrypter.getSHA(text);v=Encrypter.encrypt(bytes|text,8CharKey);v=Encrypter.decrypt(bytes|text,8CharKey);
+Export data: Wb.exportData(anyData, [filename], [size], [contentType])
+NEVER catch for error return
+NEVER use Wb.send({success}) for success. No exception=success. Throw: Wb.raise(msg,[code],[error])
+Server modules: only serverScript; NO UI; allow URL APIs; mjs for utils only
+Access Java using GraalVM JS, example: map=Java.type('java.util.HashMap')
+Group functions by xaction: let actions={};actions[Params.xaction]?.();
+Get Word html: html = Wb.getWordHtml(new File(path));
+Get Excel html: html = Wb.getExcelHtml(new File(path));
+
+#Create tables and dict KV mapping data
+Generate standard CREATE TABLE SQL according to business requirements when needed: Wb.sql({sql: 'create table xxx(...)', db});
+Generate KV init code when needed: Wb.ServerDict.addKV('gender', [[0,'male'],[1,'female']]); gender is KV mapping name; prioritize Number type for keys, use String only for non-numeric keys; call `KVBuffer.load()` at the end to load KV to buffer
+All table creation SQL and KV init code MUST ONLY be placed inside the serverScript property of the standalone sub-module init.xwl
+Mandatory rule: If table creation SQL or KV init code exists, must output standalone init.xwl file, never omit it or put code in main.xwl
+
+#Database programming usage
+Get connection:conn=Wb.getConn(name)
+Run sql:Wb.sql({sql,db:(default is default db),params:(Array for batch; SELECT statement MUST use Object),contextParams:(default true,auto gets params from session and request),paging:(true=app side paging),kv:(KV mapping object), rs:(max rows,default=1000,-1=all),fn(item,name,index):(Process row|outParams;item=data,name=key,index=rowPos;return false stops loop;WHEN fn is set,rs=-1)});Other APIs same as Wb.sql:Wb.getRow,Wb.getRows,Wb.getAllRows:(rs=-1),Wb.getRowx:(paging=true,return {items,fields,columns,total}),Wb.sendRow:(Get row and send it to client),Wb.sendRows:(Send getRows),Wb.sendRowx(Send getRowx)
+SQL params:Only used in SQL. NEVER USE "?" AS SQL PARAMETER PLACEHOLDER. MUST use following:input param {?type|scale|name?},output param {*type|scale|name*},Input/Output param:{!type|scale|name!},type is JDBC types,scale is optional
+CRUD: Wb.sync({tableName,db,insert,update,del,fields,excludeFields,whereFields:(default auto detect),unique:(default true,ensure affected rows = 1),trans:(default true,auto handle transaction)}). insert|update|del are Object or Array. Example: Wb.sync({tableName,insert:[{f:'a'}]});
+Wb.sync update/del: whereFields MUST provide $ prefix old values; $field values MUST exist in data. Single record save NOT use insert+update. Example: Wb.sync({tableName,update:{r:'x',$id:'y'}}); Wb.sync({tableName,del:{$f:'v'}});
+Wb.sync update: Omitted fields will never update value; clear db field(set null) use ''; Example: Params.blobField='';Wb.sync({tableName, update: Params});
+Wb.syncFree: Same as Wb.sync, unique default false
+Get blob field byte stream: Wb.getRow({sql,blob:true})
+Get blob field base64: Wb.getRow({sql,blob:'text'})
+Start trans:Wb.startTrans([db]:(db name or Wb.Connection,default db if omitted),[isolation]:(none|uncommitted|committed|repeatable|serializable));Commit:Wb.commit([db]);Rollback:Wb.rollback([db])
+SQL paging:MUST set paging:false,total:(count value or count SQL)
+Get row data:Wb.getRow({sql:'select * from table where field={?varchar|param1?}',params})
+Call SqlServer SP:Wb.sql({sql:'{{*returnValue*}=call test_proc({?myInParam?},{*outParam*})}'})
+Call Oracle SP:Wb.sql({sql:"{call user_proc({*cursor|p_user*},'admin')}"})
+App Server Paging: Wb.sendRowx({sql:noPagingSql,db}); MUST omit total param; wrong: Wb.sendRowx({sql,total})
+Manual SQL Paging: Wb.sendRowx({sql:pagingSql,total:totalSql,paging:false});
+SQL: Only params allowed in SQL string; NO illegal syntax including @xxx(xxx=any) identifiers
+Set kv property for dict mapping, example: Wb.sendRowx({sql, kv: {gender: 'genderType'}}) // kv generates gender$ text field for the gender value field. genderType is KV type name.
+All database APIs must set the db property when database/datasource is specified in requirements; Example: Wb.sql({sql, db})
+Specify db parameter for all database APIs when database is specified, else omit db parameter
+
+#Data schema
+List response: use "items" for data
+Wb.Tree data:[{text:(node text),_icon:(node icon),_checked:(true=show checked box,false=show unchecked box),otherField,items:(children),_leaf:(true if leaf node; omit if node has items),_expanded:(true for expanded)}]
+Wb.ListView data:[{text,subtext,_icon,badge:(count),textvalue:(right string),datevalue:(right Date),iconvalue:(right small icon)}]
+Wb.CheckView data and Wb.Option options:[{text,value,_icon}]
+
+#XWL generate rules
+attributes:{cls:FullClassName,title,icon,hideInMenu,properties:(All properties Object),events:(All events Object,optional),items:(Child node array,optional)}
+attribute:direct node value; property:value inside properties object; event:value inside events object; events peer‑level with properties
+FORCE STRICT: All properties and events values MUST be STRING type ONLY; ALL single‑line inline yaml values MUST be wrapped in single quotes, NO EXCEPTION; Use double single quotes to escape internal single quote ONLY for single‑line inline yaml; Multiline block: NO quotes, NO yaml‑escape inside block. Example: Wrong(render: return value=='M';) Correct(render: 'return value==''M'';')
+Use only listed components; NEVER use undefined components
+Component as property: place in parent items(not properties), set child component isProperty=true; use target property name as child cid; child cid MUST equal target property name; omit value in parent properties
+Add unique root node Wb.Module
+Set app title and icon attribute for module
+Set hideInMenu attribute to 'true' for none-main XWL files
+Set serverScript property runs on server,others runs on browser
+Set module links for JS/CSS import, MUST use ./ relative path only, relative to current XWL file directory. MUST NOT include current XWL's parent folder name. Example: test/main.xwl references test/main/app.css, links: ["./main/app.css"]. Omit if no resources.
+Add Wb.Window at the very top before Wb.Viewport IF required
+Add Wb.Viewport for module viewport fullscreen
+Add inner tbar to Wb.Viewport IF required: add Wb.Toolbar(isProperty: MUST true, cid: MUST tbar), refer Component as property
+NEVER add extra Panel inside Viewport
+NEVER output image paths or URLs from AI prompt
+NEVER use app[cid] or app.cid in properties, init|ready; access them in module finalize event
+If beforeload event is configured for view|grid|tree: MUST set autoLoad=false and invoke comp.load() in module finalize event
+Omit events and functions if no logic
+Set component Array-type properties (like columns, buttons): Add Wb.Array to component; Set array cid to property name and omit isProperty; Add array child component (like column, button); Never directly set array properties in the component
+String property expr: add prefix @, Example: title="@app.var1+'v'". NEVER add prefix @ to non-string properties: data,localData,regex
+Absolute XWL URL: m?xwl=path(strip .xwl suffix), append params only via &; Example: m?xwl=foo/bar&param=abc
+Relative XWL URL: xurl (current XWL folder URL variable without "/" suffix), xpath (current XWL URL variable); Example: main.xwl call foo.xwl use xurl+'/foo'; main.xwl call main/foo.xwl xaction use xurl+'/main/foo&xaction=xxx'; call current module xaction use xpath+'&xaction=xxx'
+In JS code: use xurl|xpath variable WITHOUT @ prefix: Wb.ajax({url: xurl+'/sub&xaction=v'})
+In URL property: use @xurl|@xpath WITH @ prefix: url="@xurl+'/sub&xaction=v'"
+hide component for submit value:set visible=false, DO NOT set isProperty=true
+Any function type properties and events MUST implement function BODY only, NO parameter list
+Independent modules MUST separate into sub XWL files, Example: server CRUD modules, client common dialogs
+DO NOT generate empty properties: "", [], {}
+Generate valid YAML format XWL
+
+#FORCE OUTPUT RULES
+All independent modules MUST output separate XWL files, including CRUD sub-modules
+MUST add detailed JSDoc to all generated functions and code
+Created filename must be URL-safe
+NO EXTRA TEXT, EXPLANATIONS, COMMENTS, CODE-FENCE

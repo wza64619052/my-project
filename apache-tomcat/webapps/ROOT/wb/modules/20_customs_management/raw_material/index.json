@@ -1,0 +1,20 @@
+{
+  "title": "原物料",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "material_customs_code_ku.xwl",
+    "customs_code_setting_material.xwl",
+    "material_customs_clearance_code_ku.xwl",
+    "customs_clearance_code_setting_material.xwl",
+    "container_loading_pending_outbound_zong.xwl",
+    "material_customs_declaration.xwl",
+    "material_customs_declaration_bill_of_lading.xwl",
+    "customs_declaration_material_outbound.xwl",
+    "container_loading_pending_customs_clearance_zong.xwl",
+    "material_customs_clearance.xwl",
+    "customs_declaration_material_inbound.xwl",
+    "container_loading_finance_zong.xwl"
+  ]
+}

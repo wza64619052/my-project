@@ -1,0 +1,9 @@
+{
+  "title": "数据看板",
+  "icon": "chart-bar",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "dashboard_zong"
+  ]
+}

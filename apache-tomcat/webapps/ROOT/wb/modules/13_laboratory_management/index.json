@@ -1,0 +1,15 @@
+{
+  "title": "实验室管理",
+  "icon": "flask",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "development_material_inspection_submit",
+    "bulk_goods_material_inspection_submit",
+    "development_finished_goods_inspection_submit",
+    "bulk_goods_finished_goods_inspection_submit",
+    "base_data",
+    "material_inspection",
+    "finished_goods_inspection"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "关务管理",
+  "icon": "earth",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "raw_material",
+    "finished_shoe"
+  ]
+}

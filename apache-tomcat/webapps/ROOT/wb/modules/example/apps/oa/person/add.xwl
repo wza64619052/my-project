@@ -1,0 +1,20 @@
+_icon: module
+cls: Wb.Module
+hideInMenu: 'false'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: '*Server script for inserting staff data into database.'
+  serverScript: |-
+    function main() {
+      let rec = { sid: Wb.getId() };
+
+      Wb.set(rec);
+      Wb.sync({ tableName: 'wb_staff', insert: Params });
+      Wb.send(rec);
+    }
+    main();
+tags: ''
+text: module
+title: ''

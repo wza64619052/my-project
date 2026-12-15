@@ -1,0 +1,19 @@
+{
+  "title": "物料出库管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "instruction_material_issue.xwl",
+    "trial_material_issue.xwl",
+    "trial_material_issue_form.xwl",
+    "comprehensive_requisition.xwl",
+    "comprehensive_form_requisition.xwl",
+    "material_replenish_material_issue.xwl",
+    "material_replenish_material_issue_form.xwl",
+    "purchase_return.xwl",
+    "purchase_return_form.xwl",
+    "material_sale_zhuan.xwl",
+    "material_sale_form_zhuan.xwl"
+  ]
+}

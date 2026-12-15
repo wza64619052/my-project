@@ -1,0 +1,10 @@
+{
+  "title": "可用库存管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "inventory_stocktake_available.xwl",
+    "inventory_stocktake_form_available.xwl"
+  ]
+}

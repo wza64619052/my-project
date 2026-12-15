@@ -1,0 +1,10 @@
+{
+  "title": "生产绩效管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "performance_status.xwl",
+    "perf_schedule_setting.xwl"
+  ]
+}

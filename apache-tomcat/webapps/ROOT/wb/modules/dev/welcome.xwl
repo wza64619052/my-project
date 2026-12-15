@@ -1,0 +1,177 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+hideInMenu: 'false'
+icon: logo
+img: ''
+items:
+- _expanded: true
+  _icon: viewport
+  cls: Wb.Viewport
+  events:
+    click: |-
+      let node;
+      switch (e.target.getAttribute('cid')) {
+        case 'docs':
+          Wb.open('m?xwl=dev/docs');
+          break;
+        case 'dbc':
+          Wb.open('m?xwl=admin/dbc');
+          break;
+        case 'user':
+          Wb.open('m?xwl=admin/user');
+          break;
+        case 'ide':
+          Wb.openWin({ url: 'ide', params: { openExample: 1 } });
+          break;
+        case 'demos':
+          if (parentApp?.inHome)
+            node = parentApp.moduleTree.find(node => node.text == Str.example);
+          else if (parentApp?.inIDE)
+            node = parentApp.moduleNode.find(node => node.text == 'example');
+          if (node) {
+            node.expand();
+            node.selected = true;
+            node.highlight();
+          } else {
+            Wb.openWin({ url: 'ide', params: { openExample: 1 } });
+          }
+          break;
+      }
+    ready: |-
+      let el = this.el, div;
+      if (Str.lang == 'zh-cn')
+        div = el.query('[cid=lang-zh-cn]');
+      else
+        div = el.query('[cid=lang-en]');
+      div.setStyle('display', 'block');
+  items:
+  - _expanded: true
+    _icon: toolbar
+    cls: Wb.Toolbar
+    items:
+    - _expanded: true
+      _icon: right1
+      cls: Wb.Fill
+      properties:
+        cid: fill1
+      text: fill1
+    - _expanded: true
+      _icon: label
+      cls: Wb.Label
+      properties:
+        cid: copyrightLabel
+        cls: w-sub-color
+        fontSize: .8em
+        text: Copyright © Geejing, All Rights Reserved.
+      text: copyrightLabel
+    properties:
+      cid: bbar
+      isProperty: 'true'
+      padding: 'true'
+    text: bbar
+  properties:
+    autoScroll: 'true'
+    cid: viewport1
+    html: |-
+      <div cid='lang-en' class='w-html' style='line-height:2;display:none;'>
+        <p>
+        <div>Welcome to use WebBuilder!</div>
+        <div>WebBuilder is a powerful rapid Web application development and runtime platform. Leveraging its built-in AI
+          capabilities, you can build enterprise-grade application systems automatically, rapidly and accurately simply
+          through natural language or image-text descriptions.</div>
+        <div>WebBuilder can be directly invoked in any agent (e.g., WorkBuddy, Codex, etc.). Load this <a
+            href="https://www.geejing.com/site/webbuilder-skill.zip">WebBuilder skill file</a> into your target agent, then
+          send the corresponding prompt. Example: Access WebBuilder deployed at http://localhost:8095 and create a calculator
+          application.</div>
+        <div>Please follow these steps below to start WebBuilder:</div>
+        </p>
+        <ul>
+          <li>
+            <span cid='demos' class='w-key-color w-link'>Open Examples</span><br>
+            <span>Classic examples to help you get started quickly.</span>
+          </li>
+          <li>
+            <span cid='docs' class='w-key-color w-link'>Open Docs For Help</span><br>
+            <span>View development manuals and API documents.</span>
+          </li>
+          <li>
+            <span cid='ide' class='w-key-color w-link'>Open Integrated Development Environment</span><br>
+            <span>A powerful development tool for developing awesome applications.</span>
+          </li>
+          <li>
+            <span cid='dbc' class='w-key-color w-link'>Open Database Configuration</span><br>
+            <span>Add your databases and click the [Default] button to set it as the default database.</span>
+          </li>
+          <li>
+            <span cid='user' class='w-key-color w-link'>Open User Management</span><br>
+            <span>Add users and change your password in time.</span>
+          </li>
+          <li>
+            <span cid='wizard' class='w-key-color'>Configure Agent Skill File</span><br>
+            <span>Add the <a href="https://www.geejing.com/site/webbuilder-skill.zip">WebBuilder skill file</a> to your target agent to access WebBuilder</span>
+          </li>
+        </ul>
+        <p>
+        <div>If you have any questions please contact: <a class='w-key-color w-link'
+            href='mailto:contact@geejing.com'>contact@geejing.com</a></div>
+        <div>Download update: <a class='w-key-color w-link' href="https://www.geejing.com/download"
+            target="_blank">https://www.geejing.com/download</a>
+        </div>
+        <div>For more information please visit: <a class='w-key-color w-link' href="https://www.geejing.com"
+            target="_blank">https://www.geejing.com</a>
+        </div>
+        </p>
+      </div>
+      <div cid='lang-zh-cn' class='w-html' style='line-height:2;display:none;'>
+        <p>
+        <div>欢迎使用 WebBuilder！</div>
+        <div>WebBuilder 是一款强大的快速 Web 应用开发与运行平台，依托平台 AI 能力，只需通过自然语言或图文描述，就能自动、快速、精准搭建出企业级的应用系统。</div>
+        <div>可在任意智能体（如 WorkBuddy、Codex 等）中直接调用 WebBuilder。将本<a
+            href="https://www.geejing.com/site/webbuilder-skill.zip">WebBuilder 技能文件</a>加载至目标智能体后，下发对应的提示词即可。如：请访问部署在
+          http://localhost:8095 的 WebBuilder，创建一个计算器应用。</div>
+        <div>请按下列步骤开始使用 WebBuilder：</div>
+        </p>
+        <ul>
+          <li>
+            <span cid='demos' class='w-key-color w-link'>打开示例</span><br>
+            <span>一些经典的示例帮助您快速学习和掌握。</span>
+          </li>
+          <li>
+            <span cid='docs' class='w-key-color w-link'>打开文档</span><br>
+            <span>查看开发手册和API文档。</span>
+          </li>
+          <li>
+            <span cid='ide' class='w-key-color w-link'>打开集成开发环境</span><br>
+            <span>用于开发应用系统的强大开发工具。</span>
+          </li>
+          <li>
+            <span cid='dbc' class='w-key-color w-link'>打开数据库配置</span><br>
+            <span>添加您的数据库，并点击[默认]按钮，设置该数据库为默认数据库。</span>
+          </li>
+          <li>
+            <span cid='user' class='w-key-color w-link'>打开用户管理</span><br>
+            <span>添加用户并及时修改您的密码。</span>
+          </li>
+          <li>
+            <span cid='wizard' class='w-key-color'>配置智能体技能文件</span><br>
+            <span>添加目标智能体的<a href="https://www.geejing.com/site/webbuilder-skill.zip">WebBuilder 技能文件</a>来访问WebBuilder</span>
+          </li>
+        </ul>
+        <p>
+        <div>如果您有任何问题请联系：<a class='w-key-color w-link' href='mailto:contact@geejing.com'>contact@geejing.com</a></div>
+        <div>下载更新：<a class='w-key-color w-link' href="https://www.geejing.com/download"
+            target="_blank">https://www.geejing.com/download</a>
+        </div>
+        <div>更多信息请访问：<a class='w-key-color w-link' href="https://www.geejing.com" target="_blank">https://www.geejing.com</a>
+        </div>
+        </p>
+      </div>
+  text: viewport1
+properties:
+  cid: module
+  remark: Welcome page.
+  serverScript: Wb.set('title', Wb.getConfig('sys.app.title'));
+tags: ''
+text: module
+title: '@welcome'

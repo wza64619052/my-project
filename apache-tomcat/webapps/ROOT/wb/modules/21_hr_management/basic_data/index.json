@@ -1,0 +1,16 @@
+{
+  "title": "基本资料",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "department_establishment.xwl",
+    "position_setting.xwl",
+    "hr_base_data.xwl",
+    "holiday_registration.xwl",
+    "employee_archive.xwl",
+    "resignation_roster.xwl",
+    "employee_roster.xwl",
+    "blacklist.xwl"
+  ]
+}

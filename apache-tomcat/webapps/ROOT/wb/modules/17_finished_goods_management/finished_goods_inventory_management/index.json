@@ -1,0 +1,17 @@
+{
+  "title": "成品库存管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "finished_goods_transfer.xwl",
+    "finished_goods_transfer_form.xwl",
+    "finished_goods_stocktake.xwl",
+    "finished_goods_stocktake_form.xwl",
+    "month_end_balance_genuine.xwl",
+    "month_end_balance_form_genuine.xwl",
+    "borrow_scan.xwl",
+    "finished_goods_shelving.xwl",
+    "return_scan.xwl"
+  ]
+}

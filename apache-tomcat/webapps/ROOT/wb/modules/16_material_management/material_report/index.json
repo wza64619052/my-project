@@ -1,0 +1,16 @@
+{
+  "title": "物料报表",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "material_inventory.xwl",
+    "material_inbound_transaction_flow_chu.xwl",
+    "material_inventory_flow.xwl",
+    "vendor_delivery_analysis.xwl",
+    "vendor_delivery.xwl",
+    "department_requisition.xwl",
+    "material_receipt.xwl",
+    "un_approval_document_my.xwl"
+  ]
+}

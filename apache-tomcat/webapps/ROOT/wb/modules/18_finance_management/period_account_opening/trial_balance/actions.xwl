@@ -1,0 +1,195 @@
+_icon: module
+cls: Wb.Module
+hideInMenu: 'true'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: 'Trial balance server logic (末级记账/上级汇总/三组等式/结账审计).'
+  serverScript: |-
+    let PERIOD = '2026-11';
+    let FIELDS = ['subject_code','subject_name','subject_type','balance_dir','parent_code','is_leaf',
+                  'begin_debit','begin_credit','period_debit','period_credit','status'];
+    let actions = {
+      /** 试算平衡：取所有启用科目（含层级与发生额），前端据此汇总与校验 */
+      select() {
+        let sql = `select ${FIELDS.join(',')} from wb_account_subject
+                   where status = '启用' order by subject_code`;
+        Wb.send(Wb.getAllRows({ sql }));
+      },
+      /** 查询当前期间结账状态 */
+      status() {
+        let row = Wb.getRow({ sql: `select close_time from wb_period_close where period = '${PERIOD}'` });
+        Wb.send({ ok: true, closed: !!row,
+                  closeTime: row ? (row.close_time ? String(row.close_time) : '') : '' });
+      },
+      /** 保存末级科目期初与本期发生额；上级由下级汇总，不接受直接改写 */
+      saveBalances() {
+        let closed = Wb.getRow({ sql: `select close_time from wb_period_close where period = '${PERIOD}'` });
+        if (closed) { Wb.send({ ok: false, msg: '本期已结账，请先反结转再修改期初' }); return; }
+
+        let rows = [];
+        try { rows = JSON.parse(Params.rows || '[]'); } catch (e) { rows = []; }
+        if (!Array.isArray(rows) || !rows.length) { Wb.send({ ok: false, msg: '没有需要保存的数据' }); return; }
+
+        let errors = [];
+        rows.forEach(r => {
+          let code = String(r.subject_code || '');
+          let db = Wb.getRow({ sql: `select subject_name, is_leaf, balance_dir from wb_account_subject where subject_code='${code}'` });
+          if (!db) { errors.push(code + ' 科目不存在'); return; }
+          if (String(db.is_leaf) !== '1') { errors.push(code + ' 是汇总科目，余额由下级汇总，不能直接修改'); return; }
+          let bd = Number(r.begin_debit || 0), bc = Number(r.begin_credit || 0);
+          let pd = Number(r.period_debit || 0), pc = Number(r.period_credit || 0);
+          if (bd > 0 && bc > 0) errors.push(code + ' 期初借贷不能同时填列');
+          if (pd > 0 && pc > 0) errors.push(code + ' 本期发生借贷不能同时填列');
+          let dir = String(db.balance_dir || '');
+          if (dir === '借' && bc > 0) errors.push(code + ' 余额方向应为借方');
+          if (dir === '贷' && bd > 0) errors.push(code + ' 余额方向应为贷方');
+          if (bd < 0 || bc < 0 || pd < 0 || pc < 0) errors.push(code + ' 金额不能为负');
+        });
+        if (errors.length) { Wb.send({ ok: false, msg: errors.slice(0, 5).join('；') }); return; }
+
+        rows.forEach(r => {
+          let code = String(r.subject_code || '');
+          let bd = Number(r.begin_debit || 0), bc = Number(r.begin_credit || 0);
+          let pd = Number(r.period_debit || 0), pc = Number(r.period_credit || 0);
+          Wb.sql({
+            sql: `update wb_account_subject set begin_debit={?bd?}, begin_credit={?bc?},
+                  period_debit={?pd?}, period_credit={?pc?}, update_time=now()
+                  where subject_code={?code?} and is_leaf='1'`,
+            params: { bd, bc, pd, pc, code }, returns: false
+          });
+        });
+        Wb.send({ ok: true, count: rows.length, msg: '已保存 ' + rows.length + ' 个末级科目' });
+      },
+      /** 结账：服务端重算三组等式，全部平衡才写入标记并记审计日志 */
+      closePeriod() {
+        let sql = `select subject_code, balance_dir, begin_debit, begin_credit, period_debit, period_credit
+                   from wb_account_subject where status='启用' and is_leaf='1'`;
+        let rows = Wb.getAllRows({ sql }) || [];
+        let bd = 0, bc = 0, pd = 0, pc = 0, fd = 0, fc = 0;
+        rows.forEach(r => {
+          let b1 = Number(r.begin_debit || 0), b2 = Number(r.begin_credit || 0);
+          let p1 = Number(r.period_debit || 0), p2 = Number(r.period_credit || 0);
+          bd += b1; bc += b2; pd += p1; pc += p2;
+          if (String(r.balance_dir) === '借') {
+            let end = b1 + p1 - p2;
+            if (end >= 0) fd += end; else fc += -end;
+          } else {
+            let end = b2 + p2 - p1;
+            if (end >= 0) fc += end; else fd += -end;
+          }
+        });
+        let r2 = n => Math.round(n * 100) / 100;
+        bd = r2(bd); bc = r2(bc); pd = r2(pd); pc = r2(pc); fd = r2(fd); fc = r2(fc);
+        let groups = [ { name: '期初', d: bd, c: bc },
+                       { name: '本期发生', d: pd, c: pc },
+                       { name: '期末', d: fd, c: fc } ];
+        let bad = groups.filter(g => Math.abs(g.d - g.c) >= 0.005);
+        if (bad.length) {
+          let msg = bad.map(g => g.name + '借贷不等（差额 ' + r2(g.d - g.c) + '）').join('，');
+          Wb.send({ ok: false, msg: msg + '，不能结账' });
+          return;
+        }
+        Wb.sql({
+          sql: `insert into wb_period_close (period, close_time) values ('${PERIOD}', now())
+                on duplicate key update close_time = now()`,
+          params: {}, returns: false
+        });
+        Wb.sql({
+          sql: `insert into wb_period_close_log (sid, period, action, operator, reason, operate_time)
+                values ({?sid?}, '${PERIOD}', 'close', {?userid?}, '期初结账，三组等式校验通过', now())`,
+          params: { sid: Wb.getId(), userid: (Params.userid || '') }, returns: false
+        });
+        Wb.send({ ok: true, groups, msg: '期初结账成功' });
+      },
+      /** 反结转：删除结账标记并记审计日志 */
+      unclosePeriod() {
+        Wb.sql({ sql: `delete from wb_period_close where period = '${PERIOD}'`, params: {}, returns: false });
+        Wb.sql({
+          sql: `insert into wb_period_close_log (sid, period, action, operator, reason, operate_time)
+                values ({?sid?}, '${PERIOD}', 'unclose', {?userid?}, '反结转，恢复期初可编辑', now())`,
+          params: { sid: Wb.getId(), userid: (Params.userid || '') }, returns: false
+        });
+        Wb.send({ ok: true, msg: '反结转成功，已恢复未结账状态' });
+      },
+      /** 审计日志查询 */
+      logs() {
+        let rows = Wb.getAllRows({ sql: `select action, operator, reason, operate_time from wb_period_close_log where period='${PERIOD}' order by operate_time desc` });
+        Wb.send(rows);
+      },
+      /**
+       * 同步供应商开账期初（供应商开账是唯一源头）：
+       *  1) 先把所有科目余额清零（试算平衡表"先不要数据"）
+       *  2) 供应商开账合计计入 2202 应付账款（末级：供应商明细），贷方
+       *  3) 借方配平到 140503 库存商品-外购商品（货到未付款），使期初借=期初贷
+       *  4) 本期发生额清零，期末=期初，三组等式全平
+       * 结账后拒绝同步；同步写审计日志。
+       */
+      syncSupplierOpening() {
+        let closed = Wb.getRow({ sql: `select close_time from wb_period_close where period = '${PERIOD}'` });
+        if (closed) { Wb.send({ ok: false, msg: '本期已结账，请先反结转再同步' }); return; }
+
+        let sups = Wb.getAllRows({ sql: `select supplier_code, supplier_name, init_payable
+                                          from wb_supplier_opening where period='${PERIOD}'
+                                          order by supplier_code` }) || [];
+        if (!sups.length) { Wb.send({ ok: false, msg: '供应商开账还没有期初数据，请先在供应商开账录入' }); return; }
+
+        let total = 0;
+        sups.forEach(s => { total += Number(s.init_payable || 0); });
+        total = Math.round(total * 100) / 100;
+
+        // 1) 全部科目余额清零（保留科目结构）
+        Wb.sql({
+          sql: `update wb_account_subject set begin_debit=0, begin_credit=0,
+                period_debit=0, period_credit=0, update_time=now()`,
+          params: {}, returns: false
+        });
+
+        // 2) 供应商明细挂到 2202 应付账款下：编码 220201..，名称取供应商
+        //    先清掉旧的 2202 末级（供应商同步生成的），避免重复
+        Wb.sql({
+          sql: `delete from wb_account_subject where parent_code='2202' and is_leaf='1'`,
+          params: {}, returns: false
+        });
+        sups.forEach((s, i) => {
+          let code = '2202' + String(i + 1).padStart(2, '0');
+          let name = String(s.supplier_name || s.supplier_code || ('供应商' + (i + 1)));
+          let amt = Math.round(Number(s.init_payable || 0) * 100) / 100;
+          Wb.sql({
+            sql: `insert into wb_account_subject
+                  (sid, subject_code, subject_name, subject_type, balance_dir, parent_code,
+                   is_leaf, begin_debit, begin_credit, period_debit, period_credit, status, remark, create_time, update_time)
+                  values ({?sid?}, {?code?}, {?name?}, '负债', '贷', '2202',
+                          '1', 0, {?amt?}, 0, 0, '启用', {?remark?}, now(), now())`,
+            params: { sid: Wb.getId(), code, name, amt,
+                      remark: '供应商期初同步 ' + String(s.supplier_code || '') }, returns: false
+          });
+        });
+
+        // 3) 借方配平：140503 库存商品-外购商品（借方向，货到未付款的业务实质）
+        //    与贷方应付账款等额，期初借=期初贷，方向正常无异常提示
+        Wb.sql({
+          sql: `update wb_account_subject set begin_debit={?total?}, begin_credit=0,
+                period_debit=0, period_credit=0, update_time=now()
+                where subject_code='140503'`,
+          params: { total }, returns: false
+        });
+
+        // 4) 清结账标记 + 审计日志
+        Wb.sql({ sql: `delete from wb_period_close where period='${PERIOD}'`, params: {}, returns: false });
+        Wb.sql({
+          sql: `insert into wb_period_close_log (sid, period, action, operator, reason, operate_time)
+                values ({?sid?}, '${PERIOD}', 'sync', {?userid?}, {?reason?}, now())`,
+          params: { sid: Wb.getId(), userid: (Params.userid || ''),
+                    reason: '同步供应商期初合计 ' + total + ' 元，覆盖清空原试算平衡数据' }, returns: false
+        });
+
+        Wb.send({ ok: true, total: total, count: sups.length,
+                  msg: '已同步供应商期初：' + sups.length + ' 家供应商，合计 ' + total.toFixed(2) + ' 元' });
+      }
+    };
+    actions[Params.xaction]();
+tags: ''
+text: module
+title: ''

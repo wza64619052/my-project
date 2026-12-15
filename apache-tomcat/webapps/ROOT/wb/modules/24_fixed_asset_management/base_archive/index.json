@@ -1,0 +1,11 @@
+{
+  "title": "基础档案",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "fixed_asset_material_archive.xwl",
+    "fixed_asset_archive.xwl",
+    "storage_location.xwl"
+  ]
+}

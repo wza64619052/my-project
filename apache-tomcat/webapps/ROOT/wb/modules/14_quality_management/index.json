@@ -1,0 +1,14 @@
+{
+  "title": "品质管理",
+  "icon": "check",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "material_quality",
+    "process_quality",
+    "finished_goods_quality",
+    "qc_inspection_data",
+    "qc_inspection_data_mobile",
+    "quality_inspection_xun.xwl"
+  ]
+}

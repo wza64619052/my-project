@@ -1,0 +1,18 @@
+{
+  "title": "物料入库管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "material_packing_2.xwl",
+    "purchase_inbound.xwl",
+    "comprehensive_inbound.xwl",
+    "comprehensive_inbound_form.xwl",
+    "customer_supplied_inbound.xwl",
+    "customer_supplied_inbound_list.xwl",
+    "comprehensive_material_return_inbound.xwl",
+    "comprehensive_material_return_inbound_list.xwl",
+    "production_material_return_inbound.xwl",
+    "production_material_return_inbound_list.xwl"
+  ]
+}

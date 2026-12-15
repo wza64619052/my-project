@@ -1,0 +1,236 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+events:
+  initialize: |-
+    Wb.load('wb/modules/18_finance_management/period_account_opening/trial_balance_page.js', function () {
+      Wb.TrialBalance.install(app, xpath);
+    });
+hideInMenu: 'false'
+icon: ''
+img: ''
+items:
+- _expanded: true
+  _icon: viewport
+  cls: Wb.Viewport
+  items:
+  - _expanded: true
+    _icon: toolbar
+    cls: Wb.Toolbar
+    items:
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.reload();
+      properties:
+        cid: refreshBtn
+        icon: refresh
+        text: '刷新'
+      text: refreshBtn
+    - _icon: divider
+      cls: Wb.Divider
+      properties:
+        cid: divider1
+      text: divider1
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.syncSupplierOpening();
+      properties:
+        cid: syncBtn
+        icon: database
+        text: '同步供应商期初'
+      text: syncBtn
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.saveBalances();
+      properties:
+        cid: saveBtn
+        disabled: 'true'
+        icon: save
+        text: '保存期初'
+      text: saveBtn
+    - _icon: fill
+      cls: Wb.Fill
+      properties:
+        cid: filler1
+      text: filler1
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.closePeriod();
+      properties:
+        cid: closeBtn
+        disabled: 'true'
+        icon: accept
+        text: '期初结账'
+      text: closeBtn
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.unclosePeriod();
+      properties:
+        cid: uncloseBtn
+        disabled: 'true'
+        icon: undo
+        text: '反结转'
+      text: uncloseBtn
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.grid1.exportData('试算平衡表_2026年11期', 'xlsx', true, true, '试算平衡表');
+      properties:
+        cid: exportBtn
+        icon: download
+        text: '导出'
+      text: exportBtn
+    properties:
+      cid: tbar
+      isProperty: 'true'
+    text: tbar
+  - _expanded: true
+    _icon: grid
+    cls: Wb.Grid
+    events:
+      beforeedit: app.beforeEdit(row, column);
+      edit: app.onCellEdit(value, row, column);
+    properties:
+      cid: grid1
+      cls: erp-grid
+      columnsSortable: 'false'
+      editable: 'true'
+      flex: '1'
+      minWidth: 0
+      multiSelect: 'false'
+      pagingBar: 'false'
+      rowNum: 'true'
+    items:
+    - _expanded: true
+      _icon: array
+      cls: Wb.Array
+      items:
+      - _icon: column
+        cls: Wb.Column
+        properties:
+          cid: codeCol
+          fieldName: code
+          text: '科目编码'
+          width: 11em
+        text: codeCol
+      - _icon: column
+        cls: Wb.Column
+        properties:
+          cid: nameCol
+          fieldName: name
+          text: '科目名称'
+          width: 20em
+        text: nameCol
+      - _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: number-edit
+          cls: Wb.Number
+          properties:
+            cid: editor
+            decimalCount: '2'
+            isProperty: 'true'
+            minValue: '0'
+          text: editor
+        properties:
+          cid: beginDebitCol
+          fieldName: begin_debit
+          text: '期初借'
+          width: 11em
+        text: beginDebitCol
+      - _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: number-edit
+          cls: Wb.Number
+          properties:
+            cid: editor
+            decimalCount: '2'
+            isProperty: 'true'
+            minValue: '0'
+          text: editor
+        properties:
+          cid: beginCreditCol
+          fieldName: begin_credit
+          text: '期初贷'
+          width: 11em
+        text: beginCreditCol
+      - _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: number-edit
+          cls: Wb.Number
+          properties:
+            cid: editor
+            decimalCount: '2'
+            isProperty: 'true'
+            minValue: '0'
+          text: editor
+        properties:
+          cid: periodDebitCol
+          fieldName: period_debit
+          text: '本期借'
+          width: 11em
+        text: periodDebitCol
+      - _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: number-edit
+          cls: Wb.Number
+          properties:
+            cid: editor
+            decimalCount: '2'
+            isProperty: 'true'
+            minValue: '0'
+          text: editor
+        properties:
+          cid: periodCreditCol
+          fieldName: period_credit
+          text: '本期贷'
+          width: 11em
+        text: periodCreditCol
+      - _icon: column
+        cls: Wb.Column
+        properties:
+          cid: endDebitCol
+          fieldName: end_debit
+          text: '期末借'
+          width: 11em
+        text: endDebitCol
+      - _icon: column
+        cls: Wb.Column
+        properties:
+          cid: endCreditCol
+          fieldName: end_credit
+          text: '期末贷'
+          width: 11em
+        text: endCreditCol
+      properties:
+        cid: columns
+      text: columns
+    text: grid1
+  properties:
+    cid: viewport1
+    layout: row
+  text: viewport1
+properties:
+  cid: module
+  remark: '试算平衡表（金蝶/用友口径）：末级记账、上级汇总、三组等式、结账审计。'
+tags: ''
+text: module
+title: '试算平衡表'

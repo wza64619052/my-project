@@ -1,0 +1,10 @@
+{
+  "title": "QC验货资料(移动)",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "qc_inspection_notice_baoyidong.xwl",
+    "qc_inspection.xwl"
+  ]
+}

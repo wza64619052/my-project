@@ -1,0 +1,16 @@
+{
+  "title": "日报及配套",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "instruction_component_barcode.xwl",
+    "instruction_component_barcode_merge.xwl",
+    "dispatch_daily_report.xwl",
+    "component_supporting_qty_qian.xwl",
+    "dispatch_daily_report_analysis.xwl",
+    "process_dispatch_plan.xwl",
+    "dispatch_daily_report_form.xwl",
+    "barcode_complete_situation.xwl"
+  ]
+}

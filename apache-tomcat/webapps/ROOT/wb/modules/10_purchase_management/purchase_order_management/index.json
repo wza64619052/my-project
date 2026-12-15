@@ -1,0 +1,12 @@
+{
+  "title": "采购订单管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "purchase_difference.xwl",
+    "purchase_execution_status.xwl",
+    "order_material_status.xwl",
+    "order_surplus_material.xwl"
+  ]
+}

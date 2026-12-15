@@ -1,0 +1,18 @@
+{
+  "title": "生产管理",
+  "icon": "flow1",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "production_performance_management",
+    "production_workbench.xwl",
+    "order_analysis_pressure.xwl",
+    "production_instruction_management",
+    "production_plan",
+    "instruction_plan_and_supporting",
+    "output_feedback_management",
+    "production_rework_management",
+    "production_report",
+    "stitching_grouping.xwl"
+  ]
+}

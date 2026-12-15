@@ -1,0 +1,267 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+events:
+  beforeunload: |-
+    if (!app.saveBtn.disabled)
+      return false;
+  initialize: |-
+    Wb.define(app, {
+      /** @property {String} - Gets the currently selected model name. */
+      get$currentName() {
+        return app.listTree.selection.text;
+      },
+      /**
+       * Save data.
+       * @param {Function} [callback] Fires after success.
+       */
+      save(callback) {
+        if (Wb.verify(app.detailPanel)) {
+          Wb.ajax({
+            url: xpath + '/actions&xaction=save',
+            params: { name: app.currentName, text: app.configText.value },
+            success() {
+              app.saveBtn.disabled = true;
+              callback?.call();
+            }
+          });
+        }
+      }
+    });
+hideInMenu: 'false'
+icon: intl
+img: ''
+items:
+- _expanded: true
+  _icon: viewport
+  cls: Wb.Viewport
+  items:
+  - _expanded: true
+    _icon: toolbar
+    cls: Wb.Toolbar
+    items:
+    - _expanded: true
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: |-
+          Wb.prompt({ title: Str.add, icon: 'add' }, { cid: 'name', text: Str.name, required: true }, (values, win) => {
+            Wb.ajax({
+              url: xpath + '/actions&xaction=add',
+              params: values,
+              success() {
+                let node = app.listTree.addData({ text: values.name, _icon: 'item', _leaf: true });
+                node.select();
+                win.close();
+              }
+            });
+          });
+      properties:
+        cid: addBtn
+        icon: add
+        keys: Ctrl+E
+        text: '@Str.add'
+      text: addBtn
+    - _expanded: true
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: |-
+          let node = app.listTree.selection, name = node.text;
+          Wb.prompt({ title: Str.copy + ' - ' + name, icon: 'copy' },
+            { cid: 'newName', text: Str.name, required: true, value: name + '1', selectOnInit: true },
+            (values, win) => {
+              values.name = name;
+              Wb.ajax({
+                url: xpath + '/actions&xaction=copy',
+                params: values,
+                success() {
+                  node = app.listTree.insertDataAfter({ text: values.newName, _icon: 'item', _leaf: true }, node);
+                  node.select();
+                  win.close();
+                }
+              });
+            });
+      properties:
+        cid: copyBtn
+        icon: copy
+        text: '@Str.copy'
+      text: copyBtn
+    - _expanded: true
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: |-
+          let name = app.currentName;
+          Wb.confirm(Str.deleteConfirm.format(name), f => {
+            Wb.ajax({
+              url: xpath + '/actions&xaction=del',
+              params: { name },
+              success() {
+                app.saveBtn.disabled = true;
+                app.listTree.delRecords();
+              }
+            });
+          });
+      properties:
+        cid: deleteBtn
+        icon: delete
+        keys: Ctrl+D
+        text: '@Str.del'
+      text: deleteBtn
+    - _expanded: true
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.save();
+      properties:
+        cid: saveBtn
+        disabled: 'true'
+        icon: save
+        keys: Ctrl+S
+        text: '@Str.save'
+      text: saveBtn
+    - _expanded: true
+      _icon: divider
+      cls: Wb.Divider
+      properties:
+        cid: divider1
+      text: divider1
+    - _expanded: true
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: |-
+          let name = app.currentName, testFn = f => Wb.ajax({
+            url: xpath + '/actions&xaction=test',
+            params: { name },
+            success(resp) {
+              Wb.tip(resp);
+            }
+          });
+          if (app.saveBtn.disabled)
+            testFn();
+          else
+            Wb.confirm(Str.modifiedConfirm.format(name), f => {
+              app.save(testFn);
+            });
+      properties:
+        cid: testBtn
+        icon: bolt
+        text: '@Str.test'
+      text: testBtn
+    - _expanded: true
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: |-
+          let name = app.currentName;
+          Wb.ajax({
+            url: xpath + '/actions&xaction=setDefault',
+            params: { name },
+            success() {
+              app.listTree.cascade(node => {
+                node.icon = node.text == name ? 'favorite1' : 'item';
+              });
+              app.defaultBtn.disabled = true;
+            }
+          });
+      properties:
+        cid: defaultBtn
+        icon: favorite1
+        text: '@Str.default'
+        tip: '@Str.setAsDefault'
+      text: defaultBtn
+    - _expanded: true
+      _icon: divider
+      cls: Wb.Divider
+      properties:
+        cid: divider2
+      text: divider2
+    - _expanded: true
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: |-
+          let listTree = app.listTree;
+          if (app.saveBtn.disabled)
+            listTree.loadSelect();
+          else
+            Wb.choose(Str.saveChanges.format(Str.dbc), btn => {
+              if (btn == 'yes') {
+                app.save(f => listTree.loadSelect());
+              } else if (btn == 'no') {
+                app.saveBtn.disabled = true;
+                listTree.loadSelect();
+              }
+            });
+      properties:
+        cid: refreshBtn
+        icon: refresh
+        text: '@Str.refresh'
+      text: refreshBtn
+    properties:
+      cid: tbar
+      isProperty: 'true'
+    text: tbar
+  - _expanded: true
+    _icon: tree-view
+    cls: Wb.Tree
+    events:
+      beforeselect: |-
+        if (app.saveBtn.disabled) {
+          Wb.ajax({
+            url: xpath + '/actions&xaction=get',
+            params: {
+              name: item.text
+            },
+            success(resp) {
+              app.stopChange = true;
+              app.editNode = item;
+              app.configText.rawValue = resp;
+              app.stopChange = false;
+            }
+          });
+        } else {
+          Wb.choose(Str.saveChanges.format(Str.aiConfig), btn => {
+            if (btn == 'yes') {
+              app.save(f => item.select());
+            } else if (btn == 'no') {
+              app.saveBtn.disabled = true;
+              item.select()
+            }
+          });
+          return false;
+        }
+      select: app.defaultBtn.disabled = item.icon == 'favorite1';
+    properties:
+      autoSelect: 'true'
+      cid: listTree
+      url: '@xpath + ''/actions&xaction=list'''
+      width: 15em
+    text: listTree
+  - _icon: splitter
+    cls: Wb.Splitter
+    properties:
+      cid: splitter1
+    text: splitter1
+  - _icon: edit
+    cls: Wb.CodeEditor
+    events:
+      change: app.saveBtn.disabled = false;
+    properties:
+      border: 'true'
+      cid: configText
+      flex: '1'
+      language: json
+      wrapBorder: 'false'
+    text: configText
+  properties:
+    cid: viewport1
+    layout: row
+  text: viewport1
+properties:
+  cid: module
+tags: ''
+text: module
+title: '@aiConfig'

@@ -1,0 +1,10 @@
+{
+  "title": "厂商协同平台",
+  "icon": "link",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "quotation_management",
+    "purchase_order_accept"
+  ]
+}

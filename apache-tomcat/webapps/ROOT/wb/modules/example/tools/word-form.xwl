@@ -1,0 +1,81 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+hideInMenu: 'false'
+icon: ''
+img: ''
+items:
+- _expanded: true
+  _icon: viewport
+  cls: Wb.Viewport
+  events:
+    ready: app.reloadItem.fireClick('click');
+  items:
+  - _expanded: true
+    _icon: toolbar
+    cls: Wb.Toolbar
+    items:
+    - _expanded: true
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: |-
+          Wb.ajax({
+            url: xpath + '&xaction=getHtml',
+            success(resp) {
+              app.viewport1.html = resp;
+            }
+          });
+      properties:
+        cid: reloadItem
+        icon: refresh
+        text: Reload
+      text: reloadItem
+    - _expanded: true
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: Wb.download(xpath + '&xaction=export');
+      properties:
+        cid: exportItem
+        icon: export
+        text: Export
+      text: exportItem
+    - _expanded: true
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: Wb.print(app.viewport1, 'A4');
+      properties:
+        cid: printItem
+        icon: print
+        text: Print
+      text: printItem
+    properties:
+      cid: tbar
+      isProperty: 'true'
+    text: tbar
+  properties:
+    autoScroll: 'true'
+    cid: viewport1
+  text: viewport1
+properties:
+  cid: module
+  remark: '*Word form client.'
+  serverScript: |-
+    let actions = {
+      data: { name: 'Terri Duffy', gender: 'Female', age: 28 },
+      getHtml() {
+        let html;
+
+        html = Wb.getWordHtml('form.docx', this.data);
+        Wb.send(html);
+      },
+      export() {
+        Wb.getWordFile('my-form.docx', 'form.docx', this.data);
+      }
+    };
+    actions[Params.xaction]?.();
+tags: ''
+text: module
+title: ''

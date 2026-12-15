@@ -1,0 +1,13 @@
+{
+  "items": [
+    "crud-dialog.xwl",
+    "crud-edit-grid.xwl",
+    "order.xwl",
+    "comp.xwl",
+    "detail-page.xwl"
+  ],
+  "title": "",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "true"
+}

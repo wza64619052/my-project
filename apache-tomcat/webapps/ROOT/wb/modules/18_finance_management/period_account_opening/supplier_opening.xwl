@@ -1,0 +1,187 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+events:
+  initialize: |-
+    // 同步占位：grid 创建期 beforeload 会求值，方法必须早于异步 js 加载
+    Wb.apply(app, {
+      reload() {}, save() {}, importFromArchive() {}, syncToTrial() {},
+      beforeLoad() { return true; }
+    });
+    Wb.load('wb/modules/18_finance_management/period_account_opening/supplier_opening_page.js', function () {
+      Wb.SupplierOpening.install(app, xpath);
+    });
+hideInMenu: 'false'
+icon: ''
+img: ''
+items:
+- _expanded: true
+  _icon: viewport
+  cls: Wb.Viewport
+  items:
+  - _expanded: true
+    _icon: toolbar
+    cls: Wb.Toolbar
+    items:
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.reload();
+      properties:
+        cid: refreshBtn
+        icon: refresh
+        text: '刷新'
+      text: refreshBtn
+    - _icon: divider
+      cls: Wb.Divider
+      properties:
+        cid: divider1
+      text: divider1
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.importFromArchive();
+      properties:
+        cid: importBtn
+        icon: download
+        text: '从供应商档案带入'
+      text: importBtn
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.save();
+      properties:
+        cid: saveBtn
+        disabled: 'true'
+        icon: save
+        text: '保存期初'
+      text: saveBtn
+    - _icon: divider
+      cls: Wb.Divider
+      properties:
+        cid: divider2
+      text: divider2
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.syncToTrial();
+      properties:
+        cid: syncBtn
+        icon: database
+        text: '同步到试算平衡'
+      text: syncBtn
+    - _icon: fill
+      cls: Wb.Fill
+      properties:
+        cid: filler1
+      text: filler1
+    - _icon: text
+      cls: Wb.Text
+      properties:
+        cid: periodLabel
+        disabled: 'true'
+        text: '2026 年 11 期'
+        width: 9em
+      text: periodLabel
+    - _icon: text
+      cls: Wb.Text
+      properties:
+        cid: totalLabel
+        disabled: 'true'
+        text: '期初应付合计：0.00'
+        width: 16em
+      text: totalLabel
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.grid1.exportData('供应商期初_2026年11期', 'xlsx', true, true, '供应商期初');
+      properties:
+        cid: exportBtn
+        icon: download
+        text: '导出'
+      text: exportBtn
+    properties:
+      cid: tbar
+      isProperty: 'true'
+    text: tbar
+  - _expanded: true
+    _icon: grid
+    cls: Wb.Grid
+    events:
+      edit: app.onCellEdit(value, row, column);
+    properties:
+      cid: grid1
+      cls: erp-grid
+      columnsSortable: 'false'
+      editable: 'true'
+      flex: '1'
+      minWidth: 0
+      multiSelect: 'false'
+      pagingBar: 'false'
+      rowNum: 'true'
+    items:
+    - _expanded: true
+      _icon: array
+      cls: Wb.Array
+      items:
+      - _icon: column
+        cls: Wb.Column
+        properties:
+          cid: codeCol
+          fieldName: supplier_code
+          text: '供应商编码'
+          width: 14em
+        text: codeCol
+      - _icon: column
+        cls: Wb.Column
+        properties:
+          cid: nameCol
+          fieldName: supplier_name
+          text: '供应商名称'
+          width: 20em
+        text: nameCol
+      - _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: number-edit
+          cls: Wb.Number
+          properties:
+            cid: editor
+            decimalCount: '2'
+            isProperty: 'true'
+            minValue: '0'
+          text: editor
+        properties:
+          cid: payableCol
+          fieldName: init_payable
+          text: '期初应付'
+          width: 14em
+        text: payableCol
+      - _icon: column
+        cls: Wb.Column
+        properties:
+          cid: remarkCol
+          fieldName: remark
+          text: '备注'
+          width: 22em
+        text: remarkCol
+      properties:
+        cid: columns
+      text: columns
+    text: grid1
+  properties:
+    cid: viewport1
+    layout: row
+  text: viewport1
+properties:
+  cid: module
+  remark: '供应商期初（期初应付）独立功能。数据源 wb_supplier_opening，供应商档案为带入依据。'
+tags: ''
+text: module
+title: '供应商期初'

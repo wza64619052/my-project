@@ -1,0 +1,12 @@
+{
+  "title": "基础资料",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "laboratory_data.xwl",
+    "config_task_queue_he.xwl",
+    "finished_goods_testing_item.xwl",
+    "material_testing_item.xwl"
+  ]
+}

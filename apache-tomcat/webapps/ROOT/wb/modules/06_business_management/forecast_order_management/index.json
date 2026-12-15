@@ -1,0 +1,13 @@
+{
+  "title": "预告订单管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "forecast_order.xwl",
+    "forecast_order_list.xwl",
+    "forecast_change.xwl",
+    "forecast_calculate_material.xwl",
+    "forecast_purchase_request.xwl"
+  ]
+}

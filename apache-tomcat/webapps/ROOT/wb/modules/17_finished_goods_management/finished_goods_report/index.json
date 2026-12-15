@@ -1,0 +1,11 @@
+{
+  "title": "成品报表",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "finished_goods_inventory.xwl",
+    "finished_goods_inbound_transaction_flow_chu.xwl",
+    "finished_goods_inventory_flow.xwl"
+  ]
+}

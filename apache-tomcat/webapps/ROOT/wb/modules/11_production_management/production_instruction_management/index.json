@@ -1,0 +1,12 @@
+{
+  "title": "生产指令管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "size_chaihean.xwl",
+    "chaiheanjian.xwl",
+    "instruction_zong.xwl",
+    "production_instruction.xwl"
+  ]
+}

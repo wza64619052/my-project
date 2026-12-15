@@ -1,0 +1,33 @@
+_icon: module
+cls: Wb.Module
+hideInMenu: 'true'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: '期初数据源（供应商开账为源头），供试算平衡表与三大报表共用。'
+  serverScript: |-
+    let PERIOD = '2026-11';
+    let actions = {
+      /** 供应商开账期初应付：合计 + 明细。报表每次打开都读取，实现自动同步。 */
+      supplierPayable() {
+        let rows = Wb.getAllRows({ sql: `select supplier_code, supplier_name, init_payable
+                                          from wb_supplier_opening where period='${PERIOD}'
+                                          order by supplier_code` }) || [];
+        let total = 0;
+        rows.forEach(r => { total += Number(r.init_payable || 0); });
+        total = Math.round(total * 100) / 100;
+        Wb.send({
+          ok: true, period: PERIOD, total: total, count: rows.length,
+          suppliers: rows.map(r => ({
+            code: String(r.supplier_code || ''),
+            name: String(r.supplier_name || r.supplier_code || ''),
+            payable: Number(r.init_payable || 0)
+          }))
+        });
+      }
+    };
+    actions[Params.xaction]();
+tags: ''
+text: module
+title: ''

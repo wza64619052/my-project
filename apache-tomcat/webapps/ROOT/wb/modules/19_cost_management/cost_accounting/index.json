@@ -1,0 +1,20 @@
+{
+  "title": "成本核算",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "cost_monthly_close.xwl",
+    "un_approval_cost_document.xwl",
+    "cost_accounting_item.xwl",
+    "instruction_close.xwl",
+    "expense_manufacture.xwl",
+    "blending_labor_expense_allocation_he.xwl",
+    "fixed_expense.xwl",
+    "profit_profit_loss_allocation.xwl",
+    "instruction_material_issue_and_processing_expense.xwl",
+    "shoe_last_mold_fixture_allocation.xwl",
+    "blending_material_allocation.xwl",
+    "piece_rate_labor.xwl"
+  ]
+}

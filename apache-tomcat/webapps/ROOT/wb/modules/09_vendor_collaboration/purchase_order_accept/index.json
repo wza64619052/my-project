@@ -1,0 +1,17 @@
+{
+  "title": "采购接单",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "purchase_dispatch.xwl",
+    "prepayment_application.xwl",
+    "desay_urging.xwl",
+    "vendor_delivery.xwl",
+    "material_shipment_application.xwl",
+    "order_placement_execution_status.xwl",
+    "vendor_material_delivery.xwl",
+    "shipment_application_report.xwl",
+    "vendor_output_feedback.xwl"
+  ]
+}

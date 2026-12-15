@@ -1,0 +1,10 @@
+{
+  "title": "色卡管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "bom_material_color_card_management.xwl",
+    "bom_color_card_confirmation.xwl"
+  ]
+}

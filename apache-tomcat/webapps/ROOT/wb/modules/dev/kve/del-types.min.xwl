@@ -1,0 +1,13 @@
+_icon: module
+cls: Wb.Module
+hideInMenu: 'false'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: Delete key types.
+  serverScript: function main(){let e=Wb.getObject("del");Wb.sync({tableName:"wb_key_type",del:e});Wb.sql({sql:"delete
+    from wb_key where rid={?$sid?}",params:e});e.forEach((e=>{KVBuffer.buffer.remove(e.$key_name)}))}main();
+tags: ''
+text: module
+title: ''

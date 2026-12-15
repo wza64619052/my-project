@@ -1,0 +1,9 @@
+{
+  "title": "预警管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "mold_alert_duration.xwl"
+  ]
+}

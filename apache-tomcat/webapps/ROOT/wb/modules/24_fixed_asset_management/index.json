@@ -1,0 +1,12 @@
+{
+  "title": "固定资产管理",
+  "icon": "building",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "base_archive",
+    "asset_management_daily",
+    "repair_maintenance",
+    "scrap_handling"
+  ]
+}

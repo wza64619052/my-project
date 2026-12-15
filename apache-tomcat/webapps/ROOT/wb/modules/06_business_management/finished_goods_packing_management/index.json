@@ -1,0 +1,10 @@
+{
+  "title": "成品装箱管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "order_packing.xwl",
+    "order_packing_query.xwl"
+  ]
+}

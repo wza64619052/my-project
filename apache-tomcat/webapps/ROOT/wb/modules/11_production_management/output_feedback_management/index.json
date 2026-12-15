@@ -1,0 +1,11 @@
+{
+  "title": "产量回馈管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "production_daily_report.xwl",
+    "production_daily_report_form.xwl",
+    "workday_report.xwl"
+  ]
+}

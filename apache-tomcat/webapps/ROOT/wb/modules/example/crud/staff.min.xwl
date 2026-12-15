@@ -1,0 +1,14 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+events:
+  initialize: Wb.make(app,{cname:"viewport",layout:"fit",cid:"viewport1",items:[{cname:"grid",url:xurl+"/select-staff",cid:"grid1"}]});
+hideInMenu: 'false'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: '*UI with loads staff grid via relative path.'
+tags: ''
+text: module
+title: ''

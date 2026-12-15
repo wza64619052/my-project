@@ -1,0 +1,14 @@
+{
+  "title": "技转管理",
+  "icon": "flow",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "sop_management",
+    "color_card_management",
+    "mass_production_bom_management",
+    "process_management",
+    "ie_management",
+    "trial_production_and_progress"
+  ]
+}

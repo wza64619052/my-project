@@ -1,0 +1,11 @@
+{
+  "title": "供应商评估",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "supplier_qualification_evaluation.xwl",
+    "supplier_performance_score.xwl",
+    "supplier_evaluation_item.xwl"
+  ]
+}

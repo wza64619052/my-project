@@ -1,0 +1,28 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+hideInMenu: 'false'
+icon: ''
+img: ''
+items:
+- _expanded: true
+  _icon: viewport
+  cls: Wb.Viewport
+  items:
+  - _expanded: true
+    _icon: grid
+    cls: Wb.Grid
+    properties:
+      cid: grid1
+      url: '@xurl + ''/select-staff'''
+    text: grid1
+  properties:
+    cid: viewport1
+    layout: fit
+  text: viewport1
+properties:
+  cid: module
+  remark: '*UI with loads staff grid via relative path.'
+tags: ''
+text: module
+title: ''

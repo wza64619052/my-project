@@ -1,0 +1,16 @@
+{
+  "title": "包装材料管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "packing_style_binding.xwl",
+    "packing_confirmation.xwl",
+    "pending_packing.xwl",
+    "material_packing.xwl",
+    "packing_confirmation_form.xwl",
+    "packing_manual.xwl",
+    "finished_goods_packing_material.xwl",
+    "pending_finished_goods_packing.xwl"
+  ]
+}

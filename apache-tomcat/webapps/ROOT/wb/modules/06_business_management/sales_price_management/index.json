@@ -1,0 +1,14 @@
+{
+  "title": "销售单价管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "forwarder_item_report_basic.xwl",
+    "finished_goods_pending_quotation.xwl",
+    "finished_goods_quotation.xwl",
+    "type_quotation_xie.xwl",
+    "finished_goods_quotation_form.xwl",
+    "finished_goods_quotation_query.xwl"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "底模/楦模管理",
+  "icon": "model",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "sole_mold_management",
+    "last_mold_management"
+  ]
+}

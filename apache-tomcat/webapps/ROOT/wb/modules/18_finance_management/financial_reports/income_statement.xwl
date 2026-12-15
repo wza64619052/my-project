@@ -1,0 +1,129 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+events:
+  initialize: |-
+    Wb.load('wb/modules/18_finance_management/financial_reports/report_page.js', function () {
+      Wb.ReportPage.init(app, xpath, 'income');
+    });
+hideInMenu: 'false'
+icon: ''
+img: ''
+items:
+- _expanded: true
+  _icon: viewport
+  cls: Wb.Viewport
+  items:
+  - _expanded: true
+    _icon: toolbar
+    cls: Wb.Toolbar
+    items:
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.reload();
+      properties:
+        cid: refreshBtn
+        icon: refresh
+        text: '刷新'
+      text: refreshBtn
+    - _icon: divider
+      cls: Wb.Divider
+      properties:
+        cid: divider1
+      text: divider1
+    - _icon: text
+      cls: Wb.Text
+      properties:
+        cid: periodLabel
+        disabled: 'true'
+        text: '2026 年 11 期'
+        width: 10em
+      text: periodLabel
+    - _icon: text
+      cls: Wb.Text
+      properties:
+        cid: unitLabel
+        disabled: 'true'
+        text: '单位：元'
+        width: 7em
+      text: unitLabel
+    - _icon: fill
+      cls: Wb.Fill
+      properties:
+        cid: filler1
+      text: filler1
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.grid1.exportData('利润表_2026年11期', 'xlsx', true, true, '利润表');
+      properties:
+        cid: exportBtn
+        icon: download
+        text: '导出'
+      text: exportBtn
+    properties:
+      cid: tbar
+      isProperty: 'true'
+    text: tbar
+  - _expanded: true
+    _icon: grid
+    cls: Wb.Grid
+    properties:
+      cid: grid1
+      cls: erp-grid
+      columnsSortable: 'false'
+      editable: 'false'
+      flex: '1'
+      minWidth: 0
+      multiSelect: 'false'
+      pagingBar: 'false'
+      rowNum: 'true'
+    items:
+    - _expanded: true
+      _icon: array
+      cls: Wb.Array
+      items:
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: labelCol
+          fieldName: label
+          text: '项　目'
+          width: 34em
+        text: labelCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: curCol
+          fieldName: cur
+          text: '本期金额'
+          width: 16em
+        text: curCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: preCol
+          fieldName: pre
+          text: '上期金额'
+          width: 16em
+        text: preCol
+      properties:
+        cid: columns
+      text: columns
+    text: grid1
+  properties:
+    cid: viewport1
+    layout: row
+  text: viewport1
+properties:
+  cid: module
+  remark: 'Income statement (GJD/UFIDA format).'
+tags: ''
+text: module
+title: '利润表'

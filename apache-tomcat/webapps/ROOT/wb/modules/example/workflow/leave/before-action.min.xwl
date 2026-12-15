@@ -1,0 +1,13 @@
+_icon: module
+cls: Wb.Module
+hideInMenu: 'false'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: '*Backend logic to record workflow running information.'
+  serverScript: 'Wb.info("before flow action: "+app.action);Wb.info("before flow id:
+    "+app.flow.flowId);'
+tags: ''
+text: module
+title: ''

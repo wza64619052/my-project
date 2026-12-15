@@ -1,0 +1,11 @@
+{
+  "title": "标准成本管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "bulk_goods_cost_control.xwl",
+    "cost_analysis_realtime.xwl",
+    "cost_analysis.xwl"
+  ]
+}

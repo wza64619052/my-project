@@ -1,0 +1,32 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+events:
+  initialize: 'Wb.make(app,{cname:"drawer",dockPosition:"right",layout:"grid1",width:"30em",title:"Details",closable:true,cid:"detailsDrawer",items:[{cname:"title",title:"Account
+    Info",cid:"title1"},{cname:"component",textSelectable:false,tpl:"<div class=''w-grid2''>\n  <div>\n    Code\n  </div>\n  <div>\n    {code}\n  </div>\n  <div>\n    Name\n  </div>\n  <div>\n    {full_name}\n  </div>\n</div>",cls:"w-fit",cid:"userComp",frame:true,height:"8em"}]});Wb.make(app,{cname:"viewport",layout:"row",cid:"viewport1",tbar:{cname:"toolbar",items:[{icon:"add1",cid:"item1",text:"Add"}]},items:[{cname:"view",width:"30em",padding:true,url:"demo-source?xaction=cardItems",cid:"view1",itemTpl:''<div
+    class="w-row w-align-center w-gapd5 w-padding">\n  <div class="w-icon icon-{icon}"></div>\n  <div
+    class="w-name">{title}</div>\n</div>'',tbar:{cname:"breadcrumb",padding:true,events:{itemclick(e,t,i,n){Wb.tip(e)}}},events:{success(e,t,i,n,a,d){t[0].selected=true},selectionchange(e){let
+    t=this.tbar[0],i=this.selectionData,n=i.title;t.itemsData=["Home","Employee",n];app.blocksContainer.down((e=>e
+    instanceof Wb.Title&&e.title==n))?.intoViewCenter()}}},{cname:"splitter",cid:"splitter1"},{cname:"container",layout:"grid1",background:"true",flex:1,cid:"blocksContainer",events:{ready(e,t){let
+    i=this,n=i.el,a=i.downAll((e=>e instanceof Wb.Title)).map((e=>e.el));function
+    selectItem(){let e=n.getCenterEl(a),t=app.view1;t.suspendEvent("selectionchange");t.findItem("title",e.citem.title)?.select();t.resumeEvent("selectionchange")}i.mon("scroll",(e=>{selectItem.delay(0,500)}))}},items:[{cname:"panel",layout:"column",padding:"1em",roundBorder:true,cid:"panel1",gap:"1em",items:[{cname:"title",title:"Basic
+    Info",cid:"title1"},{cname:"component",textSelectable:false,tpl:"<div class=''w-row
+    w-gap w-lh w-justify-between w-padding''>\n  <div class=''w-padding''>\n    <span
+    class=''w-active-color w-bold''>{p1}</span>\n    <br><span>Growth</span>\n  </div>\n  <div
+    class=''w-padding''>\n    <span class=''w-active-color w-bold''>{[data.p2.usd]}</span>\n    <br><span>Income</span>\n  </div>\n  <div
+    class=''w-padding''>\n    <span class=''w-active-color w-bold''>{p3}</span>\n    <br><span>Market</span>\n  </div>\n</div>",tplData:{p1:"68.5%",p2:325892,p3:"Geejing"},cls:"w-fit",cid:"tplComp",frame:true}]},{cname:"panel",layout:"column",padding:"1em",roundBorder:true,cid:"panel2",gap:"1em",items:[{cname:"title",title:"Station
+    Details",cid:"title1"},{cname:"view",itemTplFn(e,t){return`<div class="w-row w-justify-between
+    w-padding"><div>Code: ${e.code},\n Name: ${Wb.toHTML(e.full_name)}</div><div class="w-link"
+    cid="detail">Show Detail</div></div>`},url:"demo-source?xaction=staffDict",cid:"fnView",height:"10em",events:{itemclick(e,t,i){if(t.target.closest("[cid=detail]")){app.userComp.update(e.data);app.detailsDrawer.show()}}}}]},{cname:"panel",layout:"column",padding:"1em",roundBorder:true,cid:"panel3",gap:"1em",items:[{cname:"title",title:"Family
+    Members",cid:"title1"},{cname:"grid",url:"demo-source?xaction=staffDict",cid:"grid1",height:"10em",columns:[{cname:"column",width:"6em",fieldName:"code",text:"Code",render(e,t,i,n){return"Code:
+    "+e},cid:"col1"}]}]}]}]});'
+hideInMenu: 'false'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: Detail page with left scroll-spy sidebar navigation, breadcrumb, grids,
+    card groups, data views and drawer popups.
+tags: ''
+text: module
+title: ''

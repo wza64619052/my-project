@@ -1,0 +1,14 @@
+{
+  "title": "指令计划及配套",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "plan_material_ri.xwl",
+    "dps_work_order_scheduling_master.xwl",
+    "production_instruction_plan.xwl",
+    "pending_plan_dailyplan.xwl",
+    "production_plan_ri.xwl",
+    "semi_finished_supporting.xwl"
+  ]
+}

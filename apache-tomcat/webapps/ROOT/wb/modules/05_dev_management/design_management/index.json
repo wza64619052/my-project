@@ -1,0 +1,21 @@
+{
+  "title": "设计管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "ocr_desay.xwl",
+    "sample_statistics_analysis.xwl",
+    "design_registration_asset.xwl",
+    "sample_archive_photo_kuai.xwl",
+    "sample_archive.xwl",
+    "sample_pre_consumption_gu.xwl",
+    "version_notice_kai.xwl",
+    "development_task_scan.xwl",
+    "version_kai.xwl",
+    "development_task_flow.xwl",
+    "development_task_progress_tracking.xwl",
+    "cross_stage_difference_comparison.xwl",
+    "sample_difference.xwl"
+  ]
+}

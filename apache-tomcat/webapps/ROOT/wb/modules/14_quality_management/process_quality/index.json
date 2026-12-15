@@ -1,0 +1,12 @@
+{
+  "title": "制程品质",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "process_qc_item.xwl",
+    "inspection_daily_report_chou.xwl",
+    "qc_daily_report.xwl",
+    "inspection_notice_statistics_zhibao.xwl"
+  ]
+}

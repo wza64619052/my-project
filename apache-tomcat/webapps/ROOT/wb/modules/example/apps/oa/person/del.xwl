@@ -1,0 +1,18 @@
+_icon: module
+cls: Wb.Module
+hideInMenu: 'false'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: '*Server script for deleting staff records from database.'
+  serverScript: |-
+    function main() {
+      let del = Wb.getObject('del');
+
+      Wb.sync({ tableName: 'wb_staff', del });
+    }
+    main();
+tags: ''
+text: module
+title: ''

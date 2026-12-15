@@ -1,0 +1,14 @@
+{
+  "title": "协作办公",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "async_task_management.xwl",
+    "workbench.xwl",
+    "online_communication.xwl",
+    "email_send.xwl",
+    "todo_task.xwl",
+    "problem_collection_report.xwl"
+  ]
+}

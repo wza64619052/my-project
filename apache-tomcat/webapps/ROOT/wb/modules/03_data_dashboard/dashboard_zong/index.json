@@ -1,0 +1,9 @@
+{
+  "title": "总看板",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "management_dashboard_operation.xwl"
+  ]
+}

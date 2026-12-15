@@ -1,0 +1,14 @@
+_icon: module
+cls: Wb.Module
+hideInMenu: 'false'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: Table select, save and download.
+  serverScript: function main(){if(Params.download||Params.save)Wb.sync(Params);else{const
+    e=Wb.load("wb/modules/sys/service/db/util.mjs");let a="select * from "+Params.tableName;if(Params.where)a+="
+    where "+Wb.decodeBase64(Params.where);a+=Wb.getOrderSql();Wb.sendRowx({sql:a,db:Params.db,dateFormat:true,rs:e.maxRows,paging:Wb.getBool("useDbPaging")?"db":true})}}main();
+tags: ''
+text: module
+title: ''

@@ -1,0 +1,25 @@
+Select up to 5 most relevant examples from the example list according to user's requirements.
+Extract all database table names mentioned in user's requirements.
+
+# Reference Examples
+1. Only select paths of examples matching requirements.
+2. Prefer examples with paths starting with "ai/".
+3. Examples:_$examples$_
+
+# Database Tables
+1. Extract all tables from requirements
+2. Full table format: db.schema.table1, must fully include database name, schema name and table name
+3. If database or schema is omitted, retain dot separators strictly. The xxx.yyy pattern represents schema.table. If schema is omitted: Wrong: db.table4, Correct: db..table4, Examples: db..table2, .schema.table3 
+
+# Output Format
+1. The first line: separate multiple example paths with English comma only.
+2. The second line: separate multiple database tables with English comma only.
+3. Output plain text only. NO extra text, explanations, comments, greetings, or code fences.
+4. Never fabricate non-existent example paths or database tables.
+5. Format reference:
+basic/layout, crud/staff
+db.schema.table1, db2..table2, .schema.table3
+
+# Empty Result Handling
+If no matching examples, keep the first line blank.
+If no tables, keep the second line blank.

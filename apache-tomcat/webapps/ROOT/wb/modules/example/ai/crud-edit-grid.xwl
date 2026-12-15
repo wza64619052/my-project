@@ -1,0 +1,395 @@
+_expanded: true
+_icon: module
+cls: Wb.Module
+events:
+  beforeunload: |-
+    if (!app.saveBtn.disabled)
+      return false;
+  initialize: |-
+    Wb.apply(app, {
+      onChange() {
+        app.saveBtn.disabled = false;
+      },
+      save(callback) {
+        app.grid1.sync({
+          url: xpath + '&xaction=save',
+          success() {
+            app.saveBtn.disabled = true;
+            callback?.();
+          },
+          failure(resp) {
+            if (resp?.toLowerCase().includes('wb_staff_code'))
+              Wb.error(Str.duplicate.format(Str.code));
+          }
+        });
+      }
+    });
+hideInMenu: 'false'
+icon: ''
+img: ''
+items:
+- _expanded: true
+  _icon: viewport
+  cls: Wb.Viewport
+  items:
+  - _expanded: true
+    _icon: toolbar
+    cls: Wb.Toolbar
+    items:
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.grid1.addRecord();
+      properties:
+        cid: addBtn
+        icon: add
+        keys: Ctrl+E
+        text: '@Str.add'
+      text: addBtn
+    - _expanded: true
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.grid1.delRecords();
+      properties:
+        cid: delBtn
+        icon: delete
+        keys: Ctrl+D
+        text: '@Str.del'
+      text: delBtn
+    - _icon: divider
+      cls: Wb.Divider
+      properties:
+        cid: divider1
+      text: divider1
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.save();
+      properties:
+        cid: saveBtn
+        disabled: 'true'
+        icon: save
+        keys: Ctrl+S
+        text: '@Str.save'
+      text: saveBtn
+    - _icon: divider
+      cls: Wb.Divider
+      properties:
+        cid: divider2
+      text: divider2
+    - _icon: text
+      cls: Wb.Text
+      events:
+        change: 'app.grid1.delayLoad({ comps: app.search });'
+      properties:
+        cid: search
+        clearButton: 'true'
+        flex: '1'
+        maxWidth: 20em
+        minWidth: 5em
+        placeholder: '@Str.search'
+      text: search
+    properties:
+      cid: tbar
+      isProperty: 'true'
+    text: tbar
+  - _expanded: true
+    _icon: grid
+    cls: Wb.Grid
+    events:
+      beforeedit: |-
+        //Set photo file name
+        if (column.fieldName == 'photo') {
+          let value = column.render.call(row, configs.value, row.data);
+          if (value)
+            configs.value = value;
+        }
+      beforeload: return this.saveConfirm(app.saveBtn, app.save);
+      editing: app.onChange();
+      itemchange: app.onChange();
+    items:
+    - _expanded: true
+      _icon: array
+      cls: Wb.Array
+      items:
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: rowNumCol
+          rowNum: 'true'
+        text: rowNumCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+            maxLength: '5'
+            required: 'true'
+          text: editor
+        properties:
+          cid: codeCol
+          fieldName: code
+          text: Code
+          width: 5em
+        text: codeCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _expanded: true
+          _icon: text
+          cls: Wb.Text
+          properties:
+            cid: editor
+            isProperty: 'true'
+            required: 'true'
+          text: editor
+        properties:
+          cid: fullNameCol
+          fieldName: full_name
+          text: Full name
+          width: 13em
+        text: fullNameCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _icon: combo
+          cls: Wb.Select
+          properties:
+            bindField: user_id
+            cid: editor
+            forceSelect: 'true'
+            isProperty: 'true'
+            required: 'true'
+            textField: user_name
+            url: '@xpath + ''&xaction=selectUsers'''
+            valueField: sid
+          text: editor
+        properties:
+          cid: usernameCol
+          fieldName: user_name
+          text: Username
+        text: usernameCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _icon: combo
+          cls: Wb.Select
+          properties:
+            cid: editor
+            isProperty: 'true'
+            required: 'true'
+            subtextField: dept_code
+            textField: dept_name
+            treePicker: 'true'
+            url: '@xpath + ''&xaction=selectDeptTree'''
+            valueMap: '{ sid: ''dept_id'', dept_name: ''dept_name'', dept_code: ''dept_code''
+              }'
+          text: editor
+        properties:
+          cid: deptCol
+          fieldName: dept_name
+          render: Wb.Column.addSubText(el, value, data.dept_code);
+          text: Department
+          width: 20em
+        text: deptCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _icon: calendar
+          cls: Wb.Date
+          properties:
+            cid: editor
+            isProperty: 'true'
+          text: editor
+        properties:
+          cid: birthDateCol
+          fieldName: birth_date
+          text: Birth date
+        text: birthDateCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _icon: combo
+          cls: Wb.Select
+          properties:
+            cid: editor
+            isProperty: 'true'
+            keyName: gender
+          text: editor
+        properties:
+          cid: genderCol
+          fieldName: gender
+          keyValue: 'true'
+          text: Gender
+          width: 6em
+        text: genderCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _icon: number-edit
+          cls: Wb.Number
+          properties:
+            cid: editor
+            decimalCount: '2'
+            isProperty: 'true'
+          text: editor
+        properties:
+          cid: salaryCol
+          fieldName: salary
+          text: Salary
+          type: usd
+          width: 9em
+        text: salaryCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _icon: textarea
+          cls: Wb.TextArea
+          properties:
+            cid: editor
+            isProperty: 'true'
+            maximizable: 'true'
+          text: editor
+        properties:
+          cid: cvCol
+          fieldName: cv
+          text: CV
+          width: 15em
+        text: cvCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        items:
+        - _icon: search-file
+          cls: Wb.FileInput
+          properties:
+            accept: .png
+            cid: editor
+            download: 'true'
+            isProperty: 'true'
+          text: editor
+        properties:
+          cid: photoCol
+          fieldName: photo
+          render: |-
+            if (value)
+              return value instanceof File ? value.name : '(photo)';
+          text: Photo
+          width: 15em
+        text: photoCol
+      properties:
+        cid: columns
+      text: columns
+    properties:
+      cid: grid1
+      editable: 'true'
+      multiSelect: 'true'
+      url: '@xpath + ''&xaction=select'''
+    text: grid1
+  properties:
+    cid: viewport1
+    layout: fit
+  text: viewport1
+properties:
+  cid: module
+  remark: Editable grid based database CRUD.
+  serverScript: |-
+    let action = Params.xaction;
+    if (!action) return;
+    let actions = {
+      select() {
+        let download = Wb.getObject('download');
+        if (download) {
+          let row = Wb.getRow({
+            sql: 'select full_name, photo from wb_staff where sid={?$sid?}',
+            blob: true,
+            params: download
+          });
+          if (row?.photo)
+            Wb.exportData(row.photo, row.full_name + '.png');
+          else
+            Wb.raise('Photo not found.');
+        } else {
+          let sql;
+
+          sql = `
+            select a.*,b.user_name,c.dept_name,c.dept_code from wb_staff a, wb_user b, wb_dept c
+            where a.user_id=b.sid and a.dept_id=c.sid
+            `;
+          if (Params.search) {
+            Wb.setLike('search');
+            sql += ' and (a.full_name like {?search?} or a.code like {?search?} or b.user_name like {?search?})';
+          }
+          sql += ' order by a.code';
+          Wb.sendRowx({ sql, kv: { gender: 'gender' } });
+        }
+      },
+      save() {
+        let sid, rec, insert = [];
+
+        Params.insert?.forEach(item => {
+          sid = Wb.getId();
+          rec = { sid };
+          Wb.apply(item, rec);
+          insert.push(rec);
+        });
+        Wb.sync({
+          tableName: 'wb_staff',
+          insert: Params.insert,
+          update: Params.update,
+          del: Params.del
+        });
+        Wb.send({ insert });
+      },
+      selectUsers() {
+        let sql;
+
+        sql = 'select sid,user_name from wb_user';
+        if (Params.query) {
+          Wb.setLike('query');
+          sql += ' where user_name like {?query?}';
+        }
+        sql += ' order by user_name';
+        Wb.sendRows(sql);
+      },
+      selectDeptTree() {
+        let searchClause = '', query = Params.query, firstItem, sql, rows;
+
+        if (query) {
+          Wb.setLike('query');
+          searchClause = 'and (dept_code like {?query?} or dept_name like {?query?})'
+        } else {
+          Params.parent_id = Params.sid || '0';
+          searchClause = 'and a.parent_id={?parent_id?}';
+        }
+        sql = `
+            select a.sid, a.dept_code, a.dept_name, 'folder1' as "_icon",
+            case when (select count(*) from wb_dept b where b.parent_id=a.sid)>0 then 1 else 0 end as items
+            from wb_dept a where a.status=1 ${searchClause} order by a.dept_code
+            `;
+        rows = Wb.getRows({ sql, rs: query ? 100 : -1 });
+        if (!query && !Params.sid && (firstItem = rows[0]) && rows.length == 1)
+          firstItem._expanded = true;
+        Wb.send(rows);
+      }
+    };
+    actions[action]();
+tags: ''
+text: module
+title: ''

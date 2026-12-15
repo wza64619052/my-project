@@ -1,0 +1,11 @@
+{
+  "title": "大货采购计划",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "material_demand.xwl",
+    "material_demand_calculation.xwl",
+    "supplement_purchase.xwl"
+  ]
+}

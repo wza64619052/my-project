@@ -1,0 +1,10 @@
+{
+  "title": "工序管理",
+  "icon": "",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "component_process_processing_setting_shang.xwl",
+    "component_craft_flow.xwl"
+  ]
+}

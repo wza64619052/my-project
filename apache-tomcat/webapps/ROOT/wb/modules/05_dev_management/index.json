@@ -1,0 +1,19 @@
+{
+  "title": "开发管理",
+  "icon": "devtool",
+  "img": "",
+  "hideInMenu": "false",
+  "items": [
+    "development_color_card_management",
+    "development_workbench.xwl",
+    "original_shoe_management",
+    "design_management",
+    "sample_progress_management",
+    "sample_bom_management",
+    "sample_material_management",
+    "sample_shoe_management",
+    "cost_analysis_and_quotation",
+    "development_cost_management",
+    "sample_tryon.xwl"
+  ]
+}
