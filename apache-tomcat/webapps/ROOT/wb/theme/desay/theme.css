@@ -336,6 +336,25 @@ label.size-small-title,
 }
 .material-size-table td.material-size-empty { height: 1.8em; }
 
+/* ===== 样版档案：弹窗下方「部件用量」明细表（sample_archive.js 复用） ===== */
+.sample-part-table { width: 100%; font-size: 13px; }
+.sample-part-table table { border-collapse: collapse; width: 100%; }
+.sample-part-table th {
+  border: 1px solid #d9dee5; background: #f5f7fa;
+  padding: 4px 6px; text-align: center; white-space: nowrap;
+}
+.sample-part-table td { border: 1px solid #d9dee5; padding: 2px 4px; }
+.sample-part-table td input { border: 1px solid transparent; padding: 2px; }
+.sample-part-table td input:focus { border-color: #4a90d9; outline: none; }
+.sample-part-table td button,
+.sample-part-add {
+  border: 1px solid #d9dee5; background: #fff; color: #444;
+  padding: 2px 8px; cursor: pointer; border-radius: 3px;
+}
+.sample-part-table td button:hover,
+.sample-part-add:hover { background: #f5f7fa; }
+.sample-part-add { margin-top: 6px; }
+
 /* ===== 码制管理：鞋码表头左侧「全选 / 取消全选」工具条 ===== */
 /* 负 margin 让工具条叠在下方表格第一行表头左侧（父列「鞋码」仍居中） */
 .size-bind-toolbar {

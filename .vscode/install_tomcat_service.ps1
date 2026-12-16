@@ -16,9 +16,9 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
 }
 
 $serviceName = 'WebBuilderTomcat'
-$base        = 'D:\Code\WebBuilder\webbuilder1\apache-tomcat'
+$base        = 'D:\Code\dev\WebBuilder\webbuilder1\apache-tomcat'
 $bin         = Join-Path $base 'bin'
-$javaExe     = 'D:\Code\WebBuilder\webbuilder1\java-win64\bin\java.exe'
+$javaExe     = 'D:\Code\dev\WebBuilder\webbuilder1\java-win64\bin\java.exe'
 $svcExe      = Join-Path $bin 'webbuilder-tomcat-svc.exe'
 $monExe      = Join-Path $bin 'webbuilder-tomcat-mon.exe'
 

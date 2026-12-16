@@ -1,10 +1,400 @@
 _expanded: true
 _icon: module
 cls: Wb.Module
+events:
+  beforeunload: |-
+    if (app.saveBtn && !app.saveBtn.disabled)
+      return false;
+  initialize: |-
+    // 同步占位：grid 创建期事件在异步 js 加载前就会求值，必须齐全，否则白屏
+    Wb.apply(app, {
+      onChange() { if (app.saveBtn) app.saveBtn.disabled = false; },
+      reload() {}, reset() {}, query() {}, save() {}, add() {}, edit() {}, del() {}, deleteChecked() {}, showDetail() {}, beforeLoad() { return true; }
+    });
+    Wb.load('@archive/archive_pages.js', () => Wb.ArchivePages.init(app, 'sample_archive', xpath));
+    Wb.load('./sample_archive.js', () => Wb.SampleArchive.init(app, xpath));
 hideInMenu: 'false'
 icon: ''
 img: ''
-items: []
+items:
+- _expanded: true
+  _icon: viewport
+  cls: Wb.Viewport
+  items:
+  - _expanded: true
+    _icon: toolbar
+    cls: Wb.Toolbar
+    items:
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.reset();
+      properties:
+        cid: refreshBtn
+        icon: refresh
+        text: '刷新'
+      text: refreshBtn
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.add();
+      properties:
+        cid: addBtn
+        icon: add
+        keys: Ctrl+E
+        text: '新增'
+      text: addBtn
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.edit();
+      properties:
+        cid: editBtn
+        icon: edit
+        keys: Ctrl+J
+        text: '编辑'
+      text: editBtn
+    - _expanded: true
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.del();
+      properties:
+        cid: delBtn
+        icon: delete
+        keys: Ctrl+D
+        text: '删除'
+      text: delBtn
+    - _icon: divider
+      cls: Wb.Divider
+      properties:
+        cid: divider1
+      text: divider1
+    - _expanded: true
+      _icon: text
+      cls: Wb.Text
+      properties:
+        cid: searchNo
+        clearButton: 'true'
+        flex: '1'
+        maxWidth: 14em
+        minWidth: 7em
+        placeholder: '样版编号'
+      text: searchNo
+    - _expanded: true
+      _icon: text
+      cls: Wb.Text
+      properties:
+        cid: searchName
+        clearButton: 'true'
+        flex: '1'
+        maxWidth: 14em
+        minWidth: 7em
+        placeholder: '样版名称/客户'
+      text: searchName
+    - _expanded: false
+      _icon: item
+      cls: Wb.Item
+      events:
+        click: app.query();
+      properties:
+        cid: searchBtn
+        icon: search
+        text: ''
+      text: searchBtn
+    properties:
+      cid: tbar
+      isProperty: 'true'
+    text: tbar
+  - _expanded: true
+    _icon: grid
+    cls: Wb.Grid
+    events:
+      beforeload: app.beforeLoad();
+      itemchange: app.onChange();
+    items:
+    - _expanded: true
+      _icon: array
+      cls: Wb.Array
+      items:
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: rowNumCol
+          rowNum: 'true'
+        text: rowNumCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          checkBox: int
+          checkRefresh: 'true'
+          cid: checkCol
+          fieldName: checked
+          menuText: '勾选'
+          sortable: 'false'
+          width: 3em
+        text: checkCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: sampleNoCol
+          fieldName: sample_no
+          text: '样版编号'
+          width: 11em
+        text: sampleNoCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: sampleNameCol
+          fieldName: sample_name
+          text: '样版名称'
+          width: 14em
+        text: sampleNameCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: customerCol
+          fieldName: customer
+          text: '客户'
+          width: 12em
+        text: customerCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: seasonCol
+          fieldName: season
+          text: '季节'
+          width: 7em
+        text: seasonCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: styleTypeCol
+          fieldName: style_type
+          text: '款式类型'
+          width: 9em
+        text: styleTypeCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: lastTypeCol
+          fieldName: last_type
+          text: '楦型'
+          width: 9em
+        text: lastTypeCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: upperMatCol
+          fieldName: upper_material
+          text: '帮面材质'
+          width: 13em
+        text: upperMatCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: colorCol
+          fieldName: color
+          text: '颜色'
+          width: 11em
+        text: colorCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: sizeRangeCol
+          fieldName: size_range
+          text: '码段'
+          width: 8em
+        text: sizeRangeCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: designerCol
+          fieldName: designer
+          text: '开发员'
+          width: 8em
+        text: designerCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: statusCol
+          fieldName: status
+          text: '状态'
+          width: 8em
+        text: statusCol
+      - _expanded: true
+        _icon: column
+        cls: Wb.Column
+        properties:
+          cid: remarkCol
+          fieldName: remark
+          text: '备注'
+          width: 16em
+        text: remarkCol
+      properties:
+        cid: columns
+      text: columns
+    properties:
+      cid: grid1
+      cls: erp-grid
+      columnsSortable: 'true'
+      stateId: wb.sample_archive.grid1
+      editable: 'false'
+      flex: '1'
+      keyFields: sid
+      minWidth: 0
+      multiSelect: 'true'
+      pagingBar: 'true'
+      sorters: sample_no
+      url: ''
+    text: grid1
+  properties:
+    cid: viewport1
+    layout: row
+  text: viewport1
+- _expanded: true
+  _icon: window
+  cls: Wb.Window
+  items:
+  - _icon: title
+    cls: Wb.Title
+    properties:
+      cid: generalTitle
+      title: '样版信息'
+    text: generalTitle
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: sample_no
+      maxLength: '50'
+      required: 'true'
+      text: '样版编号'
+    text: sample_no
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: sample_name
+      required: 'true'
+      text: '样版名称'
+    text: sample_name
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: customer
+      text: '客户'
+    text: customer
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: season
+      text: '季节'
+    text: season
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: style_type
+      text: '款式类型'
+    text: style_type
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: last_type
+      text: '楦型'
+    text: last_type
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: upper_material
+      text: '帮面材质'
+    text: upper_material
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: sole_material
+      text: '鞋底材质'
+    text: sole_material
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: color
+      text: '颜色'
+    text: color
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: size_range
+      text: '码段'
+    text: size_range
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: designer
+      text: '开发员'
+    text: designer
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: status
+      text: '状态'
+    text: status
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: image_path
+      gridColumn: span 2
+      text: '图片路径'
+    text: image_path
+  - _icon: textarea
+    cls: Wb.TextArea
+    properties:
+      cid: remark
+      gridColumn: span 2
+      height: '5em'
+      maximizable: 'true'
+      text: '备注'
+    text: remark
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: sid
+      visible: false
+    text: sid
+  - _icon: text
+    cls: Wb.Text
+    properties:
+      cid: parts_json
+      visible: false
+    text: parts_json
+  - _icon: container
+    cls: Wb.Panel
+    properties:
+      cid: partsPanel
+      gridColumn: span 2
+      height: '16em'
+    text: partsPanel
+  properties:
+    autoGrid: 'true'
+    cid: editWin
+    layout: grid2
+    resetDialog: 'true'
+    width: '56em'
+  text: editWin
 properties:
   cid: module
   remark: ''

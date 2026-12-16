@@ -1,0 +1,117 @@
+_icon: module
+cls: Wb.Module
+hideInMenu: 'true'
+icon: ''
+img: ''
+properties:
+  cid: module
+  remark: 'Server-side CRUD for sample archive and its part usages.'
+  serverScript: |-
+    // 公共搜索条件构造（字段名白名单防注入）
+    let archiveUtil = Wb.load('wb/modules/04_base_data/base_archive/archive_server_common.mjs');
+
+    // 主表可写字段白名单
+    let MAIN_FIELDS = [
+      'sample_no','sample_name','customer','season','style_type','last_type',
+      'upper_material','sole_material','color','size_range','designer',
+      'image_path','status','remark'
+    ];
+    // 明细表可写字段白名单
+    let PART_FIELDS = [
+      'part_name','material_name','material_code','specification',
+      'unit','qty','price','remark'
+    ];
+
+    function parseParts(json) {
+      let arr = [];
+      try { arr = JSON.parse(json || '[]'); } catch (e) {}
+      return Array.isArray(arr) ? arr : [];
+    }
+    function isEmpty(v) { return v == null || String(v).trim() === ''; }
+
+    // 写明细：先删该主表旧明细，再逐条插入（带 sort_order）
+    function saveParts(mainSid, json) {
+      Wb.sql({ sql: `delete from wb_sample_part where main_sid = {?main_sid?}`,
+               params: { main_sid: mainSid }, returns: false });
+      let rows = parseParts(json);
+      rows.forEach((p, i) => {
+        let rec = { sid: Wb.getId(), main_sid: mainSid, sort_order: i };
+        PART_FIELDS.forEach(f => { if (p[f] !== undefined && p[f] !== null) rec[f] = p[f]; });
+        // 数字列空串归零，避免 decimal NOT NULL/default 问题
+        ['qty','price'].forEach(f => { if (isEmpty(rec[f])) rec[f] = 0; });
+        let cols = Object.keys(rec);
+        let sql = `insert into wb_sample_part (${cols.join(',')}) values (${cols.map(c => '{?' + c + '?}').join(',')})`;
+        Wb.sql({ sql: sql, params: rec, returns: false });
+      });
+      return rows.length;
+    }
+
+    let actions = {
+      /** 样版档案主表查询（多搜索框 AND，框内多字段 OR，白名单防注入） */
+      select() {
+        let sql = `select sid, sample_no, sample_name, customer, season, style_type, last_type,
+                          upper_material, sole_material, color, size_range, designer,
+                          image_path, status, remark, create_time, update_time
+                   from wb_sample_archive`;
+        let allowed = ['sample_no','sample_name','customer','season','style_type',
+                       'last_type','upper_material','color','status','remark'];
+        let conds = archiveUtil.buildSearchConds(allowed);
+        if (conds.length) sql += ' where ' + conds.join(' and ');
+        sql += Wb.getOrderSql({ sample_no: 'sample_no' });
+        Wb.sendRowx({ sql: sql });
+      },
+      /** 按主表 sid 取部件用量明细（供弹窗回填） */
+      selectParts() {
+        let mainSid = String(Params.main_sid == null ? '' : Params.main_sid);
+        let rows = [];
+        if (mainSid) {
+          Wb.sql({
+            sql: `select part_name, material_name, material_code, specification,
+                         unit, qty, price, remark, sort_order
+                  from wb_sample_part where main_sid = {?main_sid?}
+                  order by sort_order`,
+            params: { main_sid: mainSid },
+            fn(row) { rows.push(row); }
+          });
+        }
+        Wb.send({ parts: JSON.stringify(rows) });
+      },
+      /** 新增：写主表 + 明细 */
+      add() {
+        if (isEmpty(Params.sample_no)) Wb.raise('SAMPLE_NO_REQUIRED');
+        if (isEmpty(Params.sample_name)) Wb.raise('SAMPLE_NAME_REQUIRED');
+        let rec = { sid: Params.sid || Wb.getId() };
+        MAIN_FIELDS.forEach(f => { if (Params[f] !== undefined && Params[f] !== null) rec[f] = Params[f]; });
+        Wb.sync({ tableName: 'wb_sample_archive', insert: rec });
+        saveParts(rec.sid, Params.parts_json);
+        Wb.send(rec);
+      },
+      /** 编辑：更新主表 + 重建明细 */
+      edit() {
+        let rec = {};
+        MAIN_FIELDS.forEach(f => { if (Params[f] !== undefined && Params[f] !== null) rec[f] = Params[f]; });
+        rec.sid = Params.sid;
+        Wb.sync({ tableName: 'wb_sample_archive', update: [rec] });
+        saveParts(Params.sid, Params.parts_json);
+        Wb.send({});
+      },
+      /** 删除：级联删明细 + 主表 */
+      del() {
+        let del = Wb.getObject('del');
+        if (Wb.likeArray(del)) del = del.filter(r => r && r.sid);
+        if (del && (!Wb.likeArray(del) || del.length)) {
+          let sids = Wb.likeArray(del) ? del.map(r => r.sid) : [del.sid];
+          sids.forEach(sid => {
+            Wb.sql({ sql: `delete from wb_sample_part where main_sid = {?main_sid?}`,
+                     params: { main_sid: sid }, returns: false });
+            Wb.sql({ sql: `delete from wb_sample_archive where sid = {?sid?}`,
+                     params: { sid: sid }, returns: false });
+          });
+        }
+        Wb.send({});
+      }
+    };
+    actions[Params.xaction]();
+tags: ''
+text: module
+title: ''

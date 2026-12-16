@@ -40,6 +40,19 @@
       // 左侧分类树筛选组件（XWL 原生 Wb.Tree，cid=categoryTree）
       categoryTree: { treeCid: 'categoryTree', verKey: 'wbMaterialCategoryVer' }
     },
+    sample_archive: {
+      pageSize: 20,
+      // 搜索框：样版编号 / 样版名称+客户
+      searchBoxes: [
+        { cid: 'searchNo', fields: ['sample_no'] },
+        { cid: 'searchName', fields: ['sample_name', 'customer'] }
+      ],
+      required: [['sample_no', '样版编号'], ['sample_name', '样版名称']],
+      addDefaults: { status: '开发中' },
+      failureMap: { sample_no: '样版编号重复，请修改后重试' },
+      dialogEdit: true,
+      contextFreeze: true
+    },
     material_category: {
       pageSize: 20,
       // 右键菜单：冻结此列 / 网格信息 / 复制列名

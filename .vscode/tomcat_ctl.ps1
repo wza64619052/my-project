@@ -5,9 +5,9 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$tomcatBase = 'D:\Code\WebBuilder\webbuilder1\apache-tomcat'
+$tomcatBase = 'D:\Code\dev\WebBuilder\webbuilder1\apache-tomcat'
 $binDir     = Join-Path $tomcatBase 'bin'
-$javaExe    = 'D:\Code\WebBuilder\webbuilder1\java-win64\bin\java.exe'
+$javaExe    = 'D:\Code\dev\WebBuilder\webbuilder1\java-win64\bin\java.exe'
 $cp         = "$binDir\bootstrap.jar;$binDir\tomcat-juli.jar"
 $logConf    = Join-Path $tomcatBase 'conf\logging.properties'
 $tmpDir     = Join-Path $tomcatBase 'temp'
